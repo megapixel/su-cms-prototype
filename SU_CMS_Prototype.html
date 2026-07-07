@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scripture Union Singapore — CMS Prototype</title>
+<style>
+  :root{
+    --blue:#1d4e89; --blue-dark:#16324f; --blue-mid:#2f6fb2; --blue-light:#e8f0fa;
+    --bg:#f4f6f9; --card:#ffffff; --border:#e2e8f0; --text:#1f2937; --muted:#64748b;
+    --green:#0f7b4d; --green-bg:#e3f5ec; --amber:#92610c; --amber-bg:#fdf3dd;
+    --red:#b3362b; --red-bg:#fbe9e7; --slate:#475569; --slate-bg:#e9edf2;
+    --purple:#6b46c1; --purple-bg:#efe9fb; --teal:#0e7490; --teal-bg:#e0f2f7;
+    --rose:#be3a63; --rose-bg:#fbe7ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+  .app{display:flex;min-height:100vh}
+
+  /* ============ SIDEBAR ============ */
+  .sidebar{width:248px;background:var(--blue-dark);color:#cfe0f2;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .brand .logo{display:flex;align-items:center;gap:10px}
+  .brand .logo-mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#2f6fb2,#5da0dd);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px;letter-spacing:.5px}
+  .brand .logo-name{font-weight:700;color:#fff;font-size:14.5px;line-height:1.25}
+  .brand .logo-sub{font-size:11px;color:#9fbcd8;margin-top:2px}
+  .proto-tag{margin:12px 14px 4px;background:rgba(255,196,66,.15);border:1px dashed rgba(255,196,66,.55);color:#ffd47f;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-align:center;padding:6px 8px;border-radius:6px;text-transform:uppercase}
+  nav{flex:1;padding:10px 10px 16px}
+  .nav-group{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7ea1c4;padding:16px 10px 6px;display:flex;align-items:center;gap:6px}
+  .nav-group .opt-pill{background:var(--amber-bg);color:var(--amber);font-size:9px;padding:1px 6px;border-radius:8px;letter-spacing:.4px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#cfe0f2;cursor:pointer;font-size:13.5px;margin-bottom:2px;user-select:none;border:1px solid transparent}
+  .nav-item:hover{background:rgba(255,255,255,.08)}
+  .nav-item.active{background:var(--blue-mid);color:#fff;font-weight:600}
+  .nav-item.locked{opacity:.38;cursor:not-allowed}
+  .nav-item .ico{width:20px;text-align:center;font-size:15px;flex-shrink:0}
+  .sidebar-foot{padding:14px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:10.5px;color:#7ea1c4;line-height:1.5}
+
+  /* ============ MAIN ============ */
+  main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 26px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+  .topbar h1{font-size:17px;font-weight:700}
+  .topbar-right{display:flex;align-items:center;gap:16px}
+  .role-switch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .role-switch select{padding:5px 8px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;background:#fff;color:var(--text)}
+  .user-chip{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .rbac-banner{background:var(--amber-bg);border-bottom:1px solid #f0dcae;color:var(--amber);padding:8px 26px;font-size:12.5px;display:none}
+  .rbac-banner.show{display:block}
+
+  .content{padding:24px 26px 60px;max-width:1180px;width:100%}
+  .screen{display:none}
+  .screen.active{display:block}
+  .screen-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+  .screen-head p.desc{color:var(--muted);font-size:13px;max-width:640px;margin-top:2px}
+  .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.8px;padding:3px 9px;border-radius:20px;text-transform:uppercase;vertical-align:middle}
+  .badge.core{background:var(--blue-light);color:var(--blue)}
+  .badge.optional{background:var(--amber-bg);color:var(--amber)}
+  h2.sc-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  /* cards, grids */
+  .grid{display:grid;gap:16px;margin-top:18px}
+  .grid.kpi{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.wide-narrow{grid-template-columns:2fr 1fr}
+  @media(max-width:900px){.grid.two,.grid.wide-narrow{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h3{font-size:13.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .kpi-card .kpi-label{font-size:12px;color:var(--muted);font-weight:600}
+  .kpi-card .kpi-value{font-size:26px;font-weight:800;margin-top:4px}
+  .kpi-card .kpi-note{font-size:11.5px;margin-top:4px}
+  .up{color:var(--green)} .down{color:var(--red)} .warn{color:var(--amber)}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:#f8fafc;text-align:left;padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid #eef2f6;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr.clickable{cursor:pointer}
+  tr.clickable:hover td{background:var(--blue-light)}
+  .table-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:16px}
+  .table-scroll{overflow-x:auto}
+
+  /* chips + status */
+  .chip{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;margin-right:4px;white-space:nowrap}
+  .chip.sub{background:var(--blue-light);color:var(--blue)}
+  .chip.don{background:var(--rose-bg);color:var(--rose)}
+  .chip.vol{background:var(--teal-bg);color:var(--teal)}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .st-active{background:var(--green-bg);color:var(--green)}
+  .st-inactive{background:var(--slate-bg);color:var(--slate)}
+  .st-unsub{background:var(--amber-bg);color:var(--amber)}
+  .st-deceased{background:#e5e7eb;color:#374151}
+  .st-archived{background:var(--purple-bg);color:var(--purple)}
+  .st-paid{background:var(--green-bg);color:var(--green)}
+  .st-pending{background:var(--amber-bg);color:var(--amber)}
+  .st-overdue{background:var(--red-bg);color:var(--red)}
+
+  /* buttons & inputs */
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text)}
+  .btn:hover{background:#f1f5f9}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-mid)}
+  .btn.danger{color:var(--red);border-color:#eecbc7}
+  .btn.danger:hover{background:var(--red-bg)}
+  .hist{list-style:none;font-size:12px}
+  .hist li{padding:5px 0;border-bottom:1px solid #eef2f6;display:flex;justify-content:space-between;gap:10px}
+  .hist li:last-child{border-bottom:none}
+  .hist .when{color:var(--muted);white-space:nowrap}
+  .btn.small{padding:4px 10px;font-size:11.5px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--muted)}
+  .search input{border:none;outline:none;flex:1;font-size:13px;background:transparent}
+  select.filter, input.text{padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:12.5px;background:#fff;color:var(--text)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+  .field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:var(--text)}
+
+  .note{border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55;margin-top:14px}
+  .note.info{background:var(--blue-light);border:1px solid #c9dcf2;color:#1e4062}
+  .note.good{background:var(--green-bg);border:1px solid #bfe5d2;color:#0b5e3c}
+  .note.warn{background:var(--amber-bg);border:1px solid #f0dcae;color:var(--amber)}
+  .note.purple{background:var(--purple-bg);border:1px solid #ddd0f5;color:#553694}
+
+  .check-list{list-style:none}
+  .check-list li{padding:4px 0;font-size:12.5px}
+  .check-list li::before{content:"✓";color:var(--green);font-weight:800;margin-right:8px}
+
+  /* activity feed */
+  .feed{list-style:none}
+  .feed li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #eef2f6;font-size:12.5px}
+  .feed li:last-child{border-bottom:none}
+  .feed .dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0}
+  .feed .when{color:var(--muted);font-size:11px;margin-top:1px}
+
+  /* drawer / detail */
+  .detail-panel{display:none;margin-top:18px;border:2px solid var(--blue-mid);border-radius:12px;background:var(--card);overflow:hidden}
+  .detail-panel.open{display:block}
+  .detail-head{background:var(--blue-light);padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .detail-body{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:900px){.detail-body{grid-template-columns:1fr}}
+  .dl{font-size:13px}
+  .dl dt{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:10px}
+  .dl dd{margin-top:2px}
+
+  /* report builder */
+  .fields-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin-top:8px}
+  .fields-box label{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:4px 2px;cursor:pointer}
+  .filter-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .filter-row .pill{background:#f1f5f9;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px}
+
+  /* RBAC matrix */
+  .matrix td,.matrix th{text-align:center}
+  .matrix td:first-child,.matrix th:first-child{text-align:left}
+  .yes{color:var(--green);font-weight:800}
+  .no{color:#cbd5e1;font-weight:700}
+
+  /* browser frame for portal */
+  .browser{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:18px;box-shadow:0 4px 18px rgba(22,50,79,.08)}
+  .browser-bar{background:#e9edf2;padding:9px 14px;display:flex;align-items:center;gap:8px}
+  .browser-bar .b-dot{width:11px;height:11px;border-radius:50%}
+  .browser-bar .url{flex:1;background:#fff;border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);margin-left:8px}
+  .portal-body{background:#fff}
+  .portal-hero{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));color:#fff;padding:30px 34px}
+  .portal-hero h3{font-size:21px;font-weight:800}
+  .portal-hero p{font-size:13px;color:#cfe0f2;margin-top:4px}
+  .portal-tabs{display:flex;gap:4px;background:#f8fafc;border-bottom:1px solid var(--border);padding:0 24px}
+  .portal-tab{padding:12px 18px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;user-select:none}
+  .portal-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+  .portal-pane{display:none;padding:26px 30px;max-width:640px}
+  .portal-pane.active{display:block}
+
+  /* payment */
+  .paynow-qr{width:160px;height:160px;flex-shrink:0}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:900px){.pay-grid{grid-template-columns:1fr}}
+  .receipt{border:1px dashed #94a3b8;border-radius:10px;padding:16px;background:#fbfcfe;font-size:12.5px;margin-top:14px}
+  .receipt .rline{display:flex;justify-content:space-between;padding:3px 0}
+  .receipt .rline.total{border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-weight:800}
+
+  .prog{height:8px;border-radius:6px;background:#e9edf2;overflow:hidden;margin-top:6px}
+  .prog span{display:block;height:100%;border-radius:6px;background:var(--blue-mid)}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(22,50,79,.55);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:48px 16px;overflow-y:auto}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:14px;max-width:580px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;display:none}
+  .modal.open{display:block}
+  .modal-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .modal-head h3{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .modal-head .x{border:none;background:none;font-size:16px;cursor:pointer;color:var(--muted);padding:2px 6px}
+  .modal-body{padding:20px 22px;max-height:62vh;overflow-y:auto}
+  .modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc}
+  .modal-foot .hint{font-size:11px;color:var(--muted)}
+  .role-checks{display:flex;gap:16px;flex-wrap:wrap;padding:4px 0}
+  .role-checks label{display:flex;gap:7px;align-items:center;font-size:12.5px;cursor:pointer}
+  .form-two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:600px){.form-two{grid-template-columns:1fr}}
+
+  /* toast */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#16324f;color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .footnote{margin-top:26px;font-size:11px;color:#94a3b8;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <div class="logo-mark">SU</div>
+        <div>
+          <div class="logo-name">Scripture Union<br>Singapore</div>
+          <div class="logo-sub">Constituent Management System</div>
+        </div>
+      </div>
+    </div>
+    <div class="proto-tag">Prototype · For illustration only</div>
+    <nav>
+      <div class="nav-group">CMS Core</div>
+      <a class="nav-item active" data-screen="dashboard" onclick="showScreen('dashboard',this)"><span class="ico">📊</span>Dashboard</a>
+      <a class="nav-item" data-screen="constituents" onclick="showScreen('constituents',this)"><span class="ico">👥</span>Constituents</a>
+      <a class="nav-item" data-screen="subscriptions" onclick="showScreen('subscriptions',this)"><span class="ico">📬</span>Subscriptions</a>
+      <a class="nav-item" data-screen="donations" onclick="showScreen('donations',this)"><span class="ico">💝</span>Donations</a>
+      <a class="nav-item" data-screen="reports" onclick="showScreen('reports',this)"><span class="ico">📑</span>Reports &amp; Extraction</a>
+      <a class="nav-item" data-screen="inventory" onclick="showScreen('inventory',this)"><span class="ico">📦</span>Inventory</a>
+      <a class="nav-item" data-screen="admin" id="nav-admin" onclick="showScreen('admin',this)"><span class="ico">🔐</span>Admin &amp; Access</a>
+
+      <div class="nav-group">Good to Have <span class="opt-pill">OPTIONAL</span></div>
+      <a class="nav-item" data-screen="accounting" onclick="showScreen('accounting',this)"><span class="ico">🧾</span>Accounting</a>
+      <a class="nav-item" data-screen="hr" onclick="showScreen('hr',this)"><span class="ico">🪪</span>HR (Simple)</a>
+      <a class="nav-item" data-screen="portal" onclick="showScreen('portal',this)"><span class="ico">🌐</span>Web Portal</a>
+      <a class="nav-item" data-screen="payments" onclick="showScreen('payments',this)"><span class="ico">💳</span>Payment Gateway</a>
+    </nav>
+    <div class="sidebar-foot">
+      Prepared by Megapixel Consulting &amp; Solutions Pte Ltd<br>Ref: Q202607039SU · July 2026
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <header class="topbar">
+      <h1 id="screen-title">Dashboard</h1>
+      <div class="topbar-right">
+        <div class="role-switch">
+          <span>Viewing as role:</span>
+          <select id="roleSelect" onchange="setRole(this.value)">
+            <option>Administrator</option>
+            <option>Staff</option>
+            <option>Volunteer Coordinator</option>
+            <option>Read-only</option>
+          </select>
+        </div>
+        <div class="user-chip"><div class="avatar">CL</div>Christine Lim</div>
+      </div>
+    </header>
+    <div class="rbac-banner" id="rbacBanner"></div>
+
+    <div class="content">
+
+      <!-- ========== 1. DASHBOARD ========== -->
+      <section class="screen active" id="screen-dashboard">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Overview <span class="badge core">CMS Core</span></h2>
+            <p class="desc">A single home for subscribers, donors and volunteers — replacing the current vendor-managed database with a system Scripture Union fully owns and controls.</p>
+          </div>
+          <button class="btn primary" onclick="openModal('constituent')">+ New Constituent</button>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Active Subscribers</div><div class="kpi-value">1,284</div><div class="kpi-note up">▲ 32 this quarter</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Donations YTD</div><div class="kpi-value">S$ 86,420</div><div class="kpi-note up">▲ 12% vs 2025</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Active Volunteers</div><div class="kpi-value">173</div><div class="kpi-note up">▲ 8 new sign-ups</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Subscriptions Expiring in 30 Days</div><div class="kpi-value">47</div><div class="kpi-note warn">Renewal reminders queued</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Low-Stock Resources</div><div class="kpi-value">3</div><div class="kpi-note down">Reorder suggested</div></div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Recent Activity</h3>
+            <ul class="feed">
+              <li><span class="dot" style="background:var(--blue)"></span><div>New annual subscription — <b>Tan Wei Ming</b> (Encounter with God, pro-rated)<div class="when">Today, 10:42 AM</div></div></li>
+              <li><span class="dot" style="background:var(--rose)"></span><div>Recurring donation received — <b>Grace Methodist Church</b>, S$300/mth<div class="when">Today, 9:15 AM</div></div></li>
+              <li><span class="dot" style="background:var(--teal)"></span><div>Volunteer sign-up — <b>Sarah Goh</b> (Camps Ministry)<div class="when">Yesterday, 4:03 PM</div></div></li>
+              <li><span class="dot" style="background:var(--purple)"></span><div>Record archived — <b>Ong Beng Huat</b> (deceased) per retention policy<div class="when">Yesterday, 2:30 PM</div></div></li>
+              <li><span class="dot" style="background:var(--amber)"></span><div>Stock alert — <b>Closer to God (Oct–Dec 2026)</b> below reorder level<div class="when">Mon, 11:20 AM</div></div></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Subscription Renewals — Next 90 Days</h3>
+            <div style="font-size:12.5px">
+              <div style="display:flex;justify-content:space-between"><span>July 2026</span><b>47 due</b></div><div class="prog"><span style="width:62%"></span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px"><span>August 2026</span><b>81 due</b></div><div class="prog"><span style="width:88%"></span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px"><span>September 2026</span><b>36 due</b></div><div class="prog"><span style="width:44%"></span></div>
+            </div>
+            <div class="note info" style="margin-top:18px"><b>One record, many roles.</b> 412 constituents currently hold more than one role (e.g. subscriber + donor + volunteer) — tracked under a single unified record, not duplicates.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 2. CONSTITUENTS ========== -->
+      <section class="screen" id="screen-constituents">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Constituents <span class="badge core">CMS Core</span></h2>
+            <p class="desc">Unified records for individuals, organisations and churches. One record can hold multiple roles, with clear status handling and a defined archive-and-review retention policy.</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">⬆ Import CSV</button>
+            <button class="btn" onclick="toast()">⬇ Export All</button>
+            <button class="btn primary" onclick="openModal('constituent')">+ New Record</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">🔍 <input placeholder="Search by name, phone, address or email…" onfocus="toast()"></div>
+          <select class="filter" onchange="toast()"><option>Entity: All</option><option>Individual</option><option>Organisation</option><option>Church</option></select>
+          <select class="filter" onchange="toast()"><option>Role: All</option><option>Subscriber</option><option>Donor</option><option>Volunteer</option></select>
+          <select class="filter" onchange="toast()"><option>Status: All</option><option>Active</option><option>Inactive</option><option>Unsubscribed</option><option>Deceased</option><option>Archived</option></select>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Entity Type</th><th>Roles</th><th>Contact</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr class="clickable" onclick="openDetail('individual')"><td>SU-000214</td><td><b>Tan Wei Ming</b> ← click to view an Individual record</td><td>Individual</td><td><span class="chip sub">Subscriber</span><span class="chip don">Donor</span><span class="chip vol">Volunteer</span></td><td>9123 4567</td><td><span class="status st-active">Active</span></td></tr>
+              <tr class="clickable" onclick="openDetail('church')"><td>SU-000098</td><td><b>Grace Methodist Church</b> ← click to view a Church record</td><td>Church</td><td><span class="chip sub">Subscriber</span><span class="chip don">Donor</span></td><td>6255 8812</td><td><span class="status st-active">Active</span></td></tr>
+              <tr class="clickable" onclick="toastMsg('Sample detail views in this prototype: click Tan Wei Ming (Individual), Grace Methodist Church (Church) or Bethel Community Bookroom (Organisation).')"><td>SU-000731</td><td><b>Sarah Goh Li Ting</b></td><td>Individual</td><td><span class="chip vol">Volunteer</span></td><td>8456 2210</td><td><span class="status st-active">Active</span></td></tr>
+              <tr class="clickable" onclick="openDetail('org')"><td>SU-000455</td><td><b>Bethel Community Bookroom</b> ← click to view an Organisation record</td><td>Organisation</td><td><span class="chip sub">Subscriber</span></td><td>6338 9902</td><td><span class="status st-inactive">Inactive</span></td></tr>
+              <tr class="clickable" onclick="toastMsg('Sample detail views in this prototype: click Tan Wei Ming (Individual), Grace Methodist Church (Church) or Bethel Community Bookroom (Organisation).')"><td>SU-000377</td><td><b>David Chua Kian Seng</b></td><td>Individual</td><td><span class="chip sub">Subscriber</span></td><td>9765 3321</td><td><span class="status st-unsub">Unsubscribed</span></td></tr>
+              <tr class="clickable" onclick="toastMsg('Sample detail views in this prototype: click Tan Wei Ming (Individual), Grace Methodist Church (Church) or Bethel Community Bookroom (Organisation).')"><td>SU-000082</td><td><b>Ong Beng Huat</b></td><td>Individual</td><td><span class="chip sub">Subscriber</span><span class="chip don">Donor</span></td><td>—</td><td><span class="status st-deceased">Deceased</span> <span class="status st-archived">Archived</span></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <!-- record detail -->
+        <div class="detail-panel" id="detail-individual">
+          <div class="detail-head">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.6px">CONSTITUENT RECORD · SU-000214 · INDIVIDUAL</div>
+              <div style="font-size:19px;font-weight:800;margin-top:2px">Tan Wei Ming</div>
+              <div style="margin-top:6px"><span class="chip sub">Subscriber</span><span class="chip don">Donor</span><span class="chip vol">Volunteer</span> <span class="status st-active" style="margin-left:6px">Active</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn small" onclick="toast()">✏️ Edit</button>
+              <button class="btn small" onclick="toast()">Change Status ▾</button>
+              <button class="btn small" onclick="closeDetail()">✕ Close</button>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div>
+              <h3 style="font-size:13px;font-weight:700;margin-bottom:4px">Contact Identifiers</h3>
+              <dl class="dl">
+                <dt>Full Name</dt><dd>Tan Wei Ming</dd>
+                <dt>Date of Birth</dt><dd>14 March 1978</dd>
+                <dt>Address</dt><dd>Blk 128 Toa Payoh Lorong 1, #08-214, Singapore 310128</dd>
+                <dt>Contact Number</dt><dd>9123 4567</dd>
+                <dt>Email</dt><dd>weiming.tan@example.com</dd>
+                <dt>Linked Church</dt><dd>Grace Methodist Church (SU-000098)</dd>
+              </dl>
+              <div class="note good" style="margin-top:16px"><b>PDPA by design:</b> records are identified by name, address, contact number and date of birth. <b>No NRIC/IC is collected or stored.</b></div>
+            </div>
+            <div>
+              <h3 style="font-size:13px;font-weight:700;margin-bottom:4px">Roles &amp; History</h3>
+              <dl class="dl">
+                <dt>Subscription</dt><dd>Encounter with God — Annual, renews 31 May 2027 (pro-rated on sign-up)</dd>
+                <dt>Donations</dt><dd>S$1,140 lifetime · last gift S$50 on 12 Jun 2026 (Receipt R2026-0871)</dd>
+                <dt>Volunteering</dt><dd>Camps Ministry since 2023 · last served: June Holiday Camp 2026</dd>
+                <dt>Record Created</dt><dd>02 Feb 2016 (migrated from legacy database)</dd>
+              </dl>
+              <div class="note purple" style="margin-top:16px"><b>Retention policy:</b> if this record becomes inactive/unsubscribed/deceased, it is <b>archived (not deleted)</b> and queued for review after the configured retention period (currently 5 years) — matching SU's archive-then-review practice.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- church record detail -->
+        <div class="detail-panel" id="detail-church">
+          <div class="detail-head">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.6px">CONSTITUENT RECORD · SU-000098 · CHURCH</div>
+              <div style="font-size:19px;font-weight:800;margin-top:2px">Grace Methodist Church</div>
+              <div style="margin-top:6px"><span class="chip sub">Subscriber</span><span class="chip don">Donor</span> <span class="status st-active" style="margin-left:6px">Active</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn small" onclick="toast()">✏️ Edit</button>
+              <button class="btn small" onclick="toast()">Change Status ▾</button>
+              <button class="btn small" onclick="closeDetail()">✕ Close</button>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div>
+              <h3 style="font-size:13px;font-weight:700;margin-bottom:4px">Church &amp; Contact Details</h3>
+              <dl class="dl">
+                <dt>Church Name</dt><dd>Grace Methodist Church</dd>
+                <dt>Denomination</dt><dd>Methodist</dd>
+                <dt>SU Coordinator (Contact Person)</dt><dd>Mrs Angeline Chia, Church Administrator</dd>
+                <dt>Contact Number</dt><dd>6255 8812</dd>
+                <dt>Email</dt><dd>admin@gracemc.example.sg</dd>
+                <dt>Delivery Address</dt><dd>36 Boon Lay Way, Singapore 609844 — bulk delivery to church office, attn. SU Coordinator</dd>
+              </dl>
+              <div class="note info" style="margin-top:16px"><b>Church records are organisation-level.</b> Instead of a date of birth, they carry a named contact person and delivery instructions. Members who subscribe personally have their own Individual records, linked below.</div>
+            </div>
+            <div>
+              <h3 style="font-size:13px;font-weight:700;margin-bottom:4px">Roles &amp; History</h3>
+              <dl class="dl">
+                <dt>Subscription</dt><dd>Closer to God × 40 copies — Quarterly, bulk mailing, current period Jul–Sep 2026</dd>
+                <dt>Donations</dt><dd>Recurring S$300/month since Jan 2024 · S$9,300 lifetime · last receipt R2026-0904</dd>
+                <dt>Linked Individuals</dt><dd>12 individual constituents name this as their church (e.g. Tan Wei Ming — SU-000214)</dd>
+                <dt>Record Created</dt><dd>18 Sep 2017 (migrated from legacy database)</dd>
+              </dl>
+              <div class="note good" style="margin-top:16px"><b>Bulk mailing made easy:</b> the quarterly mailing list automatically prints one line for this church with 40 copies and the coordinator's delivery instructions — no separate spreadsheet.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- organisation record detail -->
+        <div class="detail-panel" id="detail-org">
+          <div class="detail-head">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.6px">CONSTITUENT RECORD · SU-000455 · ORGANISATION</div>
+              <div style="font-size:19px;font-weight:800;margin-top:2px">Bethel Community Bookroom</div>
+              <div style="margin-top:6px"><span class="chip sub">Subscriber</span> <span class="status st-inactive" style="margin-left:6px">Inactive</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn small" onclick="toast()">✏️ Edit</button>
+              <button class="btn small" onclick="toast()">Reactivate</button>
+              <button class="btn small" onclick="closeDetail()">✕ Close</button>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div>
+              <h3 style="font-size:13px;font-weight:700;margin-bottom:4px">Organisation Details</h3>
+              <dl class="dl">
+                <dt>Organisation Name</dt><dd>Bethel Community Bookroom</dd>
+                <dt>UEN</dt><dd>201512345K</dd>
+                <dt>Contact Person</dt><dd>Mr Colin Toh, Purchasing</dd>
+                <dt>Contact Number</dt><dd>6338 9902</dd>
+                <dt>Email</dt><dd>orders@bethelbookroom.example.sg</dd>
+                <dt>Billing Address</dt><dd>210 Middle Road, #04-02, Singapore 188994</dd>
+                <dt>Payment Terms</dt><dd>Invoice — 30 days</dd>
+              </dl>
+              <div class="note info" style="margin-top:16px"><b>Organisation records</b> carry business identifiers (UEN, billing terms, contact person) instead of personal identifiers — the fields adapt to the entity type.</div>
+            </div>
+            <div>
+              <h3 style="font-size:13px;font-weight:700;margin-bottom:4px">Roles &amp; History</h3>
+              <dl class="dl">
+                <dt>Subscription</dt><dd>Closer to God × 15 copies — Quarterly · lapsed after Apr–Jun 2026 cycle (not renewed)</dd>
+                <dt>Last Invoice</dt><dd>INV-8821 · S$120.00 · paid 02 Apr 2026</dd>
+                <dt>Status History</dt><dd>Active 2019 – Jun 2026 → marked Inactive 01 Jul 2026 (subscription lapsed)</dd>
+                <dt>Record Created</dt><dd>22 Mar 2019</dd>
+              </dl>
+              <div class="note purple" style="margin-top:16px"><b>Retention in action:</b> this record is now inactive. If it is not reactivated, it will be archived and queued for review under the 5-year retention policy — kept for history, never silently deleted.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note info">Tip for reviewers: click <b>Tan Wei Ming</b> (Individual), <b>Grace Methodist Church</b> (Church) or <b>Bethel Community Bookroom</b> (Organisation) to see how the record layout adapts to each entity type.</div>
+      </section>
+
+      <!-- ========== 3. SUBSCRIPTIONS ========== -->
+      <section class="screen" id="screen-subscriptions">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Subscriptions <span class="badge core">CMS Core</span></h2>
+            <p class="desc">Quarterly and annual cycles with automatic pro-ration for mid-cycle sign-ups — no more manual spreadsheet calculations.</p>
+          </div>
+          <button class="btn primary" onclick="openModal('subscription')">+ New Subscription</button>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div class="table-card" style="margin-top:18px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Subscriber</th><th>Publication</th><th>Cycle</th><th>Period</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><b>Tan Wei Ming</b></td><td>Encounter with God</td><td>Annual</td><td>Jun 2026 – May 2027</td><td>S$32.00 <span style="color:var(--muted);font-size:11px">(pro-rated)</span></td><td><span class="status st-paid">Paid</span></td><td><button class="btn small" onclick="openModal('managesub')">Manage</button></td></tr>
+                <tr><td><b>Grace Methodist Church</b></td><td>Closer to God × 40 copies</td><td>Quarterly</td><td>Jul – Sep 2026</td><td>S$320.00</td><td><span class="status st-paid">Paid</span></td><td><button class="btn small" onclick="openModal('managesub')">Manage</button></td></tr>
+                <tr><td><b>Lim Hui Fen</b></td><td>Encounter with God</td><td>Annual</td><td>Aug 2025 – Jul 2026</td><td>S$48.00</td><td><span class="status st-pending">Renewal due</span></td><td><button class="btn small" onclick="openModal('managesub')">Renew / Manage</button></td></tr>
+                <tr><td><b>Bethel Community Bookroom</b></td><td>Closer to God × 15 copies</td><td>Quarterly</td><td>Apr – Jun 2026</td><td>S$120.00</td><td><span class="status st-overdue">Lapsed</span></td><td><button class="btn small" onclick="openModal('managesub')">Manage</button></td></tr>
+                <tr><td><b>Priscilla Wong</b></td><td>Encounter with God</td><td>Quarterly</td><td>Jul – Sep 2026</td><td>S$13.00</td><td><span class="status st-paid">Paid</span></td><td><button class="btn small" onclick="openModal('managesub')">Manage</button></td></tr>
+              </tbody>
+            </table>
+          </div></div>
+
+          <div class="card" style="margin-top:18px">
+            <h3>Pro-ration Calculator <span class="badge core">Auto</span></h3>
+            <div class="field"><label>Publication</label><select onchange="toast()"><option>Encounter with God — Annual (S$48)</option><option>Closer to God — Quarterly (S$13)</option></select></div>
+            <div class="field"><label>Sign-up Date</label><input value="15 June 2026" onfocus="toast()"></div>
+            <div class="note info" style="margin-top:4px">
+              Cycle: <b>Jan – Dec 2026</b><br>
+              Issues remaining: <b>8 of 12</b><br>
+              Pro-rated fee: 8 ⁄ 12 × S$48 = <b style="font-size:15px">S$32.00</b><br>
+              Next full renewal: <b>1 Jan 2027</b>
+            </div>
+            <button class="btn primary" style="width:100%;margin-top:12px;justify-content:center" onclick="openModal('subscription')">Create Pro-rated Subscription</button>
+          </div>
+        </div>
+
+        <div class="note good"><b>Mailing list, one click.</b> The current quarter's mailing list (names, addresses, copy counts) is generated straight from active subscriptions — replacing manual list preparation across spreadsheets.</div>
+      </section>
+
+      <!-- ========== 4. DONATIONS ========== -->
+      <section class="screen" id="screen-donations">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Donations <span class="badge core">CMS Core</span></h2>
+            <p class="desc">One-time and recurring gifts recorded against the same unified constituent record, with receipts issued from the system.</p>
+          </div>
+          <button class="btn primary" onclick="openModal('donation')">+ Record Donation</button>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Total YTD (2026)</div><div class="kpi-value">S$ 86,420</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Recurring Donors</div><div class="kpi-value">94</div><div class="kpi-note">S$ 6,180 / month committed</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Receipts Issued</div><div class="kpi-value">312</div><div class="kpi-note up">All auto-numbered</div></div>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Donor</th><th>Type</th><th>Amount</th><th>Receipt No.</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>07 Jul 2026</td><td><b>Grace Methodist Church</b></td><td><span class="chip don">Recurring · Monthly</span></td><td>S$300.00</td><td>R2026-0904</td><td><button class="btn small" onclick="toast()">Receipt</button> <button class="btn small" onclick="openModal('recurring')">Manage Plan</button></td></tr>
+              <tr><td>05 Jul 2026</td><td><b>Anonymous</b></td><td><span class="chip sub">One-time</span></td><td>S$1,000.00</td><td>R2026-0903</td><td><button class="btn small" onclick="toast()">Receipt</button> <button class="btn small" onclick="openModal('editdon')">Edit</button></td></tr>
+              <tr><td>02 Jul 2026</td><td><b>Tan Wei Ming</b></td><td><span class="chip don">Recurring · Monthly</span></td><td>S$50.00</td><td>R2026-0902</td><td><button class="btn small" onclick="toast()">Receipt</button> <button class="btn small" onclick="openModal('recurring')">Manage Plan</button></td></tr>
+              <tr><td>28 Jun 2026</td><td><b>Priscilla Wong</b></td><td><span class="chip sub">One-time</span></td><td>S$200.00</td><td>R2026-0898</td><td><button class="btn small" onclick="toast()">Receipt</button> <button class="btn small" onclick="openModal('editdon')">Edit</button></td></tr>
+              <tr><td>25 Jun 2026</td><td><b>Faith Chapel (Bedok)</b></td><td><span class="chip sub">One-time</span></td><td>S$2,500.00</td><td>R2026-0895</td><td><button class="btn small" onclick="toast()">Receipt</button> <button class="btn small" onclick="openModal('editdon')">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="note info"><b>Linked, not siloed.</b> A donation recorded here appears immediately in the donor's constituent record and in ad-hoc reports — no reconciling across separate spreadsheets.</div>
+      </section>
+
+      <!-- ========== 5. REPORTS ========== -->
+      <section class="screen" id="screen-reports">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Reports &amp; Data Extraction <span class="badge core">CMS Core</span></h2>
+            <p class="desc">Build any report by picking fields and filters yourself — no more waiting on a vendor for fixed reports. Every extraction exports to CSV or Excel.</p>
+          </div>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div class="card" style="margin-top:18px">
+            <h3>Ad-hoc Report Builder</h3>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">1 · Choose fields</div>
+            <div class="fields-box">
+              <label><input type="checkbox" checked onclick="toast()"> Full Name</label>
+              <label><input type="checkbox" checked onclick="toast()"> Address</label>
+              <label><input type="checkbox" onclick="toast()"> Contact Number</label>
+              <label><input type="checkbox" onclick="toast()"> Email</label>
+              <label><input type="checkbox" onclick="toast()"> Date of Birth</label>
+              <label><input type="checkbox" checked onclick="toast()"> Roles</label>
+              <label><input type="checkbox" checked onclick="toast()"> Status</label>
+              <label><input type="checkbox" checked onclick="toast()"> Subscription</label>
+              <label><input type="checkbox" onclick="toast()"> Copies</label>
+              <label><input type="checkbox" onclick="toast()"> Last Donation</label>
+              <label><input type="checkbox" onclick="toast()"> Volunteer Area</label>
+              <label><input type="checkbox" onclick="toast()"> Linked Church</label>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:16px">2 · Add filters</div>
+            <div class="filter-row">
+              <span class="pill">Status <b>is</b> Active</span>
+              <span class="pill">Role <b>includes</b> Subscriber</span>
+              <span class="pill">Cycle <b>is</b> Quarterly</span>
+              <button class="btn small" onclick="toast()">+ Add filter</button>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:16px">3 · Preview &amp; export</div>
+            <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+              <table>
+                <thead><tr><th>Full Name</th><th>Address</th><th>Roles</th><th>Status</th><th>Subscription</th></tr></thead>
+                <tbody>
+                  <tr><td>Tan Wei Ming</td><td>Blk 128 Toa Payoh Lor 1, #08-214</td><td>Sub · Don · Vol</td><td>Active</td><td>Encounter with God</td></tr>
+                  <tr><td>Priscilla Wong</td><td>45 Jalan Membina, #12-03</td><td>Sub</td><td>Active</td><td>Encounter with God</td></tr>
+                  <tr><td>Grace Methodist Church</td><td>36 Boon Lay Way</td><td>Sub · Don</td><td>Active</td><td>Closer to God × 40</td></tr>
+                </tbody>
+              </table>
+            </div></div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn primary" onclick="toast()">⬇ Export CSV</button>
+              <button class="btn" onclick="toast()">⬇ Export Excel</button>
+              <button class="btn" onclick="toast()">💾 Save as reusable report</button>
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <div class="card">
+              <h3>Saved Reports</h3>
+              <ul class="check-list">
+                <li>Quarterly mailing list (labels)</li>
+                <li>Donors — YTD giving summary</li>
+                <li>Volunteers by ministry area</li>
+                <li>Lapsed subscribers — follow-up</li>
+                <li>Records due for retention review</li>
+              </ul>
+            </div>
+            <div class="note good" style="margin-top:14px"><b>Your data, your exports.</b> Every field in the system is extractable by staff at any time — this was the single biggest limitation of the current vendor-managed database, and it is designed out from day one.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 6. INVENTORY ========== -->
+      <section class="screen" id="screen-inventory">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Inventory <span class="badge core">CMS Core</span></h2>
+            <p class="desc">Simple stock tracking for books and resources — deliberately lightweight, but stock and payment are tracked together so overselling cannot recur.</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">Stock Adjustment</button>
+            <button class="btn primary" onclick="openModal('item')">+ New Item</button>
+          </div>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>On Hand</th><th>Reserved (paid orders)</th><th>Available to Sell</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Encounter with God (Jul–Sep 2026)</b></td><td>Devotional</td><td>S$13.00</td><td>420</td><td>385</td><td>35</td><td><span class="status st-active">In stock</span></td></tr>
+              <tr><td><b>Closer to God (Jul–Sep 2026)</b></td><td>Devotional</td><td>S$13.00</td><td>96</td><td>88</td><td>8</td><td><span class="status st-unsub">Low stock</span></td></tr>
+              <tr><td><b>Children's Holiday Devotional 2026</b></td><td>Book</td><td>S$9.50</td><td>18</td><td>12</td><td>6</td><td><span class="status st-unsub">Low stock</span></td></tr>
+              <tr><td><b>SU 60th Anniversary Commemorative Book</b></td><td>Book</td><td>S$25.00</td><td>240</td><td>31</td><td>209</td><td><span class="status st-active">In stock</span></td></tr>
+              <tr><td><b>Camp Songbook (2024 ed.)</b></td><td>Resource</td><td>S$6.00</td><td>0</td><td>0</td><td>0</td><td><span class="status st-overdue">Out of stock</span></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="note warn"><b>Why "Available to Sell" matters:</b> the previous online book form was withdrawn because stock and payment were tracked separately, which led to overselling. Here, a paid order immediately reserves stock — the sellable quantity can never go below zero.</div>
+        <div class="note info">Scoped as agreed: this is <b>simple inventory tracking</b> for book and resource distribution — not a full warehouse/inventory system.</div>
+      </section>
+
+      <!-- ========== 7. ADMIN & ACCESS ========== -->
+      <section class="screen" id="screen-admin">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Admin &amp; Access <span class="badge core">CMS Core</span></h2>
+            <p class="desc">Role-based access control, import/export tooling, and retention settings — built for clean staff handovers and zero vendor lock-in.</p>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="table-card" style="margin-top:18px"><div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Permission</th><th>Admin</th><th>Staff</th><th>Vol. Coordinator</th><th>Read-only</th></tr></thead>
+              <tbody>
+                <tr><td>View constituents</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>Edit constituents</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓*</td><td class="no">—</td></tr>
+                <tr><td>Record donations</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>Run reports / export</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>Archive / change status</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>Manage users &amp; roles</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>Retention settings</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+
+          <div style="margin-top:18px">
+            <div class="card">
+              <h3>Data Import / Export <span class="badge core">No lock-in</span></h3>
+              <ul class="check-list">
+                <li>Full database export (CSV / Excel) — anytime, by staff</li>
+                <li>Guided CSV import with duplicate detection</li>
+                <li>Legacy database migration wizard (one-time)</li>
+                <li>Automated nightly backup, owned by SU</li>
+              </ul>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn" onclick="toast()">⬇ Full Export</button>
+                <button class="btn" onclick="toast()">⬆ Import Wizard</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <h3>Retention Policy Settings</h3>
+              <div class="field"><label>Archive record after status change to Inactive / Unsubscribed / Deceased</label><select onchange="toast()"><option>Immediately (flag for review)</option><option>After 12 months</option></select></div>
+              <div class="field"><label>Retain archived records for review</label><select onchange="toast()"><option selected>5 years (current SU practice)</option><option>3 years</option><option>7 years</option></select></div>
+              <div class="field"><label>Review reminder</label><select onchange="toast()"><option>Annually — notify Administrator</option></select></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note good"><b>Built for handover:</b> plain-language screens, roles instead of shared logins, and documentation written so a new staff member can take over without vendor assistance. (* Volunteer Coordinator can edit volunteer-role details only.) Try the <b>"Viewing as role"</b> switcher in the top bar to see access control in action.</div>
+      </section>
+
+      <!-- ========== 8. ACCOUNTING (OPTIONAL) ========== -->
+      <section class="screen" id="screen-accounting">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Accounting Module <span class="badge optional">Good to Have · Optional</span></h2>
+            <p class="desc">Payables tracking and reconciliation support, structured for future integration with a full accounting system. Costed for reference at S$4,000.</p>
+          </div>
+          <button class="btn primary" onclick="openModal('payable')">+ Record Payable</button>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Open Payables</div><div class="kpi-value">S$ 7,140</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Due This Month</div><div class="kpi-value">S$ 3,890</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Unreconciled Receipts</div><div class="kpi-value">4</div><div class="kpi-note warn">From bank statement 30 Jun</div></div>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Invoice</th><th>Vendor</th><th>Description</th><th>Due Date</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>INV-2874</td><td>PrintHub Asia Pte Ltd</td><td>Q3 devotional print run</td><td>15 Jul 2026</td><td>S$2,640.00</td><td><span class="status st-pending">Pending approval</span></td></tr>
+              <tr><td>INV-2871</td><td>SingPost</td><td>Bulk mailing — Jul issue</td><td>12 Jul 2026</td><td>S$1,250.00</td><td><span class="status st-pending">Approved, unpaid</span></td></tr>
+              <tr><td>INV-2866</td><td>Armenian St Facilities</td><td>Office maintenance Jun</td><td>05 Jul 2026</td><td>S$480.00</td><td><span class="status st-overdue">Overdue</span></td></tr>
+              <tr><td>INV-2860</td><td>CampSite SG</td><td>June holiday camp venue</td><td>28 Jun 2026</td><td>S$2,770.00</td><td><span class="status st-paid">Paid · reconciled</span></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="note warn"><b>Optional module (costed for reference):</b> automates the payables workflow — capture invoice, approve, pay, reconcile against bank statement — replacing the current manual process. Designed so data can flow into a full accounting package (e.g. Xero/QuickBooks) later.</div>
+      </section>
+
+      <!-- ========== 9. HR (OPTIONAL) ========== -->
+      <section class="screen" id="screen-hr">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">HR Module — Simple <span class="badge optional">Good to Have · Optional</span></h2>
+            <p class="desc">Basic staff records and role assignment, feeding directly into the CMS access model. Deliberately simple scope. Costed for reference at S$2,500.</p>
+          </div>
+          <button class="btn primary" onclick="openModal('staff')">+ Add Staff</button>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Staff</th><th>Designation</th><th>Employment</th><th>Start Date</th><th>CMS Access Role</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Christine Lim</b></td><td>Executive — Pastoral Care / Operations</td><td>Full-time</td><td>03 Jan 2019</td><td><span class="chip sub">Administrator</span></td><td><span class="status st-active">Active</span></td></tr>
+              <tr><td><b>Marcus Yeo</b></td><td>Ministry Staff — Schools</td><td>Full-time</td><td>15 Aug 2021</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td></tr>
+              <tr><td><b>Grace Foo</b></td><td>Admin Assistant</td><td>Part-time</td><td>01 Mar 2024</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td></tr>
+              <tr><td><b>Samuel Ng</b></td><td>Camps Coordinator</td><td>Contract</td><td>10 Feb 2026</td><td><span class="chip don">Volunteer Coordinator</span></td><td><span class="status st-active">Active</span></td></tr>
+              <tr><td><b>Ruth Heng</b></td><td>Finance Executive</td><td>Full-time</td><td>20 May 2015</td><td><span class="chip sub">Administrator</span></td><td><span class="status st-inactive">Left · access revoked</span></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>What's included (simple scope)</h3>
+            <ul class="check-list">
+              <li>Staff profile — designation, employment type, dates</li>
+              <li>CMS access role assignment &amp; one-click revocation</li>
+              <li>Handover checklist when a staff member leaves</li>
+              <li>Basic leave record (optional, manual entry)</li>
+            </ul>
+          </div>
+          <div class="note warn" style="margin-top:0"><b>Optional module (costed for reference):</b> this is not a payroll or full HRIS system. Its main value is tying staff records to system access, so departures automatically trigger access review — a key part of safe staff handover.</div>
+        </div>
+      </section>
+
+      <!-- ========== 10. WEB PORTAL (OPTIONAL) ========== -->
+      <section class="screen" id="screen-portal">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Web Portal <span class="badge optional">Good to Have · Optional</span></h2>
+            <p class="desc">A public self-service site where subscribers, donors and volunteers submit their own forms — entries flow straight into the CMS with no re-keying. Costed for reference at S$4,000.</p>
+          </div>
+        </div>
+
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="b-dot" style="background:#f57368"></span><span class="b-dot" style="background:#f5bf4f"></span><span class="b-dot" style="background:#5fc26f"></span>
+            <span class="url">🔒 https://my.scriptureunion.sg</span>
+          </div>
+          <div class="portal-body">
+            <div class="portal-hero">
+              <h3>Scripture Union Singapore</h3>
+              <p>Subscribe to our publications, give to the ministry, or volunteer with us — all in one place.</p>
+            </div>
+            <div class="portal-tabs">
+              <div class="portal-tab active" onclick="portalTab('p-sub',this)">📬 Subscribe</div>
+              <div class="portal-tab" onclick="portalTab('p-don',this)">💝 Donate</div>
+              <div class="portal-tab" onclick="portalTab('p-vol',this)">🙋 Volunteer &amp; Events</div>
+            </div>
+
+            <div class="portal-pane active" id="p-sub">
+              <div class="field"><label>Publication</label><select onchange="toast()"><option>Encounter with God — Annual (S$48/yr)</option><option>Encounter with God — Quarterly (S$13/qtr)</option><option>Closer to God — Quarterly (S$13/qtr)</option></select></div>
+              <div class="field"><label>Full Name</label><input placeholder="e.g. Tan Wei Ming" onfocus="toast()"></div>
+              <div class="field"><label>Mailing Address</label><input placeholder="Block / street / unit / postal code" onfocus="toast()"></div>
+              <div class="grid two" style="margin-top:0">
+                <div class="field"><label>Contact Number</label><input placeholder="9xxx xxxx" onfocus="toast()"></div>
+                <div class="field"><label>Date of Birth</label><input placeholder="DD/MM/YYYY" onfocus="toast()"></div>
+              </div>
+              <div class="note info" style="margin:4px 0 14px">Signing up mid-cycle? Your first payment is automatically <b>pro-rated</b> — today it would be <b>S$32.00</b> for the remaining 8 issues.</div>
+              <button class="btn primary" onclick="toast()">Continue to Payment →</button>
+            </div>
+
+            <div class="portal-pane" id="p-don">
+              <div class="field"><label>Gift Type</label><select onchange="toast()"><option>One-time gift</option><option>Monthly recurring gift</option></select></div>
+              <div class="field"><label>Amount (SGD)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn" onclick="toast()">S$50</button><button class="btn" onclick="toast()">S$100</button><button class="btn" onclick="toast()">S$300</button><input class="text" placeholder="Other amount" style="width:130px" onfocus="toast()">
+                </div>
+              </div>
+              <div class="field"><label>Full Name</label><input placeholder="For your receipt" onfocus="toast()"></div>
+              <div class="field"><label>Email</label><input placeholder="Receipt will be emailed automatically" onfocus="toast()"></div>
+              <button class="btn primary" onclick="toast()">Continue to Payment →</button>
+            </div>
+
+            <div class="portal-pane" id="p-vol">
+              <div class="field"><label>I'm interested in</label><select onchange="toast()"><option>Camps Ministry</option><option>Schools Ministry</option><option>Events &amp; Logistics</option><option>Office Support</option></select></div>
+              <div class="field"><label>Upcoming Event Registration</label><select onchange="toast()"><option>Year-End Holiday Camp — 7–11 Dec 2026 (volunteers needed)</option><option>SU 60th Anniversary Dinner — 14 Nov 2026</option></select></div>
+              <div class="field"><label>Full Name</label><input onfocus="toast()"></div>
+              <div class="field"><label>Contact Number</label><input onfocus="toast()"></div>
+              <button class="btn primary" onclick="toast()">Sign Me Up</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note warn"><b>Optional module (costed for reference):</b> every submission creates or updates a CMS record automatically — checked against existing constituents to prevent duplicates. Currently, all of this intake is manual.</div>
+      </section>
+
+      <!-- ========== 11. PAYMENT GATEWAY (OPTIONAL) ========== -->
+      <section class="screen" id="screen-payments">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Payment Gateway <span class="badge optional">Good to Have · Optional</span></h2>
+            <p class="desc">PayNow and card payments (via Stripe) for subscriptions, donations and book orders — linked directly to receipting. SU currently cannot accept payment through its website at all. Costed for reference at S$2,500.</p>
+          </div>
+        </div>
+
+        <div class="pay-grid">
+          <div class="card">
+            <h3>Option A — PayNow <span class="badge optional">SG</span></h3>
+            <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+              <svg class="paynow-qr" viewBox="0 0 33 33" role="img" aria-label="Sample PayNow QR code">
+                <rect width="33" height="33" fill="#fff"/>
+                <g fill="#7c1d57">
+                  <path d="M2 2h7v7H2zM4 4h3v3H4zM24 2h7v7h-7zM26 4h3v3h-3zM2 24h7v7H2zM4 26h3v3H4z"/>
+                  <rect x="11" y="2" width="2" height="2"/><rect x="15" y="2" width="2" height="2"/><rect x="19" y="3" width="2" height="2"/>
+                  <rect x="12" y="5" width="2" height="2"/><rect x="16" y="5" width="3" height="2"/><rect x="20" y="6" width="2" height="2"/>
+                  <rect x="11" y="8" width="2" height="2"/><rect x="14" y="8" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/>
+                  <rect x="2" y="11" width="2" height="2"/><rect x="5" y="12" width="2" height="2"/><rect x="8" y="11" width="2" height="2"/>
+                  <rect x="12" y="12" width="3" height="3"/><rect x="16" y="11" width="2" height="2"/><rect x="19" y="12" width="2" height="2"/>
+                  <rect x="23" y="11" width="2" height="2"/><rect x="26" y="12" width="2" height="2"/><rect x="29" y="11" width="2" height="2"/>
+                  <rect x="3" y="15" width="2" height="2"/><rect x="7" y="15" width="2" height="2"/><rect x="11" y="16" width="2" height="2"/>
+                  <rect x="15" y="15" width="2" height="2"/><rect x="18" y="16" width="3" height="2"/><rect x="22" y="15" width="2" height="2"/>
+                  <rect x="26" y="16" width="2" height="2"/><rect x="29" y="15" width="2" height="2"/>
+                  <rect x="2" y="19" width="2" height="2"/><rect x="6" y="19" width="2" height="2"/><rect x="9" y="20" width="2" height="2"/>
+                  <rect x="13" y="19" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="20" y="19" width="2" height="2"/>
+                  <rect x="24" y="20" width="2" height="2"/><rect x="28" y="19" width="2" height="2"/>
+                  <rect x="11" y="23" width="2" height="2"/><rect x="14" y="24" width="2" height="2"/><rect x="18" y="23" width="2" height="2"/>
+                  <rect x="22" y="24" width="3" height="2"/><rect x="27" y="23" width="2" height="2"/>
+                  <rect x="12" y="27" width="2" height="2"/><rect x="15" y="28" width="2" height="2"/><rect x="19" y="27" width="2" height="2"/>
+                  <rect x="23" y="28" width="2" height="2"/><rect x="26" y="27" width="3" height="2"/><rect x="29" y="30" width="2" height="1"/>
+                </g>
+              </svg>
+              <div style="flex:1;min-width:180px;font-size:12.5px">
+                <p><b>Scan to pay — S$32.00</b></p>
+                <p style="color:var(--muted);margin-top:4px">Encounter with God — Annual (pro-rated)<br>UEN: S61SS0xxxX (Scripture Union Singapore)</p>
+                <p style="margin-top:10px;color:var(--muted)">Payment reference is generated automatically and matched back to the subscription — no manual reconciliation.</p>
+                <button class="btn small" style="margin-top:10px" onclick="toast()">I have paid</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Option B — Card via Stripe</h3>
+            <div class="field"><label>Card Number</label><input placeholder="4242 4242 4242 4242" onfocus="toast()"></div>
+            <div class="grid two" style="margin-top:0">
+              <div class="field"><label>Expiry</label><input placeholder="MM / YY" onfocus="toast()"></div>
+              <div class="field"><label>CVC</label><input placeholder="•••" onfocus="toast()"></div>
+            </div>
+            <button class="btn primary" style="width:100%;justify-content:center" onclick="toast()">Pay S$32.00</button>
+            <p style="font-size:11px;color:var(--muted);margin-top:8px">🔒 Card details are handled by Stripe — never stored on SU's system.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Auto-receipt after successful payment</h3>
+          <div class="receipt">
+            <div style="font-weight:800;margin-bottom:6px">Scripture Union Singapore — Official Receipt <span style="float:right;color:var(--muted);font-weight:600">R2026-0905</span></div>
+            <div class="rline"><span>Received from</span><span>Tan Wei Ming</span></div>
+            <div class="rline"><span>Encounter with God — Annual subscription (pro-rated, 8 issues)</span><span>S$32.00</span></div>
+            <div class="rline"><span>Payment method</span><span>PayNow · 07 Jul 2026, 10:42 AM</span></div>
+            <div class="rline total"><span>Total received</span><span>S$32.00</span></div>
+          </div>
+          <div class="note good" style="margin-top:14px"><b>Closed loop:</b> payment confirms → receipt issues → subscription activates → stock reserves (for book orders) → constituent record updates. One flow, zero spreadsheets.</div>
+        </div>
+      </section>
+
+      <div class="footnote">Non-working prototype for discussion · Scripture Union Singapore — Digital Transformation of Subscriber, Donor &amp; Volunteer Management System · Megapixel Consulting &amp; Solutions Pte Ltd · Ref Q202607039SU · All names, figures and data shown are fictitious samples.</div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= ADD MODALS (mock — nothing is saved) ================= -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+
+  <!-- New Constituent -->
+  <div class="modal" id="modal-constituent">
+    <div class="modal-head">
+      <h3>New Constituent <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Entity Type</label>
+        <select><option>Individual</option><option>Organisation</option><option>Church</option></select>
+      </div>
+      <div class="field"><label>Full Name / Organisation Name</label><input placeholder="e.g. Rachel Teo Mei Lin"></div>
+      <div class="form-two">
+        <div class="field"><label>Date of Birth (individuals)</label><input placeholder="DD/MM/YYYY"></div>
+        <div class="field"><label>Contact Number</label><input placeholder="9xxx xxxx"></div>
+      </div>
+      <div class="field"><label>Address</label><input placeholder="Block / street / unit / postal code"></div>
+      <div class="field"><label>Email</label><input placeholder="name@example.com"></div>
+      <div class="field"><label>Roles (tick all that apply)</label>
+        <div class="role-checks">
+          <label><input type="checkbox" checked> Subscriber</label>
+          <label><input type="checkbox"> Donor</label>
+          <label><input type="checkbox"> Volunteer</label>
+        </div>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Status</label><select><option>Active</option><option>Inactive</option><option>Unsubscribed</option><option>Deceased</option></select></div>
+        <div class="field"><label>Linked Church (optional)</label><select><option>— None —</option><option>Grace Methodist Church</option><option>Faith Chapel (Bedok)</option></select></div>
+      </div>
+      <div class="note good" style="margin-top:4px"><b>PDPA by design:</b> no NRIC/IC field exists on this form — identification is by name, address, contact number and date of birth. Duplicates are detected automatically on save.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('constituent')">Save Constituent</button></div>
+    </div>
+  </div>
+
+  <!-- New Subscription -->
+  <div class="modal" id="modal-subscription">
+    <div class="modal-head">
+      <h3>New Subscription <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Subscriber</label><select><option>Search existing constituent… (e.g. Tan Wei Ming — SU-000214)</option><option>+ Create new constituent</option></select></div>
+      <div class="field"><label>Publication</label><select><option>Encounter with God — Annual (S$48/yr)</option><option>Encounter with God — Quarterly (S$13/qtr)</option><option>Closer to God — Quarterly (S$13/qtr)</option></select></div>
+      <div class="form-two">
+        <div class="field"><label>No. of Copies</label><input value="1"></div>
+        <div class="field"><label>Sign-up Date</label><input value="07/07/2026"></div>
+      </div>
+      <div class="note info" style="margin-top:2px">Mid-cycle sign-up detected — first payment is <b>pro-rated automatically</b>: 8 of 12 issues remaining → <b>S$32.00</b>. Next full renewal 1 Jan 2027.</div>
+      <div class="field" style="margin-top:12px"><label>Payment Received Via</label><select><option>PayNow</option><option>Card (Stripe)</option><option>Cheque</option><option>Cash</option></select></div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('subscription')">Create Subscription</button></div>
+    </div>
+  </div>
+
+  <!-- Record Donation -->
+  <div class="modal" id="modal-donation">
+    <div class="modal-head">
+      <h3>Record Donation <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Donor</label><select><option>Search existing constituent… (e.g. Grace Methodist Church — SU-000098)</option><option>Anonymous donor</option><option>+ Create new constituent</option></select></div>
+      <div class="form-two">
+        <div class="field"><label>Gift Type</label><select><option>One-time</option><option>Recurring — Monthly</option><option>Recurring — Quarterly</option></select></div>
+        <div class="field"><label>Amount (SGD)</label><input placeholder="e.g. 300.00"></div>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Date Received</label><input value="07/07/2026"></div>
+        <div class="field"><label>Received Via</label><select><option>PayNow</option><option>Bank transfer</option><option>Cheque</option><option>Cash</option></select></div>
+      </div>
+      <div class="field"><label>Designation (optional)</label><select><option>General Fund</option><option>Camps Ministry</option><option>Schools Ministry</option></select></div>
+      <div class="note info" style="margin-top:2px">Receipt <b>R2026-0905</b> will be issued automatically on save and linked to the donor's record.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('donation')">Save &amp; Issue Receipt</button></div>
+    </div>
+  </div>
+
+  <!-- New Inventory Item -->
+  <div class="modal" id="modal-item">
+    <div class="modal-head">
+      <h3>New Inventory Item <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Item Name</label><input placeholder="e.g. Encounter with God (Oct–Dec 2026)"></div>
+      <div class="form-two">
+        <div class="field"><label>Category</label><select><option>Devotional</option><option>Book</option><option>Resource</option></select></div>
+        <div class="field"><label>Selling Price (SGD)</label><input placeholder="e.g. 13.00"></div>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Opening Stock (on hand)</label><input placeholder="e.g. 400"></div>
+        <div class="field"><label>Low-stock Alert Level</label><input placeholder="e.g. 50"></div>
+      </div>
+      <div class="note warn" style="margin-top:2px">Once created, paid orders reserve stock automatically — the sellable quantity can never go below zero, so overselling cannot recur.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('item')">Save Item</button></div>
+    </div>
+  </div>
+
+  <!-- Record Payable -->
+  <div class="modal" id="modal-payable">
+    <div class="modal-head">
+      <h3>Record Payable <span class="badge optional">Optional Module</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-two">
+        <div class="field"><label>Vendor</label><input placeholder="e.g. PrintHub Asia Pte Ltd"></div>
+        <div class="field"><label>Invoice No.</label><input placeholder="e.g. INV-2875"></div>
+      </div>
+      <div class="field"><label>Description</label><input placeholder="e.g. Q4 devotional print run"></div>
+      <div class="form-two">
+        <div class="field"><label>Due Date</label><input placeholder="DD/MM/YYYY"></div>
+        <div class="field"><label>Amount (SGD)</label><input placeholder="e.g. 2,640.00"></div>
+      </div>
+      <div class="field"><label>Approval Routing</label><select><option>Executive Director (default)</option><option>Finance Committee (above S$5,000)</option></select></div>
+      <div class="note info" style="margin-top:2px">On save this enters the approval queue: capture → approve → pay → reconcile against bank statement.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('payable')">Submit for Approval</button></div>
+    </div>
+  </div>
+
+  <!-- Add Staff -->
+  <div class="modal" id="modal-staff">
+    <div class="modal-head">
+      <h3>Add Staff <span class="badge optional">Optional Module</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Full Name</label><input placeholder="e.g. Rachel Teo Mei Lin"></div>
+      <div class="form-two">
+        <div class="field"><label>Designation</label><input placeholder="e.g. Ministry Staff — Schools"></div>
+        <div class="field"><label>Employment Type</label><select><option>Full-time</option><option>Part-time</option><option>Contract</option></select></div>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Start Date</label><input placeholder="DD/MM/YYYY"></div>
+        <div class="field"><label>CMS Access Role</label><select><option>Staff</option><option>Administrator</option><option>Volunteer Coordinator</option><option>Read-only</option></select></div>
+      </div>
+      <div class="note info" style="margin-top:2px">The CMS access role chosen here creates the staff member's system login. When they leave, marking them as "Left" revokes access automatically.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('staff')">Save Staff Record</button></div>
+    </div>
+  </div>
+
+  <!-- Manage Subscription -->
+  <div class="modal" id="modal-managesub">
+    <div class="modal-head">
+      <h3>Manage Subscription <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note info" style="margin:0 0 14px"><b>Grace Methodist Church</b> · Closer to God × 40 copies · Quarterly · Current period <b>Jul – Sep 2026</b> · <span class="status st-paid">Paid</span> · Auto-renew <b>ON</b></div>
+      <div class="form-two">
+        <div class="field"><label>No. of Copies</label><input value="40"></div>
+        <div class="field"><label>Cycle (from next renewal)</label><select><option>Quarterly (S$13/copy/qtr)</option><option>Annual (S$48/copy/yr)</option></select></div>
+      </div>
+      <div class="field"><label>Delivery Address</label><input value="36 Boon Lay Way, Singapore 609844 — attn. SU Coordinator"></div>
+      <div class="field"><label>Auto-renewal</label><select><option>On — invoice before each new period</option><option>Off — lapse at end of current period</option></select></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px">
+        <button class="btn small" onclick="mockSave('managesub')">↻ Renew Now</button>
+        <button class="btn small" onclick="mockSave('managesub')">⏸ Pause Next Issue</button>
+        <button class="btn small danger" onclick="mockSave('cancelsub')">✕ Cancel Subscription</button>
+      </div>
+      <h3 style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Change History (audit trail)</h3>
+      <ul class="hist">
+        <li><span>Copies changed 35 → <b>40</b> by Christine Lim</span><span class="when">12 May 2026</span></li>
+        <li><span>Renewed for Jul – Sep 2026 · S$320.00 · Receipt R2026-0844</span><span class="when">28 Jun 2026</span></li>
+        <li><span>Delivery address updated by Marcus Yeo</span><span class="when">03 Feb 2026</span></li>
+      </ul>
+      <div class="note purple" style="margin-top:12px">Cancelling never deletes anything — the subscription ends at the period close, the record's status updates, and the full history stays on file under the retention policy.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Close</button><button class="btn primary" onclick="mockSave('managesub')">Save Changes</button></div>
+    </div>
+  </div>
+
+  <!-- Manage Recurring Gift -->
+  <div class="modal" id="modal-recurring">
+    <div class="modal-head">
+      <h3>Manage Recurring Gift <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note info" style="margin:0 0 14px"><b>Grace Methodist Church</b> · S$300.00 monthly via PayNow standing instruction · Active since Jan 2024 · Next collection <b>1 Aug 2026</b></div>
+      <div class="form-two">
+        <div class="field"><label>Amount (SGD)</label><input value="300.00"></div>
+        <div class="field"><label>Frequency</label><select><option>Monthly</option><option>Quarterly</option><option>Annually</option></select></div>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Payment Method</label><select><option>PayNow standing instruction</option><option>Card (Stripe)</option><option>GIRO</option></select></div>
+        <div class="field"><label>Designation</label><select><option>General Fund</option><option>Camps Ministry</option><option>Schools Ministry</option></select></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px">
+        <button class="btn small" onclick="mockSave('recurring')">⏭ Skip Next Collection</button>
+        <button class="btn small" onclick="mockSave('recurring')">⏸ Pause Plan</button>
+        <button class="btn small danger" onclick="mockSave('endplan')">✕ End Plan</button>
+      </div>
+      <h3 style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Collection History</h3>
+      <ul class="hist">
+        <li><span>S$300.00 collected · Receipt R2026-0904</span><span class="when">07 Jul 2026</span></li>
+        <li><span>S$300.00 collected · Receipt R2026-0876</span><span class="when">05 Jun 2026</span></li>
+        <li><span>S$300.00 collected · Receipt R2026-0851</span><span class="when">06 May 2026</span></li>
+        <li><span>Amount changed S$250 → S$300 (donor request, noted by Christine Lim)</span><span class="when">14 Apr 2026</span></li>
+      </ul>
+      <div class="note good" style="margin-top:12px">Changes take effect from the <b>next collection</b> — past collections and their receipts are never altered. Ending a plan keeps the full giving history on the donor's record.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Close</button><button class="btn primary" onclick="mockSave('recurring')">Save Changes</button></div>
+    </div>
+  </div>
+
+  <!-- Edit One-time Donation -->
+  <div class="modal" id="modal-editdon">
+    <div class="modal-head">
+      <h3>Edit Donation <span class="badge core">CMS Core</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note info" style="margin:0 0 14px">One-time gift · <b>Receipt R2026-0903</b> issued 05 Jul 2026 · recorded by Christine Lim</div>
+      <div class="form-two">
+        <div class="field"><label>Donor</label><select><option>Anonymous</option><option>Link to existing constituent…</option></select></div>
+        <div class="field"><label>Amount (SGD)</label><input value="1,000.00"></div>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Date Received</label><input value="05/07/2026"></div>
+        <div class="field"><label>Received Via</label><select><option>Bank transfer</option><option>PayNow</option><option>Cheque</option><option>Cash</option></select></div>
+      </div>
+      <div class="field"><label>Designation</label><select><option>General Fund</option><option>Camps Ministry</option><option>Schools Ministry</option></select></div>
+      <div class="note warn" style="margin-top:2px"><b>Receipt integrity:</b> saving a correction <b>voids receipt R2026-0903</b> and issues a replacement with a new number. Both are kept on file with a full audit trail of who changed what, and when.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn small danger" onclick="mockSave('voiddon')">Void Donation &amp; Receipt</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('editdon')">Save Correction &amp; Reissue Receipt</button></div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast">This is a non-working prototype — for illustration only.</div>
+
+<script>
+  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",reports:"Reports & Data Extraction",inventory:"Inventory",admin:"Admin & Access",accounting:"Accounting Module (Optional)",hr:"HR Module — Simple (Optional)",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)"};
+
+  function showScreen(id,el){
+    if(el&&el.classList.contains('locked')){toastMsg("The current role does not have access to this area — role-based access control in action.");return;}
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+    document.getElementById('screen-'+id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
+    if(el){el.classList.add('active');}
+    document.getElementById('screen-title').textContent=titles[id]||id;
+    window.scrollTo(0,0);
+  }
+
+  function setRole(role){
+    var banner=document.getElementById('rbacBanner');
+    var admin=document.getElementById('nav-admin');
+    if(role==='Administrator'){
+      banner.classList.remove('show');admin.classList.remove('locked');
+    }else{
+      admin.classList.add('locked');
+      var msg={'Staff':'🔐 Role-based view: <b>Staff</b> can manage records, donations and reports, but cannot access Admin & Access (greyed out in the menu).',
+               'Volunteer Coordinator':'🔐 Role-based view: <b>Volunteer Coordinator</b> can view records and edit volunteer details only. Donations, exports and Admin are restricted.',
+               'Read-only':'🔐 Role-based view: <b>Read-only</b> can view information but cannot edit, export, or access Admin.'}[role];
+      banner.innerHTML=msg;banner.classList.add('show');
+      if(document.getElementById('screen-admin').classList.contains('active')){
+        showScreen('dashboard',document.querySelector('[data-screen="dashboard"]'));
+      }
+    }
+  }
+
+  function openDetail(type){
+    document.querySelectorAll('.detail-panel').forEach(function(p){p.classList.remove('open')});
+    var p=document.getElementById('detail-'+type);
+    p.classList.add('open');
+    p.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function closeDetail(){document.querySelectorAll('.detail-panel').forEach(function(p){p.classList.remove('open')});}
+
+  function portalTab(id,el){
+    document.querySelectorAll('.portal-pane').forEach(function(p){p.classList.remove('active')});
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.portal-tab').forEach(function(t){t.classList.remove('active')});
+    el.classList.add('active');
+  }
+
+  var savedLabels={constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"payable",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)"};
+  function openModal(id){
+    document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open')});
+    document.getElementById('modal-'+id).classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeModal(){document.getElementById('overlay').classList.remove('open');}
+  function mockSave(id){
+    closeModal();
+    toastMsg("✔ In the real system, this "+(savedLabels[id]||"record")+" would now be saved — in this prototype, nothing is stored.");
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  var toastTimer=null;
+  function toastMsg(m){
+    var t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600);
+  }
+  function toast(){toastMsg("This is a non-working prototype — for illustration only.");}
+</script>
+</body>
+</html>
