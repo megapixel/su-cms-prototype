@@ -232,8 +232,12 @@
       <div class="nav-group">Good to Have <span class="opt-pill">OPTIONAL</span></div>
       <a class="nav-item" data-screen="accounting" onclick="showScreen('accounting',this)"><span class="ico">🧾</span>Accounting</a>
       <a class="nav-item" data-screen="hr" onclick="showScreen('hr',this)"><span class="ico">🪪</span>HR (Simple)</a>
+      <a class="nav-item" data-screen="payroll" onclick="showScreen('payroll',this)"><span class="ico">💰</span>Payroll</a>
       <a class="nav-item" data-screen="portal" onclick="showScreen('portal',this)"><span class="ico">🌐</span>Web Portal</a>
       <a class="nav-item" data-screen="payments" onclick="showScreen('payments',this)"><span class="ico">💳</span>Payment Gateway</a>
+
+      <div class="nav-group">Connected Systems</div>
+      <a class="nav-item" data-screen="integration" onclick="showScreen('integration',this)"><span class="ico">🔗</span>Integration Hub</a>
     </nav>
     <div class="sidebar-foot">
       Prepared by Megapixel Consulting &amp; Solutions Pte Ltd<br>Ref: Q202607039SU · July 2026
@@ -711,6 +715,19 @@
           </table>
         </div></div>
 
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Journal</th><th>Source</th><th>Description</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>JE-1042</td><td><span class="chip sub">CMS — Donations</span></td><td>Donation income, receipt R2026-1204 (Grace Methodist Church)</td><td>09 Nov 2026</td><td>S$300.00</td><td><span class="status st-paid">Auto-posted</span></td></tr>
+              <tr><td>JE-1041</td><td><span class="chip sub">CMS — Inventory</span></td><td>Book sales, order BK-0233 (3 items)</td><td>08 Nov 2026</td><td>S$75.00</td><td><span class="status st-paid">Auto-posted</span></td></tr>
+              <tr><td>JE-1038</td><td><span class="chip vol">Payroll</span></td><td>Oct 2026 payroll — salaries S$15,400 + employer CPF S$2,618</td><td>31 Oct 2026</td><td>S$18,018.00</td><td><span class="status st-paid">Auto-posted</span></td></tr>
+              <tr><td>JE-1035</td><td><span class="chip don">Manual</span></td><td>Office maintenance accrual, INV-2866</td><td>28 Oct 2026</td><td>S$480.00</td><td><span class="status st-pending">Draft</span></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+        <div class="note good"><b>Connected:</b> journals marked "Auto-posted" came from the CMS and Payroll modules — donations, subscriptions, book sales and salary runs land in the ledger by themselves. See the <b>Integration Hub</b> for the full picture.</div>
+
         <div class="note warn"><b>Optional module (costed for reference):</b> automates the payables workflow — capture invoice, approve, pay, reconcile against bank statement — replacing the current manual process. Designed so data can flow into a full accounting package (e.g. Xero/QuickBooks) later.</div>
       </section>
 
@@ -747,7 +764,7 @@
               <li>Basic leave record (optional, manual entry)</li>
             </ul>
           </div>
-          <div class="note warn" style="margin-top:0"><b>Optional module (costed for reference):</b> this is not a payroll or full HRIS system. Its main value is tying staff records to system access, so departures automatically trigger access review — a key part of safe staff handover.</div>
+          <div class="note warn" style="margin-top:0"><b>Optional module (costed for reference):</b> this is not a full HRIS system. Its main value is tying staff records to system access, so departures automatically trigger access review — a key part of safe staff handover. If the <b>Payroll</b> extension is added, these same records drive the monthly payroll run — see the <b>Integration Hub</b>.</div>
         </div>
       </section>
 
@@ -880,6 +897,166 @@
           </div>
           <div class="note good" style="margin-top:14px"><b>Closed loop:</b> payment confirms → receipt issues → subscription activates → stock reserves (for book orders) → constituent record updates. One flow, zero spreadsheets.</div>
         </div>
+      </section>
+
+      <!-- ========== 12. PAYROLL (OPTIONAL) ========== -->
+      <section class="screen" id="screen-payroll">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Payroll Module <span class="badge optional">Good to Have · Optional</span></h2>
+            <p class="desc">Monthly payroll runs computed from HR staff records, with CPF handled automatically and every run posted straight into Accounting. Indicative module — not in the current quotation; can be scoped and priced as an extension.</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">⬇ CPF Submission File</button>
+            <button class="btn primary" onclick="openModal('runpayroll')">▶ Run Payroll — Nov 2026</button>
+          </div>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Gross Payroll — Nov 2026</div><div class="kpi-value">S$ 15,400</div><div class="kpi-note">4 active staff (from HR module)</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Employer CPF</div><div class="kpi-value">S$ 2,618</div><div class="kpi-note">Computed automatically</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Total Staff Cost</div><div class="kpi-value">S$ 18,018</div><div class="kpi-note">Posts to Accounting as one journal</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Next Pay Date</div><div class="kpi-value">25 Nov</div><div class="kpi-note warn">Run pending approval</div></div>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Staff (from HR)</th><th>Designation</th><th>Gross</th><th>Employee CPF</th><th>Employer CPF</th><th>Net Pay</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><b>Christine Lim</b></td><td>Executive — Pastoral Care / Ops</td><td>S$5,800.00</td><td>S$1,160.00</td><td>S$986.00</td><td><b>S$4,640.00</b></td><td><span class="status st-pending">Pending run</span></td><td><button class="btn small" onclick="toast()">Payslip</button></td></tr>
+              <tr><td><b>Marcus Yeo</b></td><td>Ministry Staff — Schools</td><td>S$4,600.00</td><td>S$920.00</td><td>S$782.00</td><td><b>S$3,680.00</b></td><td><span class="status st-pending">Pending run</span></td><td><button class="btn small" onclick="toast()">Payslip</button></td></tr>
+              <tr><td><b>Grace Foo</b></td><td>Admin Assistant (Part-time)</td><td>S$1,800.00</td><td>S$360.00</td><td>S$306.00</td><td><b>S$1,440.00</b></td><td><span class="status st-pending">Pending run</span></td><td><button class="btn small" onclick="toast()">Payslip</button></td></tr>
+              <tr><td><b>Samuel Ng</b></td><td>Camps Coordinator (Contract)</td><td>S$3,200.00</td><td>S$640.00</td><td>S$544.00</td><td><b>S$2,560.00</b></td><td><span class="status st-pending">Pending run</span></td><td><button class="btn small" onclick="toast()">Payslip</button></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Sample Payslip — October 2026</h3>
+            <div class="receipt">
+              <div style="font-weight:800;margin-bottom:6px">Scripture Union Singapore — Payslip <span style="float:right;color:var(--muted);font-weight:600">Oct 2026</span></div>
+              <div class="rline"><span>Employee</span><span>Marcus Yeo — Ministry Staff (Schools)</span></div>
+              <div class="rline"><span>Basic Salary</span><span>S$4,600.00</span></div>
+              <div class="rline"><span>Employee CPF (20%)</span><span>− S$920.00</span></div>
+              <div class="rline total"><span>Net Pay (paid 25 Oct 2026)</span><span>S$3,680.00</span></div>
+              <div class="rline" style="color:var(--muted);font-size:11.5px"><span>Employer CPF (17%)</span><span>S$782.00</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>What's automated</h3>
+              <ul class="check-list">
+                <li>Staff, salary and employment type pulled from the HR module</li>
+                <li>CPF employee/employer contributions computed per run</li>
+                <li>Payslips generated and emailed to staff</li>
+                <li>CPF e-submission file exported monthly</li>
+                <li>Salary + CPF journal posted to Accounting automatically</li>
+              </ul>
+            </div>
+            <div class="note warn" style="margin-top:14px"><b>Indicative module:</b> payroll is not part of quotation Q202607039SU. It is shown here so SU can see how a payroll extension would sit on the same platform — happy to scope and price it separately.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 13. INTEGRATION HUB ========== -->
+      <section class="screen" id="screen-integration">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Integration Hub <span class="badge core">One Platform</span></h2>
+            <p class="desc">CMS, Accounting, Payroll and HR are modules of <b>one system on one shared database</b> — not four separate products stitched together. Data entered once flows everywhere it is needed, with no re-keying and no CSV shuffling between systems.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>How the modules connect</h3>
+          <svg viewBox="0 0 920 410" style="width:100%;height:auto" role="img" aria-label="Diagram showing data flows between CMS, Accounting, Payroll and HR modules">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <!-- platform boundary -->
+            <rect x="15" y="12" width="890" height="355" rx="16" fill="none" stroke="#94a3b8" stroke-dasharray="7 6" stroke-width="1.5"/>
+            <text x="460" y="395" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748b" letter-spacing="1">ONE PLATFORM · ONE SHARED DATABASE · ONE LOGIN</text>
+
+            <!-- CMS box -->
+            <rect x="330" y="35" width="260" height="88" rx="12" fill="#e8f0fa" stroke="#1d4e89" stroke-width="2"/>
+            <text x="460" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4e89">CMS Core</text>
+            <text x="460" y="92" text-anchor="middle" font-size="10.5" fill="#1e4062">Constituents · Subscriptions · Donations</text>
+            <text x="460" y="107" text-anchor="middle" font-size="10.5" fill="#1e4062">Inventory · Receipts · RBAC</text>
+
+            <!-- HR box -->
+            <rect x="45" y="255" width="215" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
+            <text x="152" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#92610c">HR (Simple)</text>
+            <text x="152" y="312" text-anchor="middle" font-size="10.5" fill="#92610c">Staff records · Roles</text>
+            <text x="152" y="327" text-anchor="middle" font-size="10.5" fill="#92610c">Joiners &amp; leavers</text>
+
+            <!-- Payroll box -->
+            <rect x="352" y="255" width="215" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
+            <text x="459" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#92610c">Payroll</text>
+            <text x="459" y="312" text-anchor="middle" font-size="10.5" fill="#92610c">Monthly runs · CPF</text>
+            <text x="459" y="327" text-anchor="middle" font-size="10.5" fill="#92610c">Payslips</text>
+
+            <!-- Accounting box -->
+            <rect x="662" y="145" width="215" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
+            <text x="769" y="180" text-anchor="middle" font-size="15" font-weight="800" fill="#92610c">Accounting</text>
+            <text x="769" y="202" text-anchor="middle" font-size="10.5" fill="#92610c">Journals · Payables</text>
+            <text x="769" y="217" text-anchor="middle" font-size="10.5" fill="#92610c">Reconciliation</text>
+
+            <!-- HR -> CMS -->
+            <path d="M152,255 L152,79 L322,79" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="160" y="165" font-size="11" font-weight="700" fill="#475569">Staff access roles (RBAC)</text>
+            <!-- HR -> Payroll -->
+            <path d="M260,299 L344,299" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="302" y="288" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Staff &amp; salary</text>
+            <!-- Payroll -> Accounting -->
+            <path d="M567,299 L769,299 L769,241" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="655" y="288" font-size="11" font-weight="700" fill="#475569">Salary &amp; CPF journals</text>
+            <!-- CMS -> Accounting -->
+            <path d="M590,79 L769,79 L769,137" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="605" y="68" font-size="11" font-weight="700" fill="#475569">Receipts, donations &amp; sales income</text>
+          </svg>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div class="table-card" style="margin-top:16px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>When</th><th>Flow</th><th>What Happened</th><th>Reference</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>09 Nov, 2:02 PM</td><td>CMS → Accounting</td><td>Donation receipt (S$300, Grace Methodist Church) posted as income journal</td><td>R2026-1204 → JE-1042</td><td><span class="status st-paid">Synced</span></td></tr>
+                <tr><td>08 Nov, 9:15 AM</td><td>CMS → Accounting</td><td>Book sale (3 items, S$75) posted; stock reserved in Inventory</td><td>BK-0233 → JE-1041</td><td><span class="status st-paid">Synced</span></td></tr>
+                <tr><td>05 Nov, 5:30 PM</td><td>HR → CMS</td><td>New staff Rachel Teo — CMS login provisioned with Staff role</td><td>HR-0107</td><td><span class="status st-paid">Synced</span></td></tr>
+                <tr><td>31 Oct, 6:00 PM</td><td>Payroll → Accounting</td><td>Oct 2026 payroll posted (salaries S$15,400 + employer CPF S$2,618)</td><td>PR-2026-10 → JE-1038</td><td><span class="status st-paid">Synced</span></td></tr>
+                <tr><td>31 Oct, 6:00 PM</td><td>HR → Payroll</td><td>Part-time hours updated for Grace Foo ahead of payroll run</td><td>HR-0105</td><td><span class="status st-paid">Synced</span></td></tr>
+                <tr><td>28 Oct, 11:40 AM</td><td>HR → CMS</td><td>Ruth Heng marked as left — CMS access revoked automatically</td><td>HR-0104</td><td><span class="status st-paid">Synced</span></td></tr>
+              </tbody>
+            </table>
+          </div></div>
+
+          <div style="margin-top:16px">
+            <div class="card">
+              <h3>Why this matters</h3>
+              <ul class="check-list">
+                <li>Enter data once — it flows to every module that needs it</li>
+                <li>Every receipt is already a journal entry — month-end is reconciliation, not re-keying</li>
+                <li>Staff joiners/leavers update payroll and system access in one step</li>
+                <li>One export covers everything — no vendor lock-in anywhere</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <h3>Explore the modules</h3>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="btn" onclick="go('constituents')">👥 CMS — Constituents</button>
+                <button class="btn" onclick="go('accounting')">🧾 Accounting</button>
+                <button class="btn" onclick="go('payroll')">💰 Payroll</button>
+                <button class="btn" onclick="go('hr')">🪪 HR (Simple)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note info"><b>Scope note:</b> CMS Core is the quoted starting module. Accounting and HR are costed for reference in Q202607039SU; Payroll is indicative and can be quoted as an extension. Because all modules share one platform, each can be switched on later without migration or re-integration work.</div>
       </section>
 
       <div class="footnote">Non-working prototype for discussion · Scripture Union Singapore — Digital Transformation of Subscriber, Donor &amp; Volunteer Management System · Megapixel Consulting &amp; Solutions Pte Ltd · Ref Q202607039SU · All names, figures and data shown are fictitious samples.</div>
@@ -1143,12 +1320,41 @@
     </div>
   </div>
 
+  <!-- Run Payroll -->
+  <div class="modal" id="modal-runpayroll">
+    <div class="modal-head">
+      <h3>Run Payroll — November 2026 <span class="badge optional">Optional Module</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note info" style="margin:0 0 14px">4 active staff pulled from the <b>HR module</b> · pay date <b>25 Nov 2026</b></div>
+      <div class="receipt" style="margin-top:0">
+        <div class="rline"><span>Gross salaries</span><span>S$15,400.00</span></div>
+        <div class="rline"><span>Employee CPF (deducted)</span><span>− S$3,080.00</span></div>
+        <div class="rline"><span>Net pay to staff (4 payslips)</span><span>S$12,320.00</span></div>
+        <div class="rline"><span>Employer CPF</span><span>S$2,618.00</span></div>
+        <div class="rline total"><span>Total staff cost — posts to Accounting as JE-1051</span><span>S$18,018.00</span></div>
+      </div>
+      <ul class="check-list" style="margin-top:12px">
+        <li>Payslips generated and emailed to each staff member</li>
+        <li>CPF e-submission file prepared for the month</li>
+        <li>Salary &amp; CPF journal auto-posted to Accounting</li>
+      </ul>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('runpayroll')">Approve &amp; Run Payroll</button></div>
+    </div>
+  </div>
+
 </div>
 
 <div id="toast">This is a non-working prototype — for illustration only.</div>
 
 <script>
-  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",reports:"Reports & Data Extraction",inventory:"Inventory",admin:"Admin & Access",accounting:"Accounting Module (Optional)",hr:"HR Module — Simple (Optional)",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)"};
+  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",reports:"Reports & Data Extraction",inventory:"Inventory",admin:"Admin & Access",accounting:"Accounting Module (Optional)",hr:"HR Module — Simple (Optional)",payroll:"Payroll Module (Optional)",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)",integration:"Integration Hub — Connected Systems"};
+
+  function go(id){showScreen(id, document.querySelector('[data-screen="'+id+'"]'));}
 
   function showScreen(id,el){
     if(el&&el.classList.contains('locked')){toastMsg("The current role does not have access to this area — role-based access control in action.");return;}
@@ -1192,7 +1398,7 @@
     el.classList.add('active');
   }
 
-  var savedLabels={constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"payable",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)"};
+  var savedLabels={constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"payable",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)",runpayroll:"payroll run (payslips issued, journal posted to Accounting)"};
   function openModal(id){
     document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open')});
     document.getElementById('modal-'+id).classList.add('open');
