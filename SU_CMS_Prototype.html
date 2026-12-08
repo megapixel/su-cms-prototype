@@ -235,6 +235,59 @@
   .x-list li::before{content:"✕";color:var(--slate);font-weight:800;margin-right:8px}
   .dropzone{border:2px dashed #cbd5e1;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px;cursor:pointer;background:#fafbfd}
   .dropzone:hover{border-color:var(--blue-mid);color:var(--blue)}
+  /* v4: drill-down pages */
+  .grid>*{min-width:0}
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+  .crumbs a{color:var(--blue-mid);font-weight:600;cursor:pointer}
+  .crumbs a:hover{text-decoration:underline}
+  .crumbs b{color:var(--text)}
+  .tabbar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-top:18px;overflow-x:auto}
+  .tabbar .t{padding:9px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+  .tabbar .t:hover{color:var(--blue)}
+  .tabbar .t.active{color:var(--blue);border-bottom-color:var(--blue)}
+  .tabpane{display:none}.tabpane.active{display:block}
+  .steps.five{grid-template-columns:repeat(5,1fr)}
+  @media(max-width:1100px){.steps.five{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:700px){.steps.five{grid-template-columns:1fr 1fr}}
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total-row td{font-weight:800;background:#f8fafc;border-top:2px solid var(--border)}
+  .hint-inline{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:6px}
+  .payslip{border:1px solid var(--border);border-radius:12px;background:#fff;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .paper{border:1px solid var(--border);border-radius:6px;background:#fffdf8;padding:14px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .paper .rline{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #e5e7eb}
+  .barrow{display:grid;grid-template-columns:110px 1fr 80px;gap:10px;align-items:center;font-size:12.5px;margin:7px 0}
+  .barrow b{text-align:right;font-variant-numeric:tabular-nums}
+  .barrow .track{background:var(--slate-bg);border-radius:6px;height:12px;overflow:hidden}
+  .barrow .track span{display:block;height:100%;background:var(--blue-mid);border-radius:6px}
+  .tile.link{cursor:pointer;border-style:solid;border-color:var(--border);transition:border-color .15s,box-shadow .15s}
+  .tile.link:hover{border-color:var(--blue-mid);box-shadow:0 2px 8px rgba(29,78,137,.12)}
+  .tagx{display:inline-block;background:#fff4dc;color:#8a5a00;border:1px solid #f1d38a;border-radius:999px;font-size:10.5px;font-weight:700;padding:1px 7px;margin-left:4px;vertical-align:middle}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin:8px 2px 0}
+  .capgrid{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:16px}
+  .capgrid>*{min-width:0}
+  @media (max-width:1200px){.capgrid{grid-template-columns:1fr}}
+  .mail{border:1px solid var(--border,#e3e8ef);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;cursor:pointer}
+  .mail:hover{background:var(--blue-light)}
+  .mail.active{border-color:var(--blue-mid);background:var(--blue-light);cursor:default}
+  .mail .from{font-weight:700}
+  .mail .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;margin-top:4px}
+  .captable{width:100%;border-collapse:collapse;font-size:12.5px}
+  .captable td{padding:6px 8px;border-bottom:1px solid #eef2f6;vertical-align:top}
+  .captable td:first-child{color:var(--muted);width:100px;white-space:nowrap}
+  .capf .val{display:none}
+  .capf.filled .val{display:inline;animation:capflash .6s ease}
+  .capf.filled .ph{display:none}
+  .capf .ph{color:#b8c2cf}
+  .capf .sub{display:block;font-size:11px;color:var(--muted)}
+  @keyframes capflash{from{background:#fff4dc}to{background:transparent}}
+  .conf{display:inline-block;font-size:10.5px;font-weight:700;color:#1f7a4d;background:#e5f6ed;border-radius:999px;padding:0 6px;margin-left:4px}
+  .conf.lo{color:#8a5a00;background:#fff4dc}
+  .radio-list{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
+  .radio-list label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border,#e3e8ef);border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer}
+  .radio-list label.best{border-color:var(--blue-mid);background:var(--blue-light)}
+  .radio-list small{display:block;color:var(--muted);font-size:11.5px}
+  .olist{margin:4px 0 0 18px;font-size:13px;line-height:1.6}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -267,12 +320,12 @@
 
       <div class="nav-group">Add-ons <span class="opt-pill">OPTIONAL · EXTRA</span></div>
       <a class="nav-item" data-screen="accounting" onclick="showScreen('accounting',this)"><span class="ico">🧾</span>Accounting</a>
-      <a class="nav-item" data-screen="hr" onclick="showScreen('hr',this)"><span class="ico">🪪</span>HR (Simple)</a>
+      <a class="nav-item" data-screen="hr" onclick="showScreen('hr',this)"><span class="ico">🪪</span>HR</a>
       <a class="nav-item" data-screen="portal" onclick="showScreen('portal',this)"><span class="ico">🌐</span>Web Portal</a>
       <a class="nav-item" data-screen="payments" onclick="showScreen('payments',this)"><span class="ico">💳</span>Payment Gateway</a>
+      <a class="nav-item" data-screen="payroll" id="nav-payroll" onclick="showScreen('payroll',this)"><span class="ico">💰</span>Payroll</a>
 
-      <div class="nav-group">Connected Tools</div>
-      <a class="nav-item" data-screen="payroll" onclick="showScreen('payroll',this)"><span class="ico">💰</span>Payroll (via provider)</a>
+      <div class="nav-group">Big Picture</div>
       <a class="nav-item" data-screen="integration" onclick="showScreen('integration',this)"><span class="ico">🔗</span>How It Fits Together</a>
 
       <div class="nav-group">Future Phase</div>
@@ -345,6 +398,19 @@
             <div class="note info" style="margin-top:18px"><b>One record, many roles.</b> 412 constituents currently hold more than one role (e.g. subscriber + donor + volunteer) — tracked under a single unified record, not duplicates.</div>
           </div>
         </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Suggested demo walk-through <span style="font-weight:600;color:var(--muted);font-size:12px">click any card to drill in</span></h3>
+          <div class="tiles" style="margin-top:6px">
+            <div class="tile link" onclick="go('profile')"><h4>👤 1 · A supporter's full picture</h4><p>One record: giving, subscription, volunteering, consent and audit trail.</p></div>
+            <div class="tile link" onclick="go('mailing')"><h4>📬 2 · Quarterly mailing run</h4><p>Mailing list and labels straight from active subscriptions.</p></div>
+            <div class="tile link" onclick="go('funds')"><h4>💝 3 · Funds &amp; restricted gifts</h4><p>What came in and went out of each fund.</p></div>
+            <div class="tile link" onclick="go('tax')"><h4>🏛️ 4 · Tax deductions</h4><p>Getting the IRAS donation file ready.</p></div>
+            <div class="tile link" onclick="showBill('2874')"><h4>🧾 5 · Approve a bill</h4><p>A supplier invoice from inbox to Xero.</p></div>
+            <div class="tile link" onclick="go('payrun')"><h4>💰 6 · Monthly payroll</h4><p>Pay run, payslips, CPF and the journal to Xero.</p></div>
+            <div class="tile link" onclick="showStaff('marcus')"><h4>🪪 7 · Staff record</h4><p>Joining, access, pay and leaving, all on one record.</p></div>
+            <div class="tile link" onclick="go('integration')"><h4>🔗 8 · How it fits together</h4><p>What talks to what, on one page.</p></div>
+          </div>
+        </div>
         <div class="note info"><b>Where do the official books live?</b> In your accounting software (e.g. Xero or QuickBooks), exactly as today. This system records donations, subscriptions and sales, then sends summary entries there — it does not replace it. See <a href="#" onclick="go('integration');return false"><b>How It Fits Together</b></a>.</div>
       </section>
 
@@ -392,6 +458,7 @@
               <div style="margin-top:6px"><span class="chip sub">Subscriber</span><span class="chip don">Donor</span><span class="chip vol">Volunteer</span> <span class="status st-active" style="margin-left:6px">Active</span></div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn small primary" onclick="go('profile')">Open full profile →</button>
               <button class="btn small" onclick="toast()">✏️ Edit</button>
               <button class="btn small" onclick="toast()">Change Status ▾</button>
               <button class="btn small" onclick="closeDetail()">✕ Close</button>
@@ -551,7 +618,7 @@
           </div>
         </div>
 
-        <div class="note good"><b>Mailing list, one click.</b> The current quarter's mailing list (names, addresses, copy counts) is generated straight from active subscriptions — replacing manual list preparation across spreadsheets.</div>
+        <div class="note good"><b>Mailing list, one click.</b> The current quarter's mailing list (names, addresses, copy counts) is generated straight from active subscriptions — replacing manual list preparation across spreadsheets. <a href="#" onclick="go('mailing');return false"><b>Open the Oct–Dec mailing list →</b></a></div>
         <div class="note info"><b>Not a donation:</b> subscription payments get an ordinary receipt and are never included in the IRAS tax-deduction file.</div>
       </section>
 
@@ -562,7 +629,7 @@
             <h2 class="sc-title">Donations <span class="badge core">CMS Core</span></h2>
             <p class="desc">One-time and recurring gifts recorded against the same unified constituent record, with receipts issued from the system.</p>
           </div>
-          <button class="btn primary" onclick="openModal('donation')">+ Record Donation</button>
+          <div style="display:flex;gap:8px"><button class="btn" onclick="go('funds')">💼 Funds</button><button class="btn primary" onclick="openModal('donation')">+ Record Donation</button></div>
         </div>
         <div class="scope in"><span class="tag">✓ Included in quote</span><span>Part of CMS Core (S$20,000) — including funds and tax-deduction tagging.</span></div>
 
@@ -652,7 +719,7 @@
               <h3>Saved Reports</h3>
               <ul class="check-list">
                 <li>Quarterly mailing list (labels)</li>
-                <li>Donors — YTD giving summary</li>
+                <li><a href="#" onclick="go('rptdonors');return false">Donors — YTD giving summary →</a></li>
                 <li>Volunteers by ministry area</li>
                 <li>Lapsed subscribers — follow-up</li>
                 <li>Records due for retention review</li>
@@ -682,7 +749,7 @@
             <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>On Hand</th><th>Reserved (paid orders)</th><th>Available to Sell</th><th>Status</th></tr></thead>
             <tbody>
               <tr><td><b>Encounter with God (Jul–Sep 2026)</b></td><td>Devotional</td><td>S$13.00</td><td>420</td><td>385</td><td>35</td><td><span class="status st-active">In stock</span></td></tr>
-              <tr><td><b>Closer to God (Jul–Sep 2026)</b></td><td>Devotional</td><td>S$13.00</td><td>96</td><td>88</td><td>8</td><td><span class="status st-unsub">Low stock</span></td></tr>
+              <tr class="clickable" onclick="go('item')"><td><b>Closer to God (Jul–Sep 2026)</b> →</td><td>Devotional</td><td>S$13.00</td><td>96</td><td>88</td><td>8</td><td><span class="status st-unsub">Low stock</span></td></tr>
               <tr><td><b>Children's Holiday Devotional 2026</b></td><td>Book</td><td>S$9.50</td><td>18</td><td>12</td><td>6</td><td><span class="status st-unsub">Low stock</span></td></tr>
               <tr><td><b>SU 60th Anniversary Commemorative Book</b></td><td>Book</td><td>S$25.00</td><td>240</td><td>31</td><td>209</td><td><span class="status st-active">In stock</span></td></tr>
               <tr><td><b>Camp Songbook (2024 ed.)</b></td><td>Resource</td><td>S$6.00</td><td>0</td><td>0</td><td>0</td><td><span class="status st-overdue">Out of stock</span></td></tr>
@@ -716,6 +783,7 @@
                 <tr><td>Archive / change status</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
                 <tr><td>Manage users &amp; roles</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
                 <tr><td>Retention settings</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>View pay &amp; run payroll</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
                 <tr><td>See full NRIC/FIN (tax deduction)</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
               </tbody>
             </table>
@@ -753,17 +821,20 @@
       <section class="screen" id="screen-accounting">
         <div class="screen-head">
           <div>
-            <h2 class="sc-title">Accounting Add-on <span class="badge optional">Optional · S$4,000</span></h2>
-            <p class="desc">Bills to pay and money coming in — approved, matched and sent to your accounting software. Your official books stay exactly where they are today.</p>
+            <h2 class="sc-title">Accounting <span class="badge optional">Optional · S$4,000</span></h2>
+            <p class="desc">Bills to pay and money coming in: approved, matched and sent to your accounting software. Your official books stay exactly where they are today.</p>
           </div>
-          <button class="btn primary" onclick="openModal('payable')">+ Upload a Bill</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="go('capture')">📧 Bills Inbox · CaptureNow <span class="tagx">1 new</span></button>
+            <button class="btn primary" onclick="openModal('payable')">+ Upload a Bill</button>
+          </div>
         </div>
         <div class="scope opt"><span class="tag">＋ Optional add-on · S$4,000</span><span>Not included unless SU chooses it. Works alongside your accounting software (e.g. Xero or QuickBooks) — it does not replace it.</span></div>
 
         <div class="card" style="margin-top:16px">
           <h3>How a bill gets paid — no typing it twice</h3>
           <div class="steps">
-            <div class="step done"><div class="num">1</div><b>Bill arrives</b><span>Upload the supplier's PDF, or forward their email to your bills inbox</span></div>
+            <div class="step done"><div class="num">1</div><b>Bill arrives</b><span>Emailed to the bills inbox and read by CaptureNow, or uploaded by hand</span></div>
             <div class="step done"><div class="num">2</div><b>Manager approves</b><span>One click, from a phone or desk — fund and account code already filled in</span></div>
             <div class="step done"><div class="num">3</div><b>Sent to your accounting software</b><span>It becomes a bill in Xero / QuickBooks automatically</span></div>
             <div class="step"><div class="num">4</div><b>Paid &amp; matched</b><span>Paid in the weekly payment run, then matched to the bank statement</span></div>
@@ -772,66 +843,90 @@
 
         <div class="grid kpi">
           <div class="card kpi-card"><div class="kpi-label">Bills to Pay</div><div class="kpi-value">S$ 4,370</div><div class="kpi-note">3 bills</div></div>
-          <div class="card kpi-card"><div class="kpi-label">Waiting for Approval</div><div class="kpi-value">1</div><div class="kpi-note warn">S$2,640 · PrintHub Asia</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Waiting for Approval</div><div class="kpi-value">2</div><div class="kpi-note warn">S$3,120 · 1 overdue</div></div>
           <div class="card kpi-card"><div class="kpi-label">Money In, Not Yet Matched to Bank</div><div class="kpi-value">3</div><div class="kpi-note warn">From bank statement 07 Jul</div></div>
-          <div class="card kpi-card"><div class="kpi-label">Sent to Accounting (Jun)</div><div class="kpi-value">4</div><div class="kpi-note up">Summary entries, split by fund</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Sent to Accounting (Jun)</div><div class="kpi-value">5</div><div class="kpi-note up">Summary entries, split by fund</div></div>
         </div>
 
-        <h3 class="sub-h">Bills to pay</h3>
+        <h3 class="sub-h">Bills to pay <span class="hint-inline">click a bill to open it</span></h3>
         <div class="table-card" style="margin-top:8px"><div class="table-scroll">
           <table>
-            <thead><tr><th>Bill</th><th>Supplier</th><th>What For</th><th>Fund · Account</th><th>Due</th><th>Amount</th><th>Stage</th><th>Action</th></tr></thead>
+            <thead><tr><th>Bill</th><th>Supplier</th><th>What For</th><th>Fund · Account</th><th>Due</th><th class="num">Amount</th><th>Stage</th><th>Action</th></tr></thead>
             <tbody>
-              <tr><td>INV-2874</td><td>PrintHub Asia Pte Ltd</td><td>Oct–Dec 2026 devotional print run</td><td><span class="chip fund">General</span> 5100 Printing</td><td>15 Jul 2026</td><td>S$2,640.00</td><td><span class="status st-pending">Waiting for approval</span></td><td><button class="btn small primary" onclick="mockSave('approvebill')">Approve</button></td></tr>
-              <tr><td>INV-2871</td><td>SingPost</td><td>Bulk mailing — Jul issue</td><td><span class="chip fund">General</span> 5110 Postage</td><td>12 Jul 2026</td><td>S$1,250.00</td><td><span class="status st-active">In Xero · 10 Jul payment run</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-              <tr><td>INV-2866</td><td>Armenian St Facilities</td><td>Office maintenance — Jun</td><td><span class="chip fund">General</span> 5200 Premises</td><td>03 Jul 2026</td><td>S$480.00</td><td><span class="status st-overdue">Overdue</span></td><td><button class="btn small" onclick="toast()">Chase</button></td></tr>
-              <tr><td>INV-2860</td><td>CampSite SG</td><td>Year-End Camp venue deposit</td><td><span class="chip fund">Camps · restricted</span> 5300 Camp costs</td><td>28 Jun 2026</td><td>S$2,770.00</td><td><span class="status st-paid">Paid &amp; matched</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
+              <tr class="clickable" onclick="showBill('2874')"><td><b>INV-2874</b> →</td><td>PrintHub Asia Pte Ltd</td><td>Oct–Dec 2026 devotional print run</td><td><span class="chip fund">General</span> 5100 Printing</td><td>15 Jul 2026</td><td class="num">S$2,640.00</td><td><span class="status st-pending">Waiting for approval</span></td><td><button class="btn small primary" onclick="event.stopPropagation();openModal('approvebill')">Approve</button></td></tr>
+              <tr class="clickable" onclick="showBill('2871')"><td><b>INV-2871</b> →</td><td>SingPost</td><td>Bulk mailing — Jul issue</td><td><span class="chip fund">General</span> 5110 Postage</td><td>12 Jul 2026</td><td class="num">S$1,250.00</td><td><span class="status st-active">Approved · 10 Jul payment run</span></td><td><button class="btn small" onclick="event.stopPropagation();showBill('2871')">View</button></td></tr>
+              <tr class="clickable" onclick="showBill('2866')"><td><b>INV-2866</b> →</td><td>Armenian St Facilities</td><td>Office maintenance — Jun</td><td><span class="chip fund">General</span> 5200 Premises</td><td>03 Jul 2026</td><td class="num">S$480.00</td><td><span class="status st-overdue">Overdue · not yet approved</span></td><td><button class="btn small" onclick="event.stopPropagation();openModal('chase')">Chase</button></td></tr>
+              <tr class="clickable" onclick="showBill('2860')"><td><b>INV-2860</b> →</td><td>CampSite SG</td><td>Year-End Camp venue deposit</td><td><span class="chip fund">Camps · restricted</span> 5300 Camp costs</td><td>28 Jun 2026</td><td class="num">S$2,770.00</td><td><span class="status st-paid">Paid &amp; matched</span></td><td><button class="btn small" onclick="event.stopPropagation();showBill('2860')">View</button></td></tr>
             </tbody>
           </table>
         </div></div>
+        <div class="legend">
+          <span><b>Approve</b> — check the bill and approve it; it goes to Xero and into the next payment run.</span>
+          <span><b>View</b> — open the bill, the supplier's PDF and its history.</span>
+          <span><b>Chase</b> — remind the approver about an overdue bill, and optionally tell the supplier.</span>
+        </div>
 
         <h3 class="sub-h">Money in, not yet matched to bank</h3>
         <div class="table-card" style="margin-top:8px"><div class="table-scroll">
           <table>
-            <thead><tr><th>Bank Date</th><th>Bank Statement Line</th><th>Amount</th><th>Suggested Match</th><th>Action</th></tr></thead>
+            <thead><tr><th>Bank Date</th><th>Bank Statement Line</th><th class="num">Amount</th><th>Suggested Match</th><th>Action</th></tr></thead>
             <tbody>
-              <tr><td>06 Jul 2026</td><td>Stripe payout</td><td>S$1,245.60</td><td>14 card payments (S$1,284.00) less Stripe fees S$38.40</td><td><button class="btn small primary" onclick="mockSave('match')">Confirm match</button></td></tr>
-              <tr><td>07 Jul 2026</td><td>PayNow — GRACE METHODIST</td><td>S$300.00</td><td>Receipt R2026-0904 · Grace Methodist Church</td><td><button class="btn small primary" onclick="mockSave('match')">Confirm match</button></td></tr>
-              <tr><td>03 Jul 2026</td><td>Bank transfer — "LIM T A"</td><td>S$500.00</td><td style="color:var(--amber)">No exact match — 2 possible donors named Lim</td><td><button class="btn small" onclick="toast()">Find donor</button></td></tr>
+              <tr><td>06 Jul 2026</td><td>Stripe payout</td><td class="num">S$1,245.60</td><td>14 card payments (S$1,284.00) less Stripe fees S$38.40</td><td><button class="btn small primary" onclick="openModal('matchstripe')">Confirm match</button></td></tr>
+              <tr><td>07 Jul 2026</td><td>eGIRO — GRACE METHODIST</td><td class="num">S$300.00</td><td>Receipt R2026-0904 · Grace Methodist Church</td><td><button class="btn small primary" onclick="openModal('matchegiro')">Confirm match</button></td></tr>
+              <tr><td>03 Jul 2026</td><td>Bank transfer — "LIM T A"</td><td class="num">S$500.00</td><td style="color:var(--amber)">No exact match — 2 possible donors named Lim</td><td><button class="btn small" onclick="openModal('finddonor')">Find donor</button></td></tr>
             </tbody>
           </table>
         </div></div>
+        <div class="legend">
+          <span><b>Confirm match</b> — check the pairing the system suggests and tick it off; the receipts are marked as banked.</span>
+          <span><b>Find donor</b> — when the bank line doesn't clearly say who paid, search supporters and record the gift.</span>
+        </div>
 
         <h3 class="sub-h">Sent to your accounting software</h3>
         <div class="table-card" style="margin-top:8px"><div class="table-scroll">
           <table>
-            <thead><tr><th>Entry</th><th>Comes From</th><th>Fund</th><th>Account Code</th><th>Amount</th><th>Status</th></tr></thead>
+            <thead><tr><th>Entry</th><th>Comes From</th><th>Fund</th><th>Account Code</th><th class="num">Amount</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td>Jun donations — 212 gifts</td><td>Donations</td><td><span class="chip fund">General · unrestricted</span></td><td>4000 Donations</td><td>S$6,480.00</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
-              <tr><td>Jun donations — 18 gifts</td><td>Donations</td><td><span class="chip fund">Camps Ministry · restricted</span></td><td>4010 Restricted donations</td><td>S$3,150.00</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
-              <tr><td>Jun subscriptions — 64 payments</td><td>Subscriptions</td><td><span class="chip fund">General · unrestricted</span></td><td>4100 Subscription income</td><td>S$1,040.00</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
-              <tr><td>Jun book sales — 27 orders</td><td>Inventory</td><td><span class="chip fund">General · unrestricted</span></td><td>4200 Book sales</td><td>S$412.50</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
+              <tr><td>Jun donations — 212 gifts</td><td>Donations</td><td><span class="chip fund">General · unrestricted</span></td><td>4000 Donations</td><td class="num">S$6,480.00</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
+              <tr><td>Jun donations — 18 gifts</td><td>Donations</td><td><span class="chip fund">Camps Ministry · restricted</span></td><td>4010 Restricted donations</td><td class="num">S$3,150.00</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
+              <tr><td>Jun subscriptions — 64 payments</td><td>Subscriptions</td><td><span class="chip fund">General · unrestricted</span></td><td>4100 Subscription income</td><td class="num">S$1,040.00</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
+              <tr><td>Jun book sales — 27 orders</td><td>Inventory</td><td><span class="chip fund">General · unrestricted</span></td><td>4200 Book sales</td><td class="num">S$412.50</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
+              <tr class="clickable" onclick="go('payrun')"><td>Jun payroll — 5 staff →</td><td>Payroll</td><td><span class="chip fund">General + Camps</span></td><td>6000–6020 Staff costs</td><td class="num">S$22,099.63</td><td><span class="status st-paid">Sent to Xero</span></td></tr>
             </tbody>
           </table>
         </div></div>
 
         <div class="grid two">
           <div class="note info" style="margin-top:0"><b>Why funds matter:</b> money given for a specific purpose (e.g. camps) is restricted and has to be reported separately in charity accounts. Every donation carries its fund from the moment it's recorded, so entries arrive in your accounting software already split.</div>
-          <div class="note info" style="margin-top:0"><b>Payroll isn't here on purpose.</b> Your payroll provider sends its monthly journal straight to your accounting software — salary details never pass through this system. See <b>Payroll</b> under Connected Tools.</div>
+          <div class="note info" style="margin-top:0"><b>Payroll sends its own entry.</b> The monthly payroll journal comes from the <a href="#" onclick="go('payroll');return false">Payroll add-on</a>, already split by fund. Your accounting software never sees individual salaries.</div>
         </div>
-        <div class="scope out"><span class="tag">○ Not in this quote</span><span>Automatic reading of supplier invoices from email (invoice capture). Can be priced separately if SU wants it.</span></div>
+        <div class="scope opt"><span class="tag">＋ CaptureNow · optional extension</span><span>Automatic reading of supplier invoices from email, priced separately. <a href="#" onclick="go('capture');return false"><b>See the demo →</b></a></span></div>
       </section>
 
       <!-- ========== 9. HR (OPTIONAL) ========== -->
       <section class="screen" id="screen-hr">
         <div class="screen-head">
           <div>
-            <h2 class="sc-title">HR Add-on — Simple <span class="badge optional">Optional · S$2,500</span></h2>
-            <p class="desc">Who works here, what they can access, and a clean handover when they leave — so the system never depends on one person's memory.</p>
+            <h2 class="sc-title">HR <span class="badge optional">Optional · from S$2,500</span></h2>
+            <p class="desc">Staff records, system access, leave, appraisals and claims, plus the records payroll uses. Nothing depends on one person's memory.</p>
           </div>
           <button class="btn primary" onclick="openModal('staff')">+ Add Staff</button>
         </div>
-        <div class="scope opt"><span class="tag">＋ Optional add-on · S$2,500</span><span>Not included unless SU chooses it. Salaries and CPF stay with your payroll provider — this add-on is about access and handover.</span></div>
+        <div class="scope opt"><span class="tag">＋ Optional add-on · S$2,500</span><span>Covers staff records, system access and leaver handover. Leave, appraisals, claims and payroll are shown as extensions, priced separately.</span></div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Active Staff</div><div class="kpi-value">5</div><div class="kpi-note">1 leaving 31 Jul</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Leave to Approve</div><div class="kpi-value">2</div><div class="kpi-note"><a href="#" onclick="go('leave');return false">Open Leave →</a></div></div>
+          <div class="card kpi-card"><div class="kpi-label">Claims to Approve</div><div class="kpi-value">2</div><div class="kpi-note"><a href="#" onclick="go('claims');return false">S$112.60 · Open Claims →</a></div></div>
+          <div class="card kpi-card"><div class="kpi-label">Reviews Due 31 Jul</div><div class="kpi-value">2</div><div class="kpi-note"><a href="#" onclick="go('appraisals');return false">Open Appraisals →</a></div></div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile link" onclick="go('leave')"><h4>🌴 Leave <span class="tagx">Extension</span></h4><p>Balances, requests and approvals; unused leave flows to final pay.</p></div>
+          <div class="tile link" onclick="go('appraisals')"><h4>⭐ Appraisals <span class="tagx">Extension</span></h4><p>Mid-year and annual reviews, goals, probation and exit reviews.</p></div>
+          <div class="tile link" onclick="go('claims')"><h4>🧾 Claims <span class="tagx">Extension</span></h4><p>Staff snap a receipt; the manager approves; it's paid and sent to Xero.</p></div>
+          <div class="tile link" onclick="go('payroll')"><h4>💰 Salaries, CPF &amp; payslips <span class="tagx">Extension</span></h4><p>The Payroll add-on uses these same staff records.</p></div>
+        </div>
 
         <div class="grid two">
           <div class="card">
@@ -852,23 +947,24 @@
           </div>
         </div>
 
-        <div class="table-card"><div class="table-scroll">
+        <h3 class="sub-h">Staff <span class="hint-inline">click a row or View to open the staff record</span></h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
           <table>
             <thead><tr><th>Staff</th><th>Designation</th><th>Employment</th><th>Start Date</th><th>System Access</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
-              <tr><td><b>Christine Lim</b></td><td>Executive — Pastoral Care / Operations</td><td>Full-time</td><td>03 Jan 2019</td><td><span class="chip sub">Administrator</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-              <tr><td><b>Marcus Yeo</b></td><td>Ministry Staff — Schools</td><td>Full-time</td><td>15 Aug 2021</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-              <tr><td><b>Grace Foo</b></td><td>Admin Assistant</td><td>Part-time</td><td>01 Mar 2024</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-              <tr><td><b>Rachel Teo</b></td><td>Communications Executive</td><td>Full-time</td><td>01 Jul 2026</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Joined · login created</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-              <tr><td><b>Samuel Ng</b></td><td>Camps Coordinator</td><td>Contract</td><td>10 Feb 2026</td><td><span class="chip don">Volunteer Coordinator</span></td><td><span class="status st-pending">Leaving 31 Jul</span></td><td><button class="btn small primary" onclick="openModal('leaver')">Handover checklist</button></td></tr>
-              <tr><td><b>Ruth Heng</b></td><td>Finance Executive</td><td>Full-time</td><td>20 May 2015</td><td><span class="chip nq">No access</span></td><td><span class="status st-inactive">Left 30 Jun · access removed</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
+              <tr class="clickable" onclick="showStaff('christine')"><td><b>Christine Lim</b></td><td>Executive — Pastoral Care / Operations</td><td>Full-time</td><td>03 Jan 2019</td><td><span class="chip sub">Administrator</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('christine')">View</button></td></tr>
+              <tr class="clickable" onclick="showStaff('marcus')"><td><b>Marcus Yeo</b></td><td>Ministry Staff — Schools</td><td>Full-time</td><td>15 Aug 2021</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('marcus')">View</button></td></tr>
+              <tr class="clickable" onclick="showStaff('grace')"><td><b>Grace Foo</b></td><td>Admin Assistant</td><td>Part-time</td><td>01 Mar 2024</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active · on sick leave today</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('grace')">View</button></td></tr>
+              <tr class="clickable" onclick="showStaff('rachel')"><td><b>Rachel Teo</b></td><td>Communications Executive</td><td>Full-time</td><td>01 Jul 2026</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Joined · on probation</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('rachel')">View</button></td></tr>
+              <tr class="clickable" onclick="showStaff('samuel')"><td><b>Samuel Ng</b></td><td>Camps Coordinator</td><td>Contract</td><td>10 Feb 2026</td><td><span class="chip don">Volunteer Coordinator</span></td><td><span class="status st-pending">Leaving 31 Jul</span></td><td style="white-space:nowrap"><button class="btn small" onclick="event.stopPropagation();showStaff('samuel')">View</button> <button class="btn small primary" onclick="event.stopPropagation();openModal('leaver')">Handover</button></td></tr>
+              <tr class="clickable" onclick="showStaff('ruth')"><td><b>Ruth Heng</b></td><td>Finance Executive</td><td>Full-time</td><td>20 May 2015</td><td><span class="chip nq">No access</span></td><td><span class="status st-inactive">Left 30 Jun · access removed</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('ruth')">View</button></td></tr>
             </tbody>
           </table>
         </div></div>
 
         <div class="grid two">
           <div class="card">
-            <h3>What's included</h3>
+            <h3>In the HR add-on (S$2,500)</h3>
             <ul class="check-list">
               <li>Staff profile — designation, employment type, dates</li>
               <li>System access set from the staff record, removed automatically on the last day</li>
@@ -876,10 +972,12 @@
             </ul>
           </div>
           <div class="card">
-            <h3>Deliberately left out</h3>
-            <ul class="x-list">
-              <li>Salaries, CPF and payslips — handled by your payroll provider</li>
-              <li>Leave tracking, appraisals, claims</li>
+            <h3>Extensions (priced separately)</h3>
+            <ul class="check-list">
+              <li><a href="#" onclick="go('leave');return false">Leave tracking</a> — balances, requests, approvals</li>
+              <li><a href="#" onclick="go('appraisals');return false">Appraisals</a> — reviews and goals</li>
+              <li><a href="#" onclick="go('claims');return false">Claims</a> — staff expenses with receipts</li>
+              <li>Salaries, CPF and payslips — in the <a href="#" onclick="go('payroll');return false">Payroll add-on</a></li>
             </ul>
           </div>
         </div>
@@ -909,6 +1007,7 @@
               <div class="portal-tab active" onclick="portalTab('p-sub',this)">📬 Subscribe</div>
               <div class="portal-tab" onclick="portalTab('p-don',this)">💝 Donate</div>
               <div class="portal-tab" onclick="portalTab('p-vol',this)">🙋 Volunteer &amp; Events</div>
+              <div class="portal-tab" onclick="portalTab('p-acc',this)">👤 My Account</div>
             </div>
 
             <div class="portal-pane active" id="p-sub">
@@ -936,6 +1035,17 @@
               <div class="field"><label><input type="checkbox" onclick="toast()"> I'd like a tax deduction for this gift</label><input placeholder="NRIC / FIN (needed by IRAS)" onfocus="toast()"></div>
               <div style="font-size:11.5px;color:var(--muted);margin:-4px 0 12px">Only used for your tax deduction. Stored encrypted. Leave blank if you don't need one.</div>
               <button class="btn primary" onclick="toast()">Continue to Payment →</button>
+            </div>
+
+            <div class="portal-pane" id="p-acc">
+              <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Signed in as <b>Tan Wei Ming</b> (sample supporter view)</div>
+              <div class="grid two" style="margin-top:0">
+                <div class="card"><h3>My monthly gift</h3><p style="font-size:13px;margin:0 0 10px">S$50 a month by card · General Fund · next on 2 Aug</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" onclick="toast()">Change amount</button><button class="btn small" onclick="toast()">Pause</button></div></div>
+                <div class="card"><h3>My subscription</h3><p style="font-size:13px;margin:0 0 10px">Encounter with God · renews 31 May 2027</p><button class="btn small" onclick="toast()">Update delivery address</button></div>
+                <div class="card"><h3>My receipts</h3><ul class="hist"><li><span>R2026-0902 · S$50</span><span><button class="btn small" onclick="toast()">⬇</button></span></li><li><span>R2026-0871 · S$50</span><span><button class="btn small" onclick="toast()">⬇</button></span></li><li><span>Subscription · S$32</span><span><button class="btn small" onclick="toast()">⬇</button></span></li></ul></div>
+                <div class="card"><h3>My preferences</h3><p style="font-size:13px;margin:0 0 10px">Tax deduction: on (NRIC <span class="mask">S••••567A</span>)<br>Contact by email and post</p><button class="btn small" onclick="toast()">Change preferences</button></div>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:10px">Changes made here update the supporter's record in the CMS straight away.</div>
             </div>
 
             <div class="portal-pane" id="p-vol">
@@ -1024,46 +1134,327 @@
         </div>
       </section>
 
-      <!-- ========== 12. PAYROLL (CONNECTED TOOL) ========== -->
+      <!-- ========== 12. PAYROLL (OPTIONAL) ========== -->
       <section class="screen" id="screen-payroll">
         <div class="screen-head">
           <div>
-            <h2 class="sc-title">Payroll — via Your Payroll Provider <span class="badge ext">Connected Tool</span></h2>
-            <p class="desc">Payroll is best run by a CPF-ready payroll service that keeps up with rule changes every year. It sends one monthly summary entry to your accounting software — nothing to build or maintain.</p>
+            <h2 class="sc-title">Payroll <span class="badge optional">Optional · priced separately</span></h2>
+            <p class="desc">Monthly pay, CPF and payslips run inside SU's own system, using the same staff records as HR, and sending one summary entry to your accounting software.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="go('payrollsettings')">⚙ Payroll Settings</button>
+            <button class="btn primary" onclick="go('payrun')">Open July 2026 Pay Run →</button>
           </div>
         </div>
-        <div class="scope ext"><span class="tag">⇄ Connected tool — not built by us</span><span>SU subscribes to a payroll service directly (for example Talenox or Payboy). Not part of this quotation.</span></div>
+        <div class="scope opt"><span class="tag">＋ Optional extension · not in this quote</span><span>Shown so SU can see payroll on the same platform; it would be scoped and priced separately. Only the Administrator (payroll) role can open it.</span></div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Next Pay Day</div><div class="kpi-value">28 Jul</div><div class="kpi-note warn">July run is waiting for approval</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Gross Pay — July</div><div class="kpi-value">S$ 17,840</div><div class="kpi-note">5 staff</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Employer CPF + Levy — July</div><div class="kpi-value">S$ 3,076.86</div><div class="kpi-note">CPF due by 14 Aug</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Total Staff Cost — July</div><div class="kpi-value">S$ 20,916.86</div><div class="kpi-note">General S$16,473 · Camps S$4,443</div></div>
+        </div>
 
         <div class="card" style="margin-top:16px">
-          <h3>How payroll fits in</h3>
-          <div class="steps three">
-            <div class="step done"><div class="num">1</div><b>Payroll provider</b><span>Works out pay and CPF, issues payslips, handles year-end IR8A filing</span></div>
-            <div class="step done"><div class="num">2</div><b>One monthly entry</b><span>A single summary: salaries, CPF and levies — no staff-by-staff detail</span></div>
-            <div class="step done"><div class="num">3</div><b>Your accounting software</b><span>The entry lands in Xero / QuickBooks directly</span></div>
+          <h3>Every month, in five steps</h3>
+          <div class="steps five">
+            <div class="step done"><div class="num">1</div><b>Changes from HR</b><span>Joiners, leavers and allowance changes arrive automatically</span></div>
+            <div class="step done"><div class="num">2</div><b>Calculate</b><span>Pay, CPF, skills levy and self-help fund deductions worked out</span></div>
+            <div class="step"><div class="num">3</div><b>Approve</b><span>Executive Director reviews and approves the run</span></div>
+            <div class="step"><div class="num">4</div><b>Pay staff</b><span>Bank GIRO file generated; payslips emailed</span></div>
+            <div class="step"><div class="num">5</div><b>CPF &amp; accounts</b><span>CPF file prepared; one journal sent to Xero, split by fund</span></div>
+          </div>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div>
+            <h3 class="sub-h">Pay runs <span class="hint-inline">click a row to open it</span></h3>
+            <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+              <table>
+                <thead><tr><th>Month</th><th>Staff</th><th class="num">Gross</th><th class="num">Employee CPF</th><th class="num">Employer CPF</th><th class="num">Net Pay</th><th>Pay Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr class="clickable" onclick="go('payrun')"><td><b>Jul 2026</b> →</td><td>5</td><td class="num">17,840.00</td><td class="num">3,568.00</td><td class="num">3,033.00</td><td class="num">14,265.50</td><td>28 Jul 2026</td><td><span class="status st-pending">Awaiting approval</span></td></tr>
+                  <tr class="clickable" onclick="toastMsg('Sample pay run in this prototype: open July 2026.')"><td><b>Jun 2026</b></td><td>5</td><td class="num">18,850.00</td><td class="num">3,770.00</td><td class="num">3,205.00</td><td class="num">15,073.50</td><td>26 Jun 2026</td><td><span class="status st-paid">Paid · CPF submitted</span></td></tr>
+                  <tr class="clickable" onclick="toastMsg('Sample pay run in this prototype: open July 2026.')"><td><b>May 2026</b></td><td>5</td><td class="num">18,850.00</td><td class="num">3,770.00</td><td class="num">3,205.00</td><td class="num">15,073.50</td><td>27 May 2026</td><td><span class="status st-paid">Paid · CPF submitted</span></td></tr>
+                </tbody>
+              </table>
+            </div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+              <button class="btn" onclick="go('payslip')">📄 Sample payslip — Marcus Yeo</button>
+              <button class="btn" onclick="go('cpf')">🏦 CPF submission — July</button>
+              <button class="btn" onclick="go('payrollsettings')">⚙ Rates &amp; settings</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="card">
+              <h3>Changes this month (from HR)</h3>
+              <ul class="hist">
+                <li><span><b>Rachel Teo</b> joined 1 Jul — added to payroll</span><span class="status st-paid">In run</span></li>
+                <li><span><b>Samuel Ng</b> leaving 31 Jul — final pay with 4 days' unused leave</span><span class="status st-pending">Check</span></li>
+                <li><span><b>Marcus Yeo</b> — S$150 transport allowance from July</span><span class="status st-paid">In run</span></li>
+                <li><span><b>Ruth Heng</b> left 30 Jun — removed from payroll</span><span class="status st-inactive">Done</span></li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <h3>Year end — IR8A</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Each staff member's 2026 income is sent to IRAS after year end through the Auto-Inclusion Scheme, so staff don't have to enter it themselves.</p>
+              <button class="btn small" onclick="toast()">Preview 2026 IR8A data</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note purple"><b>Salary privacy:</b> only the Administrator (payroll) role can see pay. Staff, Volunteer Coordinator and Read-only roles can't open Payroll. Try the <b>"Viewing as role"</b> switcher in the top bar.</div>
+        <div class="note info"><b>Prefer not to run payroll in-house?</b> The same staff records can instead feed a CPF-ready payroll service (e.g. Talenox or Payboy). It's SU's choice.</div>
+      </section>
+
+      <!-- ===== Payroll › Pay run ===== -->
+      <section class="screen" id="screen-payrun" data-parent="payroll">
+        <div class="crumbs"><a onclick="go('payroll')">Payroll</a><span>›</span><b>July 2026 pay run</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">July 2026 Pay Run <span class="status st-pending">Awaiting approval</span></h2>
+            <p class="desc">Period 1–31 Jul 2026 · pay date 28 Jul 2026 · prepared by Christine Lim on 07 Jul 2026</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="toast()">⬇ Pay summary (Excel)</button>
+            <button class="btn primary" onclick="mockSave('approverun')">✓ Approve Pay Run</button>
+          </div>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Gross Pay</div><div class="kpi-value">S$ 17,840.00</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Employee CPF</div><div class="kpi-value">S$ 3,568.00</div><div class="kpi-note">Deducted from pay</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Employer CPF</div><div class="kpi-value">S$ 3,033.00</div><div class="kpi-note">Paid by SU on top</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Net Pay to Bank</div><div class="kpi-value">S$ 14,265.50</div><div class="kpi-note">5 GIRO payments</div></div>
+        </div>
+
+        <h3 class="sub-h">Staff in this run <span class="hint-inline">click Marcus Yeo for a sample payslip</span></h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Staff</th><th class="num">Basic</th><th>Allowances / Other</th><th class="num">Gross</th><th class="num">Employee CPF</th><th>Self-help Fund</th><th class="num">Net Pay</th><th class="num">Employer CPF</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr class="clickable" onclick="toastMsg('Sample payslip in this prototype: click Marcus Yeo.')"><td><b>Christine Lim</b></td><td class="num">4,800.00</td><td>—</td><td class="num">4,800.00</td><td class="num">960.00</td><td>CDAC 1.50</td><td class="num">3,838.50</td><td class="num">816.00</td><td></td></tr>
+              <tr class="clickable" onclick="go('payslip')"><td><b>Marcus Yeo</b> →</td><td class="num">3,900.00</td><td>Transport 150.00</td><td class="num">4,050.00</td><td class="num">810.00</td><td>CDAC 1.50</td><td class="num">3,238.50</td><td class="num">689.00</td><td>New allowance from Jul</td></tr>
+              <tr class="clickable" onclick="toastMsg('Sample payslip in this prototype: click Marcus Yeo.')"><td><b>Grace Foo</b></td><td class="num">1,600.00</td><td>—</td><td class="num">1,600.00</td><td class="num">320.00</td><td>CDAC 0.50</td><td class="num">1,279.50</td><td class="num">272.00</td><td>Part-time</td></tr>
+              <tr class="clickable" onclick="toastMsg('Sample payslip in this prototype: click Marcus Yeo.')"><td><b>Rachel Teo</b></td><td class="num">3,600.00</td><td>—</td><td class="num">3,600.00</td><td class="num">720.00</td><td>CDAC 1.50</td><td class="num">2,878.50</td><td class="num">612.00</td><td>First pay — joined 1 Jul</td></tr>
+              <tr class="clickable" onclick="toastMsg('Sample payslip in this prototype: click Marcus Yeo.')"><td><b>Samuel Ng</b></td><td class="num">3,200.00</td><td>Unused leave, 4 days 590.00</td><td class="num">3,790.00</td><td class="num">758.00</td><td>CDAC 1.50</td><td class="num">3,030.50</td><td class="num">644.00</td><td>Final pay · Camps fund</td></tr>
+              <tr class="total-row"><td>Total</td><td class="num">17,100.00</td><td>740.00</td><td class="num">17,840.00</td><td class="num">3,568.00</td><td>6.50</td><td class="num">14,265.50</td><td class="num">3,033.00</td><td></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Checks before approval</h3>
+            <ul class="check-list">
+              <li>All 5 staff have verified bank details</li>
+              <li>CPF worked out at 2026 rates, within the S$8,000 monthly ceiling</li>
+              <li>Samuel Ng's final pay includes 4 days' unused leave, confirmed by HR</li>
+              <li>S$1,010 lower than June: Ruth Heng left, Rachel Teo joined</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Charged to funds</h3>
+            <div class="receipt" style="margin-top:0">
+              <div class="rline"><span>General Fund — unrestricted (4 staff)</span><span>S$16,473.38</span></div>
+              <div class="rline"><span>Camps Ministry — restricted (Samuel Ng)</span><span>S$4,443.48</span></div>
+              <div class="rline total"><span>Total staff cost</span><span>S$20,916.86</span></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px">The Camps Coordinator's cost is charged to the Camps fund, as set on his staff record.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>What happens when it's approved</h3>
+          <ul class="hist">
+            <li><span>🏦 Bank GIRO file: 5 payments, S$14,265.50, for pay date 28 Jul</span><span><button class="btn small" onclick="toast()">Preview</button></span></li>
+            <li><span>📄 Payslips emailed to 5 staff (password-protected PDF)</span><span><button class="btn small" onclick="go('payslip')">See sample</button></span></li>
+            <li><span>🏛️ CPF submission: S$6,651.36 including skills levy and CDAC, due by 14 Aug</span><span><button class="btn small" onclick="go('cpf')">View</button></span></li>
+            <li><span>🧾 Journal sent to Xero: staff costs S$20,916.86, split by fund (below)</span><span class="status st-inactive">On approval</span></li>
+          </ul>
+        </div>
+
+        <h3 class="sub-h">Journal for your accounting software</h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Account</th><th>Fund</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+            <tbody>
+              <tr><td>6000 Salaries &amp; wages</td><td><span class="chip fund">General</span></td><td class="num">14,050.00</td><td></td></tr>
+              <tr><td>6000 Salaries &amp; wages</td><td><span class="chip fund">Camps · restricted</span></td><td class="num">3,790.00</td><td></td></tr>
+              <tr><td>6010 Employer CPF</td><td><span class="chip fund">General</span></td><td class="num">2,389.00</td><td></td></tr>
+              <tr><td>6010 Employer CPF</td><td><span class="chip fund">Camps · restricted</span></td><td class="num">644.00</td><td></td></tr>
+              <tr><td>6020 Skills Development Levy</td><td><span class="chip fund">General</span></td><td class="num">34.38</td><td></td></tr>
+              <tr><td>6020 Skills Development Levy</td><td><span class="chip fund">Camps · restricted</span></td><td class="num">9.48</td><td></td></tr>
+              <tr><td>2100 Net pay owed to staff</td><td>—</td><td></td><td class="num">14,265.50</td></tr>
+              <tr><td>2110 Owed to CPF Board</td><td>—</td><td></td><td class="num">6,651.36</td></tr>
+              <tr class="total-row"><td>Total</td><td></td><td class="num">20,916.86</td><td class="num">20,916.86</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+        <div class="note info">One summary entry per month. Your accounting software never sees individual salaries.</div>
+      </section>
+
+      <!-- ===== Payroll › Payslip ===== -->
+      <section class="screen" id="screen-payslip" data-parent="payroll">
+        <div class="crumbs"><a onclick="go('payroll')">Payroll</a><span>›</span><a onclick="go('payrun')">July 2026 pay run</a><span>›</span><b>Payslip — Marcus Yeo</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Payslip — Marcus Yeo</h2>
+            <p class="desc">What staff receive by email on pay day. Itemised payslips are required under the Employment Act.</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">⬇ PDF</button>
+            <button class="btn" onclick="toast()">✉ Resend</button>
+          </div>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div class="payslip" style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div><div style="font-weight:800;font-size:16px">Scripture Union Singapore</div><div style="font-size:12px;color:var(--muted)">Payslip — July 2026</div></div>
+              <div style="font-size:12px;text-align:right">Pay date <b>28 Jul 2026</b><br>Pay period 01–31 Jul 2026</div>
+            </div>
+            <dl class="dl" style="margin-top:12px">
+              <dt>Employee</dt><dd>Marcus Yeo · Ministry Staff — Schools · SU-E004</dd>
+              <dt>Paid to</dt><dd>DBS <span class="mask">••••-•••-472</span></dd>
+            </dl>
+            <div class="receipt">
+              <div style="font-weight:700;margin-bottom:4px">Earnings</div>
+              <div class="rline"><span>Basic salary</span><span>3,900.00</span></div>
+              <div class="rline"><span>Transport allowance</span><span>150.00</span></div>
+              <div class="rline total"><span>Gross pay</span><span>4,050.00</span></div>
+              <div style="font-weight:700;margin:12px 0 4px">Deductions</div>
+              <div class="rline"><span>Employee CPF (20%)</span><span>810.00</span></div>
+              <div class="rline"><span>CDAC</span><span>1.50</span></div>
+              <div class="rline total"><span>Total deductions</span><span>811.50</span></div>
+              <div class="rline total" style="font-size:15px;margin-top:10px"><span>Net pay</span><span>S$3,238.50</span></div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:12px">For your information: employer CPF (17%) <b>S$689.00</b>, paid by SU on top of your salary.<br>Year to date: gross S$27,450.00 · your CPF S$5,490.00</div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="card">
+              <h3>Where the numbers come from</h3>
+              <ul class="check-list">
+                <li>Basic pay and allowance: from his HR staff record</li>
+                <li>CPF: 2026 rates for age 55 and below (employee 20%, employer 17%)</li>
+                <li>CDAC: community self-help fund, by monthly wage (staff can opt out)</li>
+                <li>Bank details: shown masked, changed only by the Administrator</li>
+              </ul>
+            </div>
+            <div class="note info" style="margin-top:14px"><b>Staff self-service:</b> staff can download past payslips and their IR8A from their own login.</div>
+            <button class="btn" style="margin-top:12px" onclick="showStaff('marcus')">🪪 Open Marcus Yeo's staff record</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Payroll › CPF ===== -->
+      <section class="screen" id="screen-cpf" data-parent="payroll">
+        <div class="crumbs"><a onclick="go('payroll')">Payroll</a><span>›</span><a onclick="go('payrun')">July 2026 pay run</a><span>›</span><b>CPF submission</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">CPF Submission — July 2026</h2>
+            <p class="desc">Monthly contributions prepared from the pay run. Upload the file on CPF Board's website; payment is taken by GIRO.</p>
+          </div>
+          <button class="btn primary" onclick="mockSave('cpffile')">⬇ Download CPF File</button>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Total to CPF Board</div><div class="kpi-value">S$ 6,651.36</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Due By</div><div class="kpi-value">14 Aug</div><div class="kpi-note">Paid by GIRO</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Staff Included</div><div class="kpi-value">5</div></div>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div class="table-card" style="margin-top:16px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Staff</th><th class="num">Ordinary Wages</th><th class="num">Additional Wages</th><th class="num">Employee CPF</th><th class="num">Employer CPF</th><th class="num">Total CPF</th><th class="num">CDAC</th></tr></thead>
+              <tbody>
+                <tr><td>Christine Lim</td><td class="num">4,800.00</td><td class="num">—</td><td class="num">960.00</td><td class="num">816.00</td><td class="num">1,776.00</td><td class="num">1.50</td></tr>
+                <tr><td>Marcus Yeo</td><td class="num">4,050.00</td><td class="num">—</td><td class="num">810.00</td><td class="num">689.00</td><td class="num">1,499.00</td><td class="num">1.50</td></tr>
+                <tr><td>Grace Foo</td><td class="num">1,600.00</td><td class="num">—</td><td class="num">320.00</td><td class="num">272.00</td><td class="num">592.00</td><td class="num">0.50</td></tr>
+                <tr><td>Rachel Teo</td><td class="num">3,600.00</td><td class="num">—</td><td class="num">720.00</td><td class="num">612.00</td><td class="num">1,332.00</td><td class="num">1.50</td></tr>
+                <tr><td>Samuel Ng</td><td class="num">3,200.00</td><td class="num">590.00</td><td class="num">758.00</td><td class="num">644.00</td><td class="num">1,402.00</td><td class="num">1.50</td></tr>
+                <tr class="total-row"><td>Total</td><td class="num">17,250.00</td><td class="num">590.00</td><td class="num">3,568.00</td><td class="num">3,033.00</td><td class="num">6,601.00</td><td class="num">6.50</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>Amount payable</h3>
+            <div class="receipt" style="margin-top:0">
+              <div class="rline"><span>CPF contributions</span><span>6,601.00</span></div>
+              <div class="rline"><span>Skills Development Levy</span><span>43.86</span></div>
+              <div class="rline"><span>CDAC (deducted from staff)</span><span>6.50</span></div>
+              <div class="rline total"><span>Total</span><span>S$6,651.36</span></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px">Unused leave paid on leaving is counted as Additional Wages for CPF.</div>
+          </div>
+        </div>
+        <div class="note warn"><b>Illustrative figures:</b> rates and rounding will be checked against CPF Board's 2026 tables before go-live, and updated every January.</div>
+      </section>
+
+      <!-- ===== Payroll › Settings ===== -->
+      <section class="screen" id="screen-payrollsettings" data-parent="payroll">
+        <div class="crumbs"><a onclick="go('payroll')">Payroll</a><span>›</span><b>Settings</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Payroll Settings</h2>
+            <p class="desc">The rates and rules payroll uses. Updated every January when CPF Board publishes new rates.</p>
           </div>
         </div>
 
         <div class="grid two">
           <div class="card">
-            <h3>Why not build payroll into this system?</h3>
-            <ul class="check-list">
-              <li>CPF rates and wage ceilings change — a payroll service updates for you</li>
-              <li>Year-end IR8A filing comes built in</li>
-              <li>For a small team, a subscription usually costs less than building and maintaining custom payroll software</li>
-              <li>Salary data stays with fewer people and fewer systems</li>
-            </ul>
+            <h3>CPF rates by age <span style="font-weight:600;color:var(--muted);font-size:11.5px">(illustrative 2026)</span></h3>
+            <table class="matrix">
+              <thead><tr><th>Employee age</th><th>Employer</th><th>Employee</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>55 and below</td><td>17%</td><td>20%</td><td>37%</td></tr>
+                <tr><td>Above 55 to 60</td><td>16%</td><td>18%</td><td>34%</td></tr>
+                <tr><td>Above 60 to 65</td><td>12.5%</td><td>12.5%</td><td>25%</td></tr>
+                <tr><td>Above 65 to 70</td><td>9%</td><td>7.5%</td><td>16.5%</td></tr>
+                <tr><td>Above 70</td><td>7.5%</td><td>5%</td><td>12.5%</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px">For Singapore Citizens and PRs from their third year, earning above S$750 a month.</div>
           </div>
           <div class="card">
-            <h3>What SU's own system keeps</h3>
-            <ul class="check-list">
-              <li>The staff list and their system access (HR add-on)</li>
-            </ul>
-            <ul class="x-list" style="margin-top:4px">
-              <li>Nothing about salaries, CPF or bank accounts</li>
-            </ul>
+            <h3>Limits &amp; levies</h3>
+            <dl class="dl">
+              <dt>Monthly CPF wage ceiling</dt><dd>S$8,000</dd>
+              <dt>Annual salary ceiling</dt><dd>S$102,000</dd>
+              <dt>Skills Development Levy</dt><dd>0.25% of wages (min S$2, max S$11.25 per employee)</dd>
+              <dt>Self-help funds</dt><dd>CDAC, MBMF, SINDA or ECF, by each staff member's community</dd>
+            </dl>
           </div>
         </div>
-        <div class="note info">Provider names are examples only — SU can choose any CPF-ready payroll service. Its cost is a separate subscription paid by SU directly.</div>
+
+        <div class="grid two">
+          <div class="table-card" style="margin-top:16px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Pay Item</th><th>Type</th><th>CPF?</th></tr></thead>
+              <tbody>
+                <tr><td>Basic salary</td><td>Ordinary wage</td><td class="yes">Yes</td></tr>
+                <tr><td>Transport allowance</td><td>Ordinary wage</td><td class="yes">Yes</td></tr>
+                <tr><td>Unused leave (on leaving)</td><td>Additional wage</td><td class="yes">Yes</td></tr>
+                <tr><td>Year-end bonus</td><td>Additional wage</td><td class="yes">Yes</td></tr>
+                <tr><td>Claims reimbursement</td><td>Not wages</td><td class="no">No</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+          <div class="card" style="margin-top:16px">
+            <h3>Approvals &amp; payment</h3>
+            <dl class="dl">
+              <dt>Prepared by</dt><dd>Administrator (payroll)</dd>
+              <dt>Approved by</dt><dd>Executive Director</dd>
+              <dt>Bank file</dt><dd>DBS GIRO format</dd>
+              <dt>Pay day</dt><dd>28th, or the working day before</dd>
+              <dt>Payslips</dt><dd>Emailed as password-protected PDF</dd>
+            </dl>
+          </div>
+        </div>
       </section>
 
       <!-- ========== 13. INTEGRATION HUB ========== -->
@@ -1071,75 +1462,77 @@
         <div class="screen-head">
           <div>
             <h2 class="sc-title">How It Fits Together</h2>
-            <p class="desc"><b>Your data lives in a system SU owns, connected to tools charities already trust.</b> We build what's specific to SU; payroll, official books and card payments use services built for exactly that job.</p>
+            <p class="desc"><b>Your data lives in a system SU owns, connected to tools charities already trust.</b> Staff records, pay and giving live together; official books and card payments stay with services built for exactly that job.</p>
           </div>
         </div>
 
         <div class="card" style="margin-top:18px">
           <h3>What talks to what</h3>
-          <svg viewBox="0 0 920 440" style="width:100%;height:auto" role="img" aria-label="Diagram: SU's own system (CMS Core, Accounting add-on, HR add-on) sends entries to Xero or QuickBooks and a yearly donation file to IRAS, receives payments from Stripe and eGIRO; the payroll provider sends its journal straight to Xero or QuickBooks">
+          <svg viewBox="0 0 920 440" style="width:100%;height:auto" role="img" aria-label="Diagram: SU's own system (CMS Core plus Accounting, HR and Payroll add-ons) sends entries to Xero or QuickBooks, salary payments to the bank, and donation, CPF and IR8A files to IRAS and CPF Board; it receives payments from Stripe, eGIRO and PayNow">
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
               </marker>
             </defs>
-            <!-- SU-owned boundary -->
             <rect x="20" y="20" width="470" height="370" rx="16" fill="#f5f9fe" stroke="#2f6fb2" stroke-dasharray="7 6" stroke-width="1.5"/>
             <text x="255" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4e89" letter-spacing="1">SU'S OWN SYSTEM — SU OWNS THE DATA</text>
 
-            <!-- CMS core -->
             <rect x="45" y="62" width="420" height="112" rx="12" fill="#e8f0fa" stroke="#1d4e89" stroke-width="2"/>
             <text x="255" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4e89">CMS Core — included</text>
             <text x="255" y="118" text-anchor="middle" font-size="11" fill="#1e4062">Constituents · Subscriptions · Donations · Volunteers</text>
             <text x="255" y="136" text-anchor="middle" font-size="11" fill="#1e4062">Receipts · Tax deductions · Inventory · Reports</text>
             <text x="255" y="154" text-anchor="middle" font-size="11" fill="#1e4062">Your Data export · Access control</text>
 
-            <!-- Accounting add-on -->
-            <rect x="45" y="236" width="200" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
-            <text x="145" y="268" text-anchor="middle" font-size="14" font-weight="800" fill="#92610c">Accounting add-on</text>
-            <text x="145" y="290" text-anchor="middle" font-size="10.5" fill="#92610c">Bills to pay · Approvals</text>
-            <text x="145" y="306" text-anchor="middle" font-size="10.5" fill="#92610c">Matching money in</text>
+            <rect x="45" y="236" width="125" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
+            <text x="107" y="266" text-anchor="middle" font-size="13" font-weight="800" fill="#92610c">Accounting</text>
+            <text x="107" y="288" text-anchor="middle" font-size="10.5" fill="#92610c">Bills · approvals</text>
+            <text x="107" y="304" text-anchor="middle" font-size="10.5" fill="#92610c">Matching money in</text>
 
-            <!-- HR add-on -->
-            <rect x="265" y="236" width="200" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
-            <text x="365" y="268" text-anchor="middle" font-size="14" font-weight="800" fill="#92610c">HR add-on</text>
-            <text x="365" y="290" text-anchor="middle" font-size="10.5" fill="#92610c">Staff access</text>
-            <text x="365" y="306" text-anchor="middle" font-size="10.5" fill="#92610c">Leaver handover</text>
+            <rect x="193" y="236" width="125" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
+            <text x="255" y="266" text-anchor="middle" font-size="13" font-weight="800" fill="#92610c">HR</text>
+            <text x="255" y="288" text-anchor="middle" font-size="10.5" fill="#92610c">Staff records</text>
+            <text x="255" y="304" text-anchor="middle" font-size="10.5" fill="#92610c">Access · handover</text>
 
-            <!-- internal arrows -->
-            <path d="M145,174 L145,228" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="153" y="206" font-size="10.5" font-weight="700" fill="#475569">Income by fund</text>
-            <path d="M365,236 L365,182" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="373" y="214" font-size="10.5" font-weight="700" fill="#475569">Access roles</text>
+            <rect x="340" y="236" width="125" height="88" rx="12" fill="#fdf3dd" stroke="#92610c" stroke-width="2"/>
+            <text x="402" y="266" text-anchor="middle" font-size="13" font-weight="800" fill="#92610c">Payroll</text>
+            <text x="402" y="288" text-anchor="middle" font-size="10.5" fill="#92610c">Pay · CPF · payslips</text>
+            <text x="402" y="304" text-anchor="middle" font-size="10.5" fill="#92610c">IR8A</text>
 
-            <!-- external services -->
+            <text x="255" y="226" text-anchor="middle" font-size="10" font-weight="800" fill="#92610c" letter-spacing=".8">OPTIONAL ADD-ONS</text>
+
+            <path d="M107,174 L107,228" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="115" y="202" font-size="10.5" font-weight="700" fill="#475569">Income by fund</text>
+            <path d="M255,236 L255,182" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="263" y="202" font-size="10.5" font-weight="700" fill="#475569">Access roles</text>
+            <path d="M255,324 L255,352 L402,352 L402,332" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="328" y="370" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Staff &amp; pay details</text>
+
             <rect x="650" y="40" width="250" height="70" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
             <text x="775" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">Xero / QuickBooks</text>
             <text x="775" y="90" text-anchor="middle" font-size="10.5" fill="#475569">Your official books</text>
 
-            <rect x="650" y="150" width="250" height="70" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
-            <text x="775" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">Payroll provider</text>
-            <text x="775" y="200" text-anchor="middle" font-size="10.5" fill="#475569">Pay · CPF · payslips · IR8A</text>
+            <rect x="650" y="135" width="250" height="60" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
+            <text x="775" y="161" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">Bank</text>
+            <text x="775" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Salaries paid by GIRO</text>
 
-            <rect x="650" y="245" width="250" height="60" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
-            <text x="775" y="271" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">Stripe · eGIRO · PayNow</text>
-            <text x="775" y="290" text-anchor="middle" font-size="10.5" fill="#475569">Payments coming in</text>
+            <rect x="650" y="220" width="250" height="60" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
+            <text x="775" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">Stripe · eGIRO · PayNow</text>
+            <text x="775" y="265" text-anchor="middle" font-size="10.5" fill="#475569">Payments coming in</text>
 
-            <rect x="650" y="330" width="250" height="60" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
-            <text x="775" y="356" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">IRAS</text>
-            <text x="775" y="375" text-anchor="middle" font-size="10.5" fill="#475569">Donors' tax deductions</text>
+            <rect x="650" y="310" width="250" height="70" rx="12" fill="#e9edf2" stroke="#475569" stroke-width="1.5"/>
+            <text x="775" y="338" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">IRAS · CPF Board</text>
+            <text x="775" y="358" text-anchor="middle" font-size="10.5" fill="#475569">Tax deductions · CPF · IR8A</text>
 
-            <!-- external arrows -->
             <path d="M490,75 L642,75" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="566" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Income &amp; bills</text>
-            <path d="M775,150 L775,118" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="767" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">Monthly journal</text>
-            <path d="M650,275 L498,275" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="574" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Payments in</text>
-            <path d="M490,360 L642,360" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="566" y="351" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Yearly donation file</text>
+            <text x="566" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Income, bills, payroll</text>
+            <path d="M490,165 L642,165" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="566" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Salary payment file</text>
+            <path d="M650,250 L498,250" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="574" y="241" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Payments in</text>
+            <path d="M490,345 L642,345" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="566" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Donation, CPF &amp; IR8A files</text>
 
-            <text x="460" y="425" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">Left: built for SU and owned by SU · Right: services SU subscribes to directly</text>
+            <text x="460" y="425" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">Left: built for SU and owned by SU · Right: services SU already uses or subscribes to</text>
           </svg>
         </div>
 
@@ -1153,7 +1546,7 @@
                   <tr><td>07 Jul</td><td>SU system → Xero</td><td>June donations sent, split by fund (General S$6,480 · Camps S$3,150)</td><td><span class="status st-paid">Sent</span></td></tr>
                   <tr><td>06 Jul</td><td>Stripe → SU system</td><td>Payout of S$1,245.60 received — match to 14 receipts suggested</td><td><span class="status st-pending">To confirm</span></td></tr>
                   <tr><td>01 Jul</td><td>HR → SU system</td><td>Rachel Teo joined — login created with Staff access</td><td><span class="status st-paid">Done</span></td></tr>
-                  <tr><td>30 Jun</td><td>Payroll provider → Xero</td><td>June payroll journal (goes direct, not through SU's system)</td><td><span class="status st-paid">Sent by provider</span></td></tr>
+                  <tr><td>30 Jun</td><td>Payroll → Xero</td><td>June payroll journal S$22,099.63, split by fund</td><td><span class="status st-paid">Sent</span></td></tr>
                   <tr><td>30 Jun</td><td>HR → SU system</td><td>Ruth Heng's last day — access removed automatically</td><td><span class="status st-paid">Done</span></td></tr>
                   <tr><td>Jan 2027</td><td>SU system → IRAS</td><td>2026 donation file for 241 donors who asked for a tax deduction</td><td><span class="status st-pending">Planned</span></td></tr>
                 </tbody>
@@ -1167,7 +1560,7 @@
               <ul class="check-list">
                 <li>SU owns its data and can export all of it at any time</li>
                 <li>Your official books stay in your accounting software</li>
-                <li>Payroll and payments use services built for them</li>
+                <li>Payroll uses the same staff records as HR — no re-keying</li>
                 <li>Enter a donation once — it becomes a receipt, an accounting entry and part of the IRAS file</li>
               </ul>
             </div>
@@ -1177,14 +1570,14 @@
                 <button class="btn" onclick="go('tax')">🏛️ Tax Deductions (IRAS)</button>
                 <button class="btn" onclick="go('accounting')">🧾 Accounting add-on</button>
                 <button class="btn" onclick="go('hr')">🪪 HR add-on</button>
-                <button class="btn" onclick="go('payroll')">💰 Payroll (connected)</button>
+                <button class="btn" onclick="go('payroll')">💰 Payroll add-on</button>
                 <button class="btn" onclick="go('data')">🗄️ Your Data &amp; Migration</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="note info"><b>What's in the quote:</b> CMS Core is included (with tax deductions, volunteers and the data tools). Accounting (S$4,000), HR (S$2,500), Web Portal (S$4,000) and Payment Gateway (S$2,500) are optional add-ons. Connecting to Xero / QuickBooks is part of the Accounting add-on. Xero / QuickBooks, the payroll provider and Stripe are subscriptions SU pays for directly; the payroll provider connects to Xero on its own, so nothing needs building there.</div>
+        <div class="note info"><b>What's in the quote:</b> CMS Core is included (with tax deductions, volunteers and the data tools). Accounting (S$4,000), HR (S$2,500), Web Portal (S$4,000) and Payment Gateway (S$2,500) are optional add-ons. Connecting to Xero / QuickBooks is part of the Accounting add-on. Payroll is an optional extension, scoped and priced separately. Xero / QuickBooks and Stripe are subscriptions SU pays for directly.</div>
       </section>
 
       <!-- ========== TAX DEDUCTIONS (IRAS) ========== -->
@@ -1363,8 +1756,496 @@
           <div class="tile"><h4>🏕️ Camp &amp; event registration</h4><p>Parents register and pay for camps online; places and waitlists tracked automatically.</p></div>
           <div class="tile"><h4>📅 Volunteer rostering</h4><p>Build camp and event rosters from volunteers' availability; send reminders.</p></div>
           <div class="tile"><h4>📊 Board &amp; annual-return pack</h4><p>One-click figures for board meetings and the Charity Portal annual return.</p></div>
-          <div class="tile"><h4>📧 Automatic invoice reading</h4><p>Supplier invoices read from email so bills fill themselves in for approval.</p></div>
+          <div class="tile link" onclick="go('capture')"><h4>📧 Automatic invoice reading</h4><p>Supplier invoices read from email so bills fill themselves in for approval. <b>See the CaptureNow demo →</b></p></div>
         </div>
+      </section>
+
+      <!-- ===== Constituents › Full profile ===== -->
+      <section class="screen" id="screen-profile" data-parent="constituents">
+        <div class="crumbs"><a onclick="go('constituents')">Constituents</a><span>›</span><b>Tan Wei Ming</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Tan Wei Ming <span class="chip sub">Subscriber</span><span class="chip don">Donor</span><span class="chip vol">Volunteer</span> <span class="status st-active">Active</span></h2>
+            <p class="desc">SU-000214 · Individual · member of Grace Methodist Church · on record since 2016</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">✏️ Edit</button>
+            <button class="btn primary" onclick="openModal('donation')">+ Record Donation</button>
+          </div>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Lifetime Giving</div><div class="kpi-value">S$ 1,140</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Monthly Gift</div><div class="kpi-value">S$ 50</div><div class="kpi-note">By card · General Fund</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Subscription</div><div class="kpi-value" style="font-size:17px">Encounter with God</div><div class="kpi-note">Renews 31 May 2027</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Volunteering</div><div class="kpi-value" style="font-size:17px">Camps</div><div class="kpi-note">Since 2023</div></div>
+        </div>
+
+        <div class="tabbar">
+          <div class="t active" onclick="tabTo(this,'prof','prof-ov')">Overview</div>
+          <div class="t" onclick="tabTo(this,'prof','prof-give')">Giving</div>
+          <div class="t" onclick="tabTo(this,'prof','prof-sub')">Subscriptions</div>
+          <div class="t" onclick="tabTo(this,'prof','prof-vol')">Volunteering</div>
+          <div class="t" onclick="tabTo(this,'prof','prof-com')">Communications</div>
+          <div class="t" onclick="tabTo(this,'prof','prof-aud')">Audit trail</div>
+        </div>
+
+        <div class="tabpane active" data-group="prof" id="prof-ov">
+          <div class="grid two">
+            <div class="card">
+              <h3>Contact &amp; preferences</h3>
+              <dl class="dl">
+                <dt>Date of Birth</dt><dd>14 March 1978</dd>
+                <dt>Address</dt><dd>Blk 128 Toa Payoh Lorong 1, #08-214, Singapore 310128</dd>
+                <dt>Contact</dt><dd>9123 4567 · weiming.tan@example.com</dd>
+                <dt>Church</dt><dd><a href="#" onclick="go('constituents');openDetail('church');return false">Grace Methodist Church</a></dd>
+                <dt>Tax Deduction</dt><dd>Opted in · NRIC <span class="mask">S••••567A</span></dd>
+                <dt>Contact Consent</dt><dd>Email ✓ · Post ✓ · Phone/SMS ✗</dd>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Recent activity</h3>
+              <ul class="feed">
+                <li><span class="dot" style="background:var(--rose)"></span><div>Monthly gift S$50 · Receipt R2026-0902<div class="when">02 Jul 2026</div></div></li>
+                <li><span class="dot" style="background:var(--blue)"></span><div>Subscription renewed online, pro-rated S$32<div class="when">15 Jun 2026</div></div></li>
+                <li><span class="dot" style="background:var(--green)"></span><div>Asked for a tax deduction; NRIC added<div class="when">12 Jun 2026</div></div></li>
+                <li><span class="dot" style="background:var(--teal)"></span><div>Served as group leader, June Holiday Camp<div class="when">01–05 Jun 2026</div></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpane" data-group="prof" id="prof-give">
+          <div class="table-card" style="margin-top:16px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Date</th><th>Type</th><th>Fund</th><th class="num">Amount</th><th>Receipt</th><th>Tax Deduction</th></tr></thead>
+              <tbody>
+                <tr><td>02 Jul 2026</td><td>Monthly · card</td><td><span class="chip fund">General</span></td><td class="num">50.00</td><td>R2026-0902</td><td><span class="chip q">Qualifying</span></td></tr>
+                <tr><td>12 Jun 2026</td><td>Monthly · card</td><td><span class="chip fund">General</span></td><td class="num">50.00</td><td>R2026-0871</td><td><span class="chip q">Qualifying</span></td></tr>
+                <tr><td>12 May 2026</td><td>Monthly · card</td><td><span class="chip fund">General</span></td><td class="num">50.00</td><td>R2026-0840</td><td><span class="chip nq">Before opt-in</span></td></tr>
+                <tr><td>18 Dec 2025</td><td>One-time</td><td><span class="chip fund">Camps · restricted</span></td><td class="num">300.00</td><td>R2025-1180</td><td><span class="chip nq">Not requested</span></td></tr>
+              </tbody>
+            </table>
+          </div></div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn" onclick="openModal('recurring')">Manage monthly gift</button>
+            <button class="btn" onclick="toast()">⬇ Annual giving statement</button>
+          </div>
+        </div>
+
+        <div class="tabpane" data-group="prof" id="prof-sub">
+          <div class="table-card" style="margin-top:16px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Publication</th><th>Cycle</th><th>Period</th><th class="num">Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Encounter with God</td><td>Annual</td><td>Jun 2026 – May 2027</td><td class="num">32.00 <span style="color:var(--muted);font-size:11px">(pro-rated)</span></td><td><span class="status st-paid">Paid</span></td><td><button class="btn small" onclick="openModal('managesub')">Manage</button></td></tr>
+                <tr><td>Encounter with God</td><td>Annual</td><td>Jun 2025 – May 2026</td><td class="num">48.00</td><td><span class="status st-inactive">Ended — renewed</span></td><td></td></tr>
+              </tbody>
+            </table>
+          </div></div>
+        </div>
+
+        <div class="tabpane" data-group="prof" id="prof-vol">
+          <div class="card" style="margin-top:16px">
+            <dl class="dl">
+              <dt>Ministry Area</dt><dd>Camps</dd>
+              <dt>Skills</dt><dd>First aid · Guitar</dd>
+              <dt>Available</dt><dd>School holidays</dd>
+              <dt>Served</dt><dd>June Holiday Camp 2026 (group leader) · Year-End Camp 2025 · June Camp 2025</dd>
+              <dt>Safeguarding check</dt><dd>Completed Mar 2025 · renew by Mar 2027</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="tabpane" data-group="prof" id="prof-com">
+          <div class="card" style="margin-top:16px">
+            <ul class="hist">
+              <li><span>✉ Email — Encounter with God Q3 dispatch notice</span><span class="when">01 Jul 2026</span></li>
+              <li><span>✉ Email — Subscription receipt</span><span class="when">15 Jun 2026</span></li>
+              <li><span>✉ Email — Thank-you and receipt R2026-0871</span><span class="when">12 Jun 2026</span></li>
+              <li><span>📮 Post — Annual appeal letter</span><span class="when">20 May 2026</span></li>
+            </ul>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px">No phone or SMS contact: the donor hasn't consented.</div>
+          </div>
+        </div>
+
+        <div class="tabpane" data-group="prof" id="prof-aud">
+          <div class="card" style="margin-top:16px">
+            <ul class="hist">
+              <li><span><b>System</b> — Do Not Call register checked</span><span class="when">01 Jul 2026</span></li>
+              <li><span><b>Web portal</b> — subscription renewed by the donor</span><span class="when">15 Jun 2026</span></li>
+              <li><span><b>Christine Lim</b> — added tax reference at donor's request (stored masked)</span><span class="when">12 Jun 2026</span></li>
+              <li><span><b>Migration</b> — record imported from the old database</span><span class="when">02 Feb 2016</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Subscriptions › Mailing ===== -->
+      <section class="screen" id="screen-mailing" data-parent="subscriptions">
+        <div class="crumbs"><a onclick="go('subscriptions')">Subscriptions</a><span>›</span><b>Mailing list — Oct–Dec 2026 issue</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Quarterly Mailing — Oct–Dec 2026 Issue</h2>
+            <p class="desc">Generated from active subscriptions on 07 Jul 2026, ready for labels and SingPost.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="toast()">⬇ Labels (PDF)</button>
+            <button class="btn" onclick="toast()">⬇ SingPost file (Excel)</button>
+            <button class="btn primary" onclick="mockSave('mailing')">Confirm &amp; Reserve Stock</button>
+          </div>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Addresses</div><div class="kpi-value">1,146</div><div class="kpi-note">1,108 people · 38 churches &amp; organisations</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Copies</div><div class="kpi-value">1,620</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Held Back</div><div class="kpi-value">23</div><div class="kpi-note warn">Address problems or renewal due</div></div>
+        </div>
+
+        <div class="grid wide-narrow">
+          <div class="table-card" style="margin-top:16px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Name</th><th>Address</th><th>Publication</th><th class="num">Copies</th><th>Delivery</th></tr></thead>
+              <tbody>
+                <tr><td>Tan Wei Ming</td><td>Blk 128 Toa Payoh Lor 1, #08-214, S310128</td><td>Encounter with God</td><td class="num">1</td><td>Normal post</td></tr>
+                <tr><td>Grace Methodist Church<br><span style="font-size:11px;color:var(--muted)">attn. Mrs Angeline Chia</span></td><td>36 Boon Lay Way, S609844</td><td>Closer to God</td><td class="num">40</td><td>Bulk — church office</td></tr>
+                <tr><td>Priscilla Wong</td><td>45 Jalan Membina, #12-03, S160045</td><td>Encounter with God</td><td class="num">1</td><td>Normal post</td></tr>
+                <tr><td>Lim Hui Fen</td><td>—</td><td>Encounter with God</td><td class="num">1</td><td><span class="status st-pending">Held — renewal due</span></td></tr>
+              </tbody>
+            </table>
+          </div></div>
+
+          <div style="margin-top:16px">
+            <div class="card">
+              <h3>By publication</h3>
+              <div class="receipt" style="margin-top:0">
+                <div class="rline"><span>Encounter with God</span><span>1,050 copies</span></div>
+                <div class="rline"><span>Closer to God</span><span>570 copies</span></div>
+                <div class="rline total"><span>Total</span><span>1,620 copies</span></div>
+              </div>
+              <div class="note warn" style="margin-top:10px">Closer to God (Oct–Dec): 600 on order from the printer, enough for this mailing. <a href="#" onclick="showBill('2874');return false">See the print bill →</a></div>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <h3>Held back (23)</h3>
+              <ul class="hist">
+                <li><span>14 returned by post — check address with subscriber</span><span><button class="btn small" onclick="toast()">List</button></span></li>
+                <li><span>9 renewals due — sent once renewed</span><span><button class="btn small" onclick="toast()">List</button></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="note good">Stock for every copy is reserved when you confirm, so the bookroom can't oversell.</div>
+      </section>
+
+      <!-- ===== Donations › Funds ===== -->
+      <section class="screen" id="screen-funds" data-parent="donations">
+        <div class="crumbs"><a onclick="go('donations')">Donations</a><span>›</span><b>Funds</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Funds</h2>
+            <p class="desc">Every gift is tagged to a fund. Restricted money can only be spent on its purpose; this view shows what came in and what was spent against each fund.</p>
+          </div>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Fund</th><th>Type</th><th class="num">Received 2026</th><th class="num">Spent 2026</th><th class="num">Balance</th><th>Spent On</th></tr></thead>
+            <tbody>
+              <tr><td><b>General Fund</b></td><td><span class="chip nq">Unrestricted</span></td><td class="num">S$61,240</td><td class="num">S$58,900</td><td class="num">S$2,340</td><td>Staff, printing, premises</td></tr>
+              <tr><td><b>Camps Ministry</b></td><td><span class="chip fund">Restricted</span></td><td class="num">S$18,430</td><td class="num">S$11,210</td><td class="num">S$7,220</td><td>Camp venues, Camps Coordinator</td></tr>
+              <tr><td><b>Bible Engagement</b></td><td><span class="chip fund">Restricted</span></td><td class="num">S$6,750</td><td class="num">S$2,100</td><td class="num">S$4,650</td><td>Schools resources</td></tr>
+              <tr class="total-row"><td>Total</td><td></td><td class="num">S$86,420</td><td class="num">S$72,210</td><td class="num">S$14,210</td><td></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Camps Ministry — recent movements</h3>
+            <ul class="hist">
+              <li><span>➕ Anonymous gift (Donations)</span><span>S$1,000.00 · 05 Jul</span></li>
+              <li><span>➖ July pay — Camps Coordinator (Payroll)</span><span>S$4,443.48 · 28 Jul</span></li>
+              <li><span>➖ CampSite SG venue deposit (Accounting)</span><span>S$2,770.00 · 28 Jun</span></li>
+            </ul>
+          </div>
+          <div class="note purple" style="margin-top:16px"><b>Why this matters:</b> charities must show restricted funds separately in their annual accounts. Because funds are tagged when money comes in, and when bills and pay go out, year-end reporting takes minutes. "Spent" figures need the Accounting add-on.</div>
+        </div>
+      </section>
+
+      <!-- ===== Reports › Donors YTD ===== -->
+      <section class="screen" id="screen-rptdonors" data-parent="reports">
+        <div class="crumbs"><a onclick="go('reports')">Reports</a><span>›</span><b>Donors — YTD giving summary</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Donors — YTD Giving Summary</h2>
+            <p class="desc">A saved report. Re-run it any time with today's data.</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">⬇ Export CSV</button>
+            <button class="btn" onclick="toast()">⬇ Export Excel</button>
+          </div>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Total Given 2026</div><div class="kpi-value">S$ 86,420</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Gifts</div><div class="kpi-value">312</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Average Gift</div><div class="kpi-value">S$ 277</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Monthly Givers</div><div class="kpi-value">94</div></div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>By month</h3>
+            <div class="barrow"><span>Jan</span><div class="track"><span style="width:52%"></span></div><b>S$11,820</b></div>
+            <div class="barrow"><span>Feb</span><div class="track"><span style="width:42%"></span></div><b>S$9,640</b></div>
+            <div class="barrow"><span>Mar</span><div class="track"><span style="width:55%"></span></div><b>S$12,410</b></div>
+            <div class="barrow"><span>Apr</span><div class="track"><span style="width:48%"></span></div><b>S$10,980</b></div>
+            <div class="barrow"><span>May</span><div class="track"><span style="width:58%"></span></div><b>S$13,250</b></div>
+            <div class="barrow"><span>Jun</span><div class="track"><span style="width:100%"></span></div><b>S$22,690</b></div>
+            <div class="barrow"><span>Jul (to date)</span><div class="track"><span style="width:25%"></span></div><b>S$5,630</b></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:6px">June includes the mid-year appeal.</div>
+          </div>
+          <div class="card">
+            <h3>By fund</h3>
+            <div class="barrow"><span>General</span><div class="track"><span style="width:100%"></span></div><b>S$61,240</b></div>
+            <div class="barrow"><span>Camps</span><div class="track"><span style="width:30%"></span></div><b>S$18,430</b></div>
+            <div class="barrow"><span>Bible Engagement</span><div class="track"><span style="width:11%"></span></div><b>S$6,750</b></div>
+            <h3 style="margin-top:16px">Largest givers</h3>
+            <ul class="hist">
+              <li><span>Lim &amp; Tan Associates LLP · 1 gift</span><span>S$2,500</span></li>
+              <li><span>Grace Methodist Church · 7 monthly gifts</span><span>S$2,100</span></li>
+              <li><span>Daniel Koh · 3 gifts</span><span>S$1,500</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Inventory › Item ===== -->
+      <section class="screen" id="screen-item" data-parent="inventory">
+        <div class="crumbs"><a onclick="go('inventory')">Inventory</a><span>›</span><b>Closer to God (Jul–Sep 2026)</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Closer to God (Jul–Sep 2026) <span class="status st-unsub">Low stock</span></h2>
+            <p class="desc">Devotional · S$13.00 · reorder level 50</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="toast()">Stock Adjustment</button>
+            <button class="btn primary" onclick="showBill('2874')">Next issue's print bill →</button>
+          </div>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">On Hand</div><div class="kpi-value">96</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Reserved (paid orders)</div><div class="kpi-value">88</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Available to Sell</div><div class="kpi-value">8</div><div class="kpi-note warn">Below reorder level</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Next Issue (Oct–Dec)</div><div class="kpi-value">600</div><div class="kpi-note">On order from PrintHub Asia</div></div>
+        </div>
+
+        <h3 class="sub-h">Stock movements</h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Movement</th><th class="num">Qty</th><th class="num">Balance</th><th>By</th></tr></thead>
+            <tbody>
+              <tr><td>02 Jun 2026</td><td>Received from PrintHub Asia</td><td class="num">+600</td><td class="num">600</td><td>Christine Lim</td></tr>
+              <tr><td>05 Jun 2026</td><td>Subscriber mailing — Jul–Sep issue</td><td class="num">−470</td><td class="num">130</td><td>System (mailing list)</td></tr>
+              <tr><td>19 Jun 2026</td><td>Online order W-1043 (paid)</td><td class="num">−2</td><td class="num">128</td><td>Web portal</td></tr>
+              <tr><td>28 Jun 2026</td><td>Damaged in transit — written off</td><td class="num">−4</td><td class="num">124</td><td>Grace Foo</td></tr>
+              <tr><td>03 Jul 2026</td><td>Church order — Faith Chapel (Bedok)</td><td class="num">−28</td><td class="num">96</td><td>Christine Lim</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+        <div class="note info">The 88 reserved copies are paid orders waiting to be packed. They can't be sold twice.</div>
+      </section>
+
+      <!-- ===== Accounting › Bill (filled by showBill) ===== -->
+      <section class="screen" id="screen-bill" data-parent="accounting"><div id="bill-body"></div></section>
+
+      <!-- ===== Accounting › Bills inbox (CaptureNow) ===== -->
+      <section class="screen" id="screen-capture" data-parent="accounting">
+        <div class="crumbs"><a onclick="go('accounting')">Accounting</a><span>›</span><b>Bills inbox · CaptureNow</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Bills Inbox — CaptureNow <span class="badge optional">Optional extension</span></h2>
+            <p class="desc">Suppliers email invoices to <b>bills@su.example.sg</b>. CaptureNow reads each one, fills in the bill and checks it. Staff only review it and send it for approval.</p>
+          </div>
+          <button class="btn" onclick="resetCapture()">↺ Reset demo</button>
+        </div>
+        <div class="scope opt"><span class="tag">＋ CaptureNow · optional extension</span><span>Priced separately. Shown as a working demo with sample invoices — press <b>Read with CaptureNow</b>.</span></div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Emails This Week</div><div class="kpi-value">5</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Read Automatically</div><div class="kpi-value">3</div><div class="kpi-note up">No typing needed</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Waiting to Be Read</div><div class="kpi-value">1</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Not a Bill</div><div class="kpi-value">1</div><div class="kpi-note">Filed automatically</div></div>
+        </div>
+
+        <div class="capgrid">
+          <div class="card">
+            <h3>Inbox</h3>
+            <div class="mail active"><div class="from">Kopi Catering Pte Ltd</div><div>Tax Invoice 5521</div><div class="meta"><span>07 Jul · 📎 PDF</span><span class="status st-pending">New</span></div></div>
+            <div class="mail" onclick="showBill('2874')"><div class="from">PrintHub Asia Pte Ltd</div><div>INV-2874</div><div class="meta"><span>01 Jul · 📎 PDF</span><span class="status st-paid">Read · for approval</span></div></div>
+            <div class="mail" onclick="showBill('2871')"><div class="from">SingPost</div><div>INV-2871</div><div class="meta"><span>30 Jun · 📎 PDF</span><span class="status st-paid">Read · approved</span></div></div>
+            <div class="mail" onclick="showBill('2866')"><div class="from">Armenian St Facilities</div><div>INV-2866</div><div class="meta"><span>25 Jun · 📷 photo</span><span class="status st-paid">Read</span></div></div>
+            <div class="mail" onclick="toastMsg('CaptureNow recognised this as a statement, not a bill, so it was filed without creating a bill.')"><div class="from">CampSite SG</div><div>June statement</div><div class="meta"><span>06 Jul · 📎 PDF</span><span class="status st-inactive">Not a bill — filed</span></div></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <h3 style="margin:0">Tax Invoice 5521 — Kopi Catering Pte Ltd</h3>
+              <button class="btn primary" id="capBtn" onclick="runCapture()">▶ Read with CaptureNow</button>
+            </div>
+            <div class="grid two" style="margin-top:0">
+              <div class="paper">
+                <div style="font-weight:800">KOPI CATERING PTE LTD</div>
+                <div style="color:var(--muted)">GST Reg. No. 2019xxxxxK</div>
+                <div style="margin:8px 0;font-weight:700">TAX INVOICE 5521 · 06 Jul 2026</div>
+                <div style="color:var(--muted);margin-bottom:6px">Bill to: Scripture Union Singapore</div>
+                <div class="rline"><span>Packed meals — Year-End Camp planning day, 40 pax × S$9.50</span><span>380.00</span></div>
+                <div class="rline"><span>Delivery</span><span>25.00</span></div>
+                <div class="rline"><span>Subtotal</span><span>405.00</span></div>
+                <div class="rline"><span>GST 9%</span><span>36.45</span></div>
+                <div class="rline" style="font-weight:800"><span>Total</span><span>S$441.45</span></div>
+                <div style="color:var(--muted);margin-top:8px">Payment: 14 days. PayNow to UEN on file.</div>
+              </div>
+              <div>
+                <table id="capFields" class="captable">
+                  <tbody>
+                    <tr class="capf"><td>Supplier</td><td><span class="ph">—</span><span class="val">Kopi Catering Pte Ltd <span class="conf">99%</span><span class="sub">Matched to an existing supplier (last bill May 2026)</span></span></td></tr>
+                    <tr class="capf"><td>Invoice no.</td><td><span class="ph">—</span><span class="val">5521 <span class="conf">99%</span></span></td></tr>
+                    <tr class="capf"><td>Invoice date</td><td><span class="ph">—</span><span class="val">06 Jul 2026 <span class="conf">98%</span></span></td></tr>
+                    <tr class="capf"><td>Due date</td><td><span class="ph">—</span><span class="val">20 Jul 2026 <span class="conf lo">86% · please check</span><span class="sub">Worked out from "Payment: 14 days"</span></span></td></tr>
+                    <tr class="capf"><td>Subtotal</td><td><span class="ph">—</span><span class="val">S$405.00 <span class="conf">99%</span></span></td></tr>
+                    <tr class="capf"><td>GST 9%</td><td><span class="ph">—</span><span class="val">S$36.45 <span class="conf">99%</span></span></td></tr>
+                    <tr class="capf"><td>Total</td><td><span class="ph">—</span><span class="val"><b>S$441.45</b> <span class="conf">99%</span></span></td></tr>
+                    <tr class="capf"><td>Fund</td><td><span class="ph">—</span><span class="val"><span class="chip fund">Camps Ministry · restricted</span><span class="sub">Suggested: the invoice mentions the Year-End Camp</span></span></td></tr>
+                    <tr class="capf"><td>Account</td><td><span class="ph">—</span><span class="val">5300 Camp costs<span class="sub">Same as Kopi Catering's last bill</span></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div id="capChecks" style="display:none;margin-top:14px">
+              <h3>Checks CaptureNow ran</h3>
+              <ul class="check-list">
+                <li>Not a duplicate — no earlier bill 5521 from this supplier</li>
+                <li>Amounts add up: 405.00 + GST 36.45 = 441.45</li>
+                <li>Supplier's GST number matches the one on file</li>
+                <li>Approver: Executive Director (Camps bills)</li>
+              </ul>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
+              <button class="btn" onclick="toast()">✏️ Correct a field</button>
+              <button class="btn primary" id="capSend" disabled onclick="mockSave('capturesend')">Send for Approval →</button>
+            </div>
+          </div>
+        </div>
+        <div class="note info"><b>People stay in control:</b> CaptureNow reads PDFs and phone photos and fills in the bill, but nothing goes to Xero until a person approves it. Anything it isn't sure about is marked <b>please check</b>.</div>
+      </section>
+
+      <!-- ===== HR › Staff record (filled by showStaff) ===== -->
+      <section class="screen" id="screen-staffprofile" data-parent="hr"><div id="staff-body"></div></section>
+
+      <!-- ===== HR › Leave ===== -->
+      <section class="screen" id="screen-leave" data-parent="hr">
+        <div class="crumbs"><a onclick="go('hr')">HR</a><span>›</span><b>Leave</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Leave <span class="badge optional">HR extension</span></h2>
+            <p class="desc">Staff apply from their own login; managers approve in one click. Balances update automatically, and unused leave flows to final pay.</p>
+          </div>
+          <button class="btn primary" onclick="toast()">+ Apply for Leave</button>
+        </div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Requests to Approve</div><div class="kpi-value">2</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Away Today</div><div class="kpi-value">1</div><div class="kpi-note">Grace Foo · sick leave</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Away This Month</div><div class="kpi-value">2</div><div class="kpi-note">Marcus 20–24 Jul (pending)</div></div>
+        </div>
+
+        <h3 class="sub-h">Requests</h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Staff</th><th>Type</th><th>Dates</th><th class="num">Days</th><th>Balance After</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><b>Marcus Yeo</b></td><td>Annual leave</td><td>20–24 Jul 2026</td><td class="num">5</td><td>4 days left</td><td><span class="status st-pending">Waiting for approval</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('leaveapprove')">Approve</button> <button class="btn small" onclick="mockSave('leavereject')">Reject</button></td></tr>
+              <tr><td><b>Christine Lim</b></td><td>Annual leave</td><td>10 Aug 2026</td><td class="num">1</td><td>11 days left</td><td><span class="status st-pending">Waiting for approval</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('leaveapprove')">Approve</button> <button class="btn small" onclick="mockSave('leavereject')">Reject</button></td></tr>
+              <tr><td><b>Grace Foo</b></td><td>Sick leave · MC attached</td><td>07 Jul 2026</td><td class="num">1</td><td>10 of 14 days left</td><td><span class="status st-paid">Recorded</span></td><td><button class="btn small" onclick="toast()">View MC</button></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+
+        <h3 class="sub-h">Balances — 2026</h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Staff</th><th class="num">Annual Entitlement</th><th class="num">Taken</th><th class="num">Pending</th><th class="num">Available</th><th class="num">Sick Leave Taken (of 14)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Christine Lim</td><td class="num">18</td><td class="num">6</td><td class="num">1</td><td class="num">11</td><td class="num">2</td><td></td></tr>
+              <tr><td>Marcus Yeo</td><td class="num">14</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td></td></tr>
+              <tr><td>Grace Foo</td><td class="num">7</td><td class="num">2</td><td class="num">0</td><td class="num">5</td><td class="num">4</td><td>Part-time, pro-rated</td></tr>
+              <tr><td>Rachel Teo</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">0</td><td>Pro-rated; usable after 3 months' service</td></tr>
+              <tr><td>Samuel Ng</td><td class="num">7</td><td class="num">3</td><td class="num">0</td><td class="num">4</td><td class="num">1</td><td><a href="#" onclick="go('payrun');return false">4 days paid out with final pay →</a></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+        <div class="note info">Leave types and entitlements follow SU's HR policy, with Employment Act minimums built in. Childcare, hospitalisation and unpaid leave are tracked the same way; unpaid leave is deducted in payroll automatically.</div>
+      </section>
+
+      <!-- ===== HR › Appraisals ===== -->
+      <section class="screen" id="screen-appraisals" data-parent="hr">
+        <div class="crumbs"><a onclick="go('hr')">HR</a><span>›</span><b>Appraisals</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Appraisals <span class="badge optional">HR extension</span></h2>
+            <p class="desc">Mid-year check-in, July 2026. Staff write a short self-review; their manager adds comments; both sign off.</p>
+          </div>
+          <button class="btn" onclick="toast()">⚙ Review templates</button>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Staff</th><th>Review</th><th>Self-review</th><th>Manager Review</th><th>Status</th><th>Due</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><b>Christine Lim</b></td><td>Mid-year check-in</td><td>Done</td><td>Done</td><td><span class="status st-paid">Completed</span></td><td>—</td><td><button class="btn small" onclick="toast()">View</button></td></tr>
+              <tr class="clickable" onclick="openModal('appraisal')"><td><b>Marcus Yeo</b> →</td><td>Mid-year check-in</td><td>Submitted 05 Jul</td><td>To do</td><td><span class="status st-pending">Manager review</span></td><td>31 Jul</td><td><button class="btn small primary" onclick="event.stopPropagation();openModal('appraisal')">Review</button></td></tr>
+              <tr><td><b>Grace Foo</b></td><td>Mid-year check-in</td><td>Not started</td><td>—</td><td><span class="status st-inactive">Not started</span></td><td>31 Jul</td><td><button class="btn small" onclick="mockSave('remind')">Remind</button></td></tr>
+              <tr><td><b>Rachel Teo</b></td><td>Probation review</td><td>—</td><td>—</td><td><span class="status st-inactive">Scheduled</span></td><td>30 Sep</td><td></td></tr>
+              <tr><td><b>Samuel Ng</b></td><td>Exit interview</td><td>—</td><td>—</td><td><span class="status st-inactive">Scheduled</span></td><td>28 Jul</td><td></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+        <div class="note purple"><b>Private by default:</b> review notes are seen only by the staff member, their manager and the Administrator.</div>
+      </section>
+
+      <!-- ===== HR › Claims ===== -->
+      <section class="screen" id="screen-claims" data-parent="hr">
+        <div class="crumbs"><a onclick="go('hr')">HR</a><span>›</span><b>Claims</b></div>
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Claims <span class="badge optional">HR extension</span></h2>
+            <p class="desc">Staff photograph a receipt on their phone and submit it. The manager approves, it's paid in the weekly payment run, and the entry goes to Xero by fund.</p>
+          </div>
+          <button class="btn primary" onclick="toast()">📷 New Claim</button>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="steps">
+            <div class="step done"><div class="num">1</div><b>Snap the receipt</b><span>From a phone; amount and date read automatically</span></div>
+            <div class="step done"><div class="num">2</div><b>Manager approves</b><span>Fund and account suggested</span></div>
+            <div class="step"><div class="num">3</div><b>Paid</b><span>In the weekly payment run (or with pay, if SU prefers)</span></div>
+            <div class="step"><div class="num">4</div><b>Sent to Xero</b><span>By fund. Claims aren't wages, so no CPF</span></div>
+          </div>
+        </div>
+
+        <div class="table-card"><div class="table-scroll">
+          <table>
+            <thead><tr><th>Claim</th><th>Staff</th><th>What For</th><th>Fund</th><th class="num">Amount</th><th>Receipt</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>CL-0143</td><td><b>Rachel Teo</b></td><td>Event banner printing</td><td><span class="chip fund">General</span></td><td class="num">S$88.00</td><td>📎 PDF</td><td><span class="status st-pending">Submitted 06 Jul</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('claimapprove')">Approve</button> <button class="btn small" onclick="toast()">Query</button></td></tr>
+              <tr><td>CL-0142</td><td><b>Marcus Yeo</b></td><td>Taxi — school visit, Bukit Panjang</td><td><span class="chip fund">General</span></td><td class="num">S$24.60</td><td>📷 Photo</td><td><span class="status st-pending">Submitted 03 Jul</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('claimapprove')">Approve</button> <button class="btn small" onclick="toast()">Query</button></td></tr>
+              <tr><td>CL-0141</td><td><b>Samuel Ng</b></td><td>Camp supplies</td><td><span class="chip fund">Camps · restricted</span></td><td class="num">S$146.80</td><td>📷 Photo</td><td><span class="status st-active">Approved · 10 Jul payment run</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
+              <tr><td>CL-0140</td><td><b>Grace Foo</b></td><td>Postage — urgent receipts</td><td><span class="chip fund">General</span></td><td class="num">S$12.60</td><td>📷 Photo</td><td><span class="status st-paid">Paid 26 Jun</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
+            </tbody>
+          </table>
+        </div></div>
       </section>
 
       <div class="footnote">Non-working prototype for discussion · Scripture Union Singapore — Digital Transformation of Subscriber, Donor &amp; Volunteer Management System · Megapixel Consulting &amp; Solutions Pte Ltd · Ref Q202607039SU · All names, figures and data shown are fictitious samples.</div>
@@ -1651,6 +2532,149 @@
     </div>
   </div>
 
+  <!-- Approve Bill -->
+  <div class="modal" id="modal-approvebill">
+    <div class="modal-head">
+      <h3>Approve Bill INV-2874 <span class="badge optional">Accounting</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="receipt" style="margin-top:0">
+        <div class="rline"><span>Supplier</span><span>PrintHub Asia Pte Ltd</span></div>
+        <div class="rline"><span>For</span><span>Oct–Dec 2026 devotional print run</span></div>
+        <div class="rline"><span>Fund · Account</span><span>General · 5100 Printing</span></div>
+        <div class="rline"><span>Due</span><span>15 Jul 2026</span></div>
+        <div class="rline total"><span>Amount (incl. GST)</span><span>S$2,640.00</span></div>
+      </div>
+      <h3 style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 4px">When you approve</h3>
+      <ol class="olist">
+        <li>The bill is created in Xero with its fund and account, so nobody types it in.</li>
+        <li>It's added to the <b>10 Jul payment run</b>, ready for the bank transfer.</li>
+        <li>Once paid, the payment is matched to the bank statement automatically.</li>
+      </ol>
+      <div class="field" style="margin-top:10px"><label>Note to Finance (optional)</label><input placeholder="e.g. Check copy count against the mailing list"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal();showBill('2874')">View Bill</button><button class="btn" onclick="mockSave('querybill')">Query</button><button class="btn primary" onclick="mockSave('approvebill')">✓ Approve</button></div>
+    </div>
+  </div>
+
+  <!-- Chase Overdue Bill -->
+  <div class="modal" id="modal-chase">
+    <div class="modal-head">
+      <h3>Chase — INV-2866 is overdue <span class="badge optional">Accounting</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note warn" style="margin:0 0 14px">Armenian St Facilities · S$480.00 · was due <b>03 Jul 2026</b>. It can't be paid because it's still <b>waiting for the Executive Director's approval</b> (sent 25 Jun; automatic reminder 01 Jul).</div>
+      <div class="field"><label>Send reminder to</label><select><option>Executive Director (approver)</option><option>Finance Committee chair</option></select></div>
+      <div class="field"><label>Message</label><textarea rows="3">Bill INV-2866 from Armenian St Facilities (S$480.00, office maintenance) was due on 03 Jul and is waiting for your approval. You can approve it from the link in this email.</textarea></div>
+      <label style="display:flex;gap:8px;font-size:13px;align-items:center"><input type="checkbox" checked> Also email the supplier that payment is on its way</label>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be sent</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal();showBill('2866')">View Bill</button><button class="btn primary" onclick="mockSave('chase')">Send Reminder</button></div>
+    </div>
+  </div>
+
+  <!-- Confirm Match: Stripe -->
+  <div class="modal" id="modal-matchstripe">
+    <div class="modal-head">
+      <h3>Confirm Match — Stripe payout S$1,245.60 <span class="badge optional">Accounting</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Stripe pays card payments into the bank in one lump, minus its fees. The system has worked out which receipts make up this payout:</div>
+      <div class="receipt" style="margin-top:0">
+        <div class="rline"><span>R2026-0902 · Tan Wei Ming · monthly gift</span><span>50.00</span></div>
+        <div class="rline"><span>R2026-0905 · Tan Wei Ming · subscription</span><span>32.00</span></div>
+        <div class="rline"><span>W-1051 · online book order (3 items)</span><span>39.00</span></div>
+        <div class="rline"><span>R2026-0899 · Daniel Koh · gift</span><span>500.00</span></div>
+        <div class="rline"><span>… 10 more card payments</span><span>663.00</span></div>
+        <div class="rline total"><span>14 card payments</span><span>1,284.00</span></div>
+        <div class="rline"><span>Less Stripe fees</span><span>−38.40</span></div>
+        <div class="rline total"><span>Payout received in bank</span><span>S$1,245.60 ✓</span></div>
+      </div>
+      <div class="note good" style="margin-top:12px"><b>Adds up exactly.</b> When you confirm: the 14 receipts are marked as banked, and the Stripe fees (S$38.40) are sent to Xero as bank charges.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="toast()">Not right — match by hand</button><button class="btn primary" onclick="mockSave('match')">✓ Confirm Match</button></div>
+    </div>
+  </div>
+
+  <!-- Confirm Match: eGIRO -->
+  <div class="modal" id="modal-matchegiro">
+    <div class="modal-head">
+      <h3>Confirm Match — eGIRO S$300.00 <span class="badge optional">Accounting</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid two" style="margin-top:0">
+        <div class="card"><h3>Bank statement</h3><dl class="dl"><dt>Date</dt><dd>07 Jul 2026</dd><dt>Description</dt><dd>eGIRO — GRACE METHODIST</dd><dt>Amount</dt><dd>S$300.00</dd></dl></div>
+        <div class="card"><h3>In the system</h3><dl class="dl"><dt>Receipt</dt><dd>R2026-0904</dd><dt>Donor</dt><dd>Grace Methodist Church</dd><dt>Gift</dt><dd>Monthly S$300 · General Fund</dd></dl></div>
+      </div>
+      <ul class="check-list" style="margin-top:12px">
+        <li>Same amount, same day</li>
+        <li>Bank name "GRACE METHODIST" was linked to this donor on an earlier payment</li>
+        <li>It's their regular monthly eGIRO gift</li>
+      </ul>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('match')">✓ Confirm Match</button></div>
+    </div>
+  </div>
+
+  <!-- Find Donor -->
+  <div class="modal" id="modal-finddonor">
+    <div class="modal-head">
+      <h3>Find Donor — Bank transfer S$500.00 <span class="badge optional">Accounting</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note info" style="margin:0 0 12px">Bank line on 03 Jul 2026: <b>"LIM T A"</b> · S$500.00. The bank only shows a shortened name, so the system has searched supporters for you.</div>
+      <div class="field"><label>Search</label><input value="Lim T A"></div>
+      <div class="radio-list">
+        <label class="best"><input type="radio" name="fd" checked><span><b>Lim Teck Ann</b> · SU-000512 <span class="conf">Best match</span><small>Gives S$500 by bank transfer every quarter · last gift 02 Apr 2026 · has a tax reference on file</small></span></label>
+        <label><input type="radio" name="fd"><span><b>Lim Tze Ai</b> · SU-000877<small>One gift of S$50 in 2025</small></span></label>
+        <label><input type="radio" name="fd"><span><b>None of these</b> — create a new donor<small>Opens the New Constituent form</small></span></label>
+        <label><input type="radio" name="fd"><span><b>Not a donation</b><small>e.g. a refund or a book payment</small></span></label>
+      </div>
+      <div class="form-two">
+        <div class="field"><label>Fund</label><select><option>General Fund — unrestricted</option><option>Camps Ministry — restricted</option><option>Bible Engagement — restricted</option></select></div>
+        <div class="field"><label>Tax deduction</label><input value="Qualifies — tax reference on file" disabled></div>
+      </div>
+      <label style="display:flex;gap:8px;font-size:13px;align-items:center"><input type="checkbox" checked> Remember "LIM T A" = Lim Teck Ann for future bank lines</label>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="mockSave('finddonor')">Record Donation &amp; Send Receipt</button></div>
+    </div>
+  </div>
+
+  <!-- Appraisal -->
+  <div class="modal" id="modal-appraisal">
+    <div class="modal-head">
+      <h3>Mid-year Check-in — Marcus Yeo <span class="badge optional">HR extension</span></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <h3 style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">2026 goals</h3>
+      <div class="barrow"><span>Visit 12 schools</span><div class="track"><span style="width:58%"></span></div><b>7 of 12</b></div>
+      <div class="barrow"><span>Train 20 volunteers</span><div class="track"><span style="width:75%"></span></div><b>15 of 20</b></div>
+      <div class="barrow"><span>New Bible resource</span><div class="track"><span style="width:40%"></span></div><b>Drafting</b></div>
+      <div class="field" style="margin-top:12px"><label>Marcus's self-review (submitted 05 Jul)</label><textarea rows="2" disabled>Good term for school visits. Need help finding volunteers for secondary schools in the second half.</textarea></div>
+      <div class="field"><label>Manager's comments</label><textarea rows="2" placeholder="Add your comments…"></textarea></div>
+      <div class="field"><label>Overall</label><select><option>On track</option><option>Exceeding</option><option>Needs support</option></select></div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — nothing will be saved</span>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Close</button><button class="btn primary" onclick="mockSave('appraisal')">Sign Off Review</button></div>
+    </div>
+  </div>
+
   <!-- Leaver Handover -->
   <div class="modal" id="modal-leaver">
     <div class="modal-head">
@@ -1701,9 +2725,19 @@
 <div id="toast">This is a non-working prototype — for illustration only.</div>
 
 <script>
-  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",tax:"Tax Deductions (IRAS)",volunteers:"Volunteers",reports:"Reports & Data Extraction",inventory:"Inventory",data:"Your Data & Migration",admin:"Admin & Access",accounting:"Accounting Add-on (Optional)",hr:"HR Add-on — Simple (Optional)",payroll:"Payroll — via Your Payroll Provider",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)",integration:"How It Fits Together",phase2:"Future Phase Ideas"};
+  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",tax:"Tax Deductions (IRAS)",volunteers:"Volunteers",reports:"Reports & Data Extraction",inventory:"Inventory",data:"Your Data & Migration",admin:"Admin & Access",accounting:"Accounting",hr:"HR",capture:"Accounting › Bills Inbox (CaptureNow)",leave:"HR › Leave",appraisals:"HR › Appraisals",claims:"HR › Claims",payroll:"Payroll",payrun:"Payroll › July 2026 Pay Run",payslip:"Payroll › Payslip",cpf:"Payroll › CPF Submission",payrollsettings:"Payroll › Settings",profile:"Constituents › Tan Wei Ming",mailing:"Subscriptions › Quarterly Mailing",funds:"Donations › Funds",rptdonors:"Reports › Donors YTD",item:"Inventory › Closer to God",bill:"Accounting › Bill INV-2874",staffprofile:"HR › Marcus Yeo",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)",integration:"How It Fits Together",phase2:"Future Phase Ideas"};
 
-  function go(id){showScreen(id, document.querySelector('[data-screen="'+id+'"]'));}
+  function go(id){
+    var sc=document.getElementById('screen-'+id);
+    var parent=(sc&&sc.getAttribute('data-parent'))||id;
+    showScreen(id, document.querySelector('[data-screen="'+parent+'"]'));
+  }
+  function tabTo(el,group,id){
+    el.parentNode.querySelectorAll('.t').forEach(function(t){t.classList.remove('active')});
+    el.classList.add('active');
+    document.querySelectorAll('.tabpane[data-group="'+group+'"]').forEach(function(p){p.classList.remove('active')});
+    document.getElementById(id).classList.add('active');
+  }
 
   function showScreen(id,el){
     if(el&&el.classList.contains('locked')){toastMsg("The current role does not have access to this area — role-based access control in action.");return;}
@@ -1718,15 +2752,18 @@
   function setRole(role){
     var banner=document.getElementById('rbacBanner');
     var admin=document.getElementById('nav-admin');
+    var pay=document.getElementById('nav-payroll');
     if(role==='Administrator'){
-      banner.classList.remove('show');admin.classList.remove('locked');
+      banner.classList.remove('show');admin.classList.remove('locked');pay.classList.remove('locked');
     }else{
-      admin.classList.add('locked');
-      var msg={'Staff':'🔐 Role-based view: <b>Staff</b> can manage records, donations and reports, but cannot access Admin & Access (greyed out in the menu).',
+      admin.classList.add('locked');pay.classList.add('locked');
+      var msg={'Staff':'🔐 Role-based view: <b>Staff</b> can manage records, donations and reports, but cannot access Admin & Access or Payroll (greyed out in the menu).',
                'Volunteer Coordinator':'🔐 Role-based view: <b>Volunteer Coordinator</b> can view records and edit volunteer details only. Donations, exports and Admin are restricted.',
                'Read-only':'🔐 Role-based view: <b>Read-only</b> can view information but cannot edit, export, or access Admin.'}[role];
       banner.innerHTML=msg;banner.classList.add('show');
-      if(document.getElementById('screen-admin').classList.contains('active')){
+      var cur=document.querySelector('.screen.active');
+      var area=cur.getAttribute('data-parent')||cur.id.replace('screen-','');
+      if(area==='admin'||area==='payroll'){
         showScreen('dashboard',document.querySelector('[data-screen="dashboard"]'));
       }
     }
@@ -1747,7 +2784,7 @@
     el.classList.add('active');
   }
 
-  var savedLabels={constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"bill (sent for approval)",approvebill:"bill approval (bill sent to your accounting software)",match:"bank match",leaver:"handover checklist",iras:"draft IRAS donation file",volaccept:"volunteer acceptance (record created and welcome email sent)",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)"};
+  var savedLabels={querybill:"query to the bill's submitter",chase:"reminder to the approver",capturesend:"bill (read by CaptureNow and sent for approval)",finddonor:"donation (matched to Lim Teck Ann, receipt sent)",leaveapprove:"leave approval (balance updated, staff notified)",leavereject:"leave decision (staff notified)",claimapprove:"claim approval (added to the next payment run)",appraisal:"signed-off review",remind:"reminder",constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"bill (sent for approval)",approvebill:"bill approval (bill sent to your accounting software)",match:"bank match",leaver:"handover checklist",iras:"draft IRAS donation file",approverun:"pay run approval (GIRO file, payslips, CPF file and Xero journal prepared)",cpffile:"CPF submission file",mailing:"mailing list (stock reserved for every copy)",volaccept:"volunteer acceptance (record created and welcome email sent)",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)"};
   function openModal(id){
     document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open')});
     document.getElementById('modal-'+id).classList.add('open');
@@ -1766,6 +2803,99 @@
     clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600);
   }
   function toast(){toastMsg("This is a non-working prototype — for illustration only.");}
+  /* ---------- Data-driven drill-down pages (bills, staff) ---------- */
+  var BILLS={
+    '2874':{no:'INV-2874',sup:'PrintHub Asia Pte Ltd',what:'Oct–Dec 2026 devotional print run',inv:'01 Jul 2026',due:'15 Jul 2026',total:'S$2,640.00',amt:'S$2,422.02 + GST 9% S$217.98 = <b>S$2,640.00</b>',fund:'General · unrestricted',acct:'5100 Printing',link:'<a href="#" onclick="go(\'item\');return false">Inventory — Closer to God, next issue (600 copies)</a>',status:['st-pending','Waiting for approval'],lines:[['Devotional booklets, Oct–Dec 2026 (1,700 copies)','2,422.02'],['GST 9%','217.98']],src:'Emailed to the bills inbox · read by CaptureNow',
+      trail:[['Arrived in the bills inbox; read by CaptureNow','01 Jul 2026, 9:12 AM'],['Fund and account suggested from PrintHub\'s last bill; checked by Christine Lim','01 Jul 2026, 10:05 AM'],['Sent to the Executive Director for approval','02 Jul 2026'],['Approval','<span class="status st-pending">Pending</span>'],['Then: created in Xero, paid in the 10 Jul payment run','<span class="status st-inactive">Next</span>']],
+      actions:'<button class="btn" onclick="mockSave(\'querybill\')">Query / Reject</button><button class="btn primary" onclick="openModal(\'approvebill\')">✓ Approve</button>'},
+    '2871':{no:'INV-2871',sup:'SingPost',what:'Bulk mailing — Jul issue',inv:'30 Jun 2026',due:'12 Jul 2026',total:'S$1,250.00',amt:'S$1,146.79 + GST 9% S$103.21 = <b>S$1,250.00</b>',fund:'General · unrestricted',acct:'5110 Postage',link:'<a href="#" onclick="go(\'mailing\');return false">Subscriptions — quarterly mailing</a>',status:['st-active','Approved · in Xero'],lines:[['Bulk mail — Jul–Sep devotional mailing','1,146.79'],['GST 9%','103.21']],src:'Emailed to the bills inbox · read by CaptureNow',
+      trail:[['Arrived in the bills inbox; read by CaptureNow','30 Jun 2026, 4:40 PM'],['Approved by the Executive Director','02 Jul 2026, 9:05 AM'],['Created as a bill in Xero','02 Jul 2026, 9:05 AM'],['Paid in the 10 Jul payment run','<span class="status st-pending">Scheduled</span>'],['Then: matched to the bank statement','<span class="status st-inactive">Next</span>']],
+      actions:'<button class="btn" onclick="toast()">⬇ PDF</button><button class="btn" onclick="toast()">Open in Xero ↗</button>'},
+    '2866':{no:'INV-2866',sup:'Armenian St Facilities',what:'Office maintenance — Jun',inv:'25 Jun 2026',due:'03 Jul 2026',total:'S$480.00',amt:'S$440.37 + GST 9% S$39.63 = <b>S$480.00</b>',fund:'General · unrestricted',acct:'5200 Premises',link:'—',status:['st-overdue','Overdue · not yet approved'],lines:[['Aircon servicing &amp; minor repairs — June','440.37'],['GST 9%','39.63']],src:'Photo emailed to the bills inbox · read by CaptureNow',
+      trail:[['Arrived in the bills inbox (phone photo); read by CaptureNow','25 Jun 2026, 2:18 PM'],['Sent to the Executive Director for approval','25 Jun 2026'],['Automatic reminder to approver','01 Jul 2026'],['Due date passed','<span class="status st-overdue">03 Jul</span>'],['Approval','<span class="status st-pending">Pending</span>']],
+      actions:'<button class="btn" onclick="openModal(\'chase\')">Chase</button><button class="btn primary" onclick="mockSave(\'approvebill\')">✓ Approve</button>'},
+    '2860':{no:'INV-2860',sup:'CampSite SG',what:'Year-End Camp venue deposit',inv:'18 Jun 2026',due:'28 Jun 2026',total:'S$2,770.00',amt:'<b>S$2,770.00</b> (supplier not GST-registered)',fund:'Camps Ministry · restricted',acct:'5300 Camp costs',link:'<a href="#" onclick="go(\'funds\');return false">Funds — Camps Ministry</a>',status:['st-paid','Paid &amp; matched'],lines:[['Venue deposit — Year-End Holiday Camp, 7–11 Dec 2026','2,770.00']],src:'Uploaded by Samuel Ng',
+      trail:[['Uploaded by Samuel Ng','18 Jun 2026'],['Approved by the Executive Director','19 Jun 2026'],['Created as a bill in Xero','19 Jun 2026'],['Paid in the payment run','26 Jun 2026'],['Matched to the bank statement','<span class="status st-paid">27 Jun 2026</span>']],
+      actions:'<button class="btn" onclick="toast()">⬇ PDF</button><button class="btn" onclick="toast()">Open in Xero ↗</button>'}
+  };
+  function renderBill(k){
+    var b=BILLS[k],h='',i;
+    h+='<div class="crumbs"><a onclick="go(\'accounting\')">Accounting</a><span>›</span><b>Bill '+b.no+'</b></div>';
+    h+='<div class="screen-head"><div><h2 class="sc-title">Bill '+b.no+' — '+b.sup+' <span class="status '+b.status[0]+'">'+b.status[1]+'</span></h2><p class="desc">'+b.what+' · '+b.total+' · due '+b.due+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+b.actions+'</div></div>';
+    h+='<div class="grid two"><div class="card"><h3>Bill details</h3><dl class="dl"><dt>Supplier</dt><dd>'+b.sup+'</dd><dt>Invoice date</dt><dd>'+b.inv+' · due '+b.due+'</dd><dt>Amount</dt><dd>'+b.amt+'</dd><dt>Fund</dt><dd><span class="chip fund">'+b.fund+'</span></dd><dt>Account</dt><dd>'+b.acct+'</dd><dt>Linked to</dt><dd>'+b.link+'</dd></dl></div>';
+    h+='<div class="card"><h3>Supplier\'s invoice</h3><div class="paper"><div style="font-weight:800">'+b.sup.toUpperCase()+'</div><div style="color:var(--muted)">TAX INVOICE · '+b.no+' · '+b.inv+'</div>';
+    for(i=0;i<b.lines.length;i++){h+='<div class="rline"><span>'+b.lines[i][0]+'</span><span>'+b.lines[i][1]+'</span></div>';}
+    h+='<div class="rline" style="font-weight:800"><span>Total</span><span>'+b.total+'</span></div></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">'+b.src+'. Sample only.</div></div></div>';
+    h+='<div class="card" style="margin-top:16px"><h3>History</h3><ul class="hist">';
+    for(i=0;i<b.trail.length;i++){var r=b.trail[i][1];h+='<li><span>'+b.trail[i][0]+'</span>'+(r.charAt(0)==='<'?r:'<span class="when">'+r+'</span>')+'</li>';}
+    h+='</ul></div>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center"><span class="hint-inline" style="margin:0">Other bills:</span>';
+    for(var key in BILLS){if(key!==k){h+='<button class="btn small" onclick="showBill(\''+key+'\')">'+BILLS[key].no+' · '+BILLS[key].sup+'</button>';}}
+    h+='</div>';
+    document.getElementById('bill-body').innerHTML=h;
+  }
+  function showBill(k){renderBill(k);titles.bill='Accounting › Bill '+BILLS[k].no;go("bill");}
+
+  var STAFF={
+    christine:{name:'Christine Lim',desig:'Executive — Pastoral Care / Operations',dept:'Operations',emp:'Full-time, permanent',start:'03 Jan 2019',id:'SU-E001',role:'Administrator',chip:'sub',status:['st-active','Active'],to:'Executive Director',fund:'General · unrestricted',login:'c.lim · created 03 Jan 2019',last:'Today, 8:31 AM',
+      leave:[['Annual','18 days · taken 6 · 1 pending · 11 available'],['Sick','2 of 14 days taken']],pay:[['Monthly basic','S$4,800.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','OCBC <span class="mask">••••-•••-118</span>']],
+      docs:[['Employment contract (signed)','Jan 2019'],['Data Protection Officer appointment','Jan 2024']]},
+    marcus:{name:'Marcus Yeo',desig:'Ministry Staff — Schools',dept:'Schools Ministry',emp:'Full-time, permanent',start:'15 Aug 2021',id:'SU-E004',role:'Staff',chip:'vol',status:['st-active','Active'],to:'Executive Director',fund:'General · unrestricted',login:'m.yeo · created 15 Aug 2021',last:'Today, 8:52 AM',
+      leave:[['Annual','14 days · taken 5 · 5 pending (20–24 Jul) · 4 available'],['Sick','1 of 14 days taken']],pay:[['Monthly basic','S$3,900.00'],['Allowances','Transport S$150 (from Jul 2026)'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','DBS <span class="mask">••••-•••-472</span>']],payslip:true,
+      docs:[['Employment contract (signed)','Aug 2021'],['Contract addendum — transport allowance','Jun 2026'],['Safeguarding check','Mar 2025']]},
+    grace:{name:'Grace Foo',desig:'Admin Assistant',dept:'Operations',emp:'Part-time (3 days a week)',start:'01 Mar 2024',id:'SU-E006',role:'Staff',chip:'vol',status:['st-active','Active · on sick leave today'],to:'Christine Lim',fund:'General · unrestricted',login:'g.foo · created 01 Mar 2024',last:'Yesterday, 4:58 PM',
+      leave:[['Annual','7 days (pro-rated) · taken 2 · 5 available'],['Sick','4 of 14 days taken · today, MC attached']],pay:[['Monthly basic','S$1,600.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','POSB <span class="mask">••••-•••-305</span>']],
+      docs:[['Employment contract — part-time (signed)','Feb 2024']]},
+    rachel:{name:'Rachel Teo',desig:'Communications Executive',dept:'Communications',emp:'Full-time, permanent · probation to 30 Sep 2026',start:'01 Jul 2026',id:'SU-E009',role:'Staff',chip:'vol',status:['st-active','Joined · on probation'],to:'Executive Director',fund:'General · unrestricted',login:'r.teo · created automatically on 01 Jul 2026',last:'Yesterday, 5:40 PM',
+      leave:[['Annual','7 days (pro-rated) · usable after 3 months\' service'],['Sick','0 days taken']],pay:[['Monthly basic','S$3,600.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','UOB <span class="mask">••••-•••-660</span> · verified']],
+      docs:[['Employment contract (signed)','Jun 2026'],['Probation review','Due 30 Sep 2026']]},
+    samuel:{name:'Samuel Ng',desig:'Camps Coordinator',dept:'Camps Ministry',emp:'Contract, 10 Feb – 31 Jul 2026',start:'10 Feb 2026',id:'SU-E008',role:'Volunteer Coordinator',chip:'don',status:['st-pending','Leaving 31 Jul'],to:'Executive Director',fund:'Camps Ministry · restricted',login:'s.ng · removed automatically at the end of 31 Jul',last:'Today, 9:15 AM',leaver:true,
+      leave:[['Annual','7 days (pro-rated) · taken 3 · 4 unused, paid out with final pay'],['Sick','1 of 14 days taken']],pay:[['Monthly basic','S$3,200.00'],['Final pay','Unused leave, 4 days S$590.00'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','DBS <span class="mask">••••-•••-031</span>']],
+      docs:[['Contract (signed)','Feb 2026'],['End of contract notice','Jun 2026'],['Exit interview','Scheduled 28 Jul']]},
+    ruth:{name:'Ruth Heng',desig:'Finance Executive',dept:'Finance',emp:'Full-time, permanent (left)',start:'20 May 2015',id:'SU-E002',role:'No access',chip:'nq',status:['st-inactive','Left 30 Jun · access removed'],to:'Executive Director',fund:'General · unrestricted',login:'r.heng · removed automatically 30 Jun 2026, 11:59 PM',last:'30 Jun 2026, 5:12 PM',
+      leave:[['Annual','Closed on leaving · no balance owed']],pay:[['Last pay','June 2026 (final)'],['IR8A','Included in 2026 year-end filing']],
+      docs:[['Employment contract (signed)','May 2015'],['Resignation letter','May 2026'],['Handover checklist — all done','30 Jun 2026']]}
+  };
+  function dl(rows){var h='<dl class="dl">';for(var i=0;i<rows.length;i++){h+='<dt>'+rows[i][0]+'</dt><dd>'+rows[i][1]+'</dd>';}return h+'</dl>';}
+  function renderStaff(k){
+    var s=STAFF[k],h='';
+    h+='<div class="crumbs"><a onclick="go(\'hr\')">HR</a><span>›</span><b>'+s.name+'</b></div>';
+    h+='<div class="screen-head"><div><h2 class="sc-title">'+s.name+' <span class="chip '+s.chip+'">'+s.role+'</span> <span class="status '+s.status[0]+'">'+s.status[1]+'</span></h2><p class="desc">'+s.desig+' · since '+s.start+' · Employee ID '+s.id+'</p></div><div style="display:flex;gap:8px">'+(s.leaver?'<button class="btn primary" onclick="openModal(\'leaver\')">Handover checklist</button>':'')+'<button class="btn" onclick="toast()">✏️ Edit</button></div></div>';
+    h+='<div class="tabbar"><div class="t active" onclick="tabTo(this,\'staff\',\'st-prof\')">Profile</div><div class="t" onclick="tabTo(this,\'staff\',\'st-acc\')">System access</div><div class="t" onclick="tabTo(this,\'staff\',\'st-lv\')">Leave</div><div class="t" onclick="tabTo(this,\'staff\',\'st-pay\')">Pay 🔒</div><div class="t" onclick="tabTo(this,\'staff\',\'st-doc\')">Documents</div></div>';
+    h+='<div class="tabpane active" data-group="staff" id="st-prof"><div class="card" style="margin-top:16px">'+dl([['Designation',s.desig],['Department',s.dept],['Employment',s.emp],['Start date',s.start],['Reports to',s.to],['Cost charged to','<span class="chip fund">'+s.fund+'</span>']])+'</div></div>';
+    h+='<div class="tabpane" data-group="staff" id="st-acc"><div class="card" style="margin-top:16px">'+dl([['CMS role',s.role],['Login',s.login],['Last sign-in',s.last],['Two-step sign-in',k==='ruth'?'—':'On']])+'</div></div>';
+    h+='<div class="tabpane" data-group="staff" id="st-lv"><div class="card" style="margin-top:16px">'+dl(s.leave)+'<button class="btn" style="margin-top:10px" onclick="go(\'leave\')">🌴 Open Leave →</button></div></div>';
+    h+='<div class="tabpane" data-group="staff" id="st-pay"><div class="card" style="margin-top:16px">'+dl(s.pay)+(s.payslip?'<button class="btn" style="margin-top:10px" onclick="go(\'payslip\')">📄 Latest payslip →</button>':'<button class="btn" style="margin-top:10px" onclick="go(\'payrun\')">💰 Open July pay run →</button>')+'</div><div class="note purple">Pay details are visible to the Administrator (payroll) role only, and need the Payroll add-on.</div></div>';
+    h+='<div class="tabpane" data-group="staff" id="st-doc"><div class="card" style="margin-top:16px"><ul class="hist">';
+    for(var i=0;i<s.docs.length;i++){h+='<li><span>📄 '+s.docs[i][0]+'</span><span class="when">'+s.docs[i][1]+'</span></li>';}
+    h+='</ul></div></div>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center"><span class="hint-inline" style="margin:0">Other staff:</span>';
+    for(var key in STAFF){if(key!==k){h+='<button class="btn small" onclick="showStaff(\''+key+'\')">'+STAFF[key].name+'</button>';}}
+    h+='</div>';
+    document.getElementById('staff-body').innerHTML=h;
+  }
+  function showStaff(k){renderStaff(k);titles.staffprofile='HR › '+STAFF[k].name;go("staffprofile");}
+
+  /* ---------- CaptureNow demo ---------- */
+  var capTimer=null;
+  function resetCapture(){
+    clearTimeout(capTimer);
+    document.querySelectorAll('#capFields .capf').forEach(function(r){r.classList.remove('filled')});
+    var b=document.getElementById('capBtn');b.disabled=false;b.textContent='▶ Read with CaptureNow';
+    document.getElementById('capChecks').style.display='none';
+    document.getElementById('capSend').disabled=true;
+  }
+  function runCapture(){
+    resetCapture();
+    var rows=document.querySelectorAll('#capFields .capf'),i=0,b=document.getElementById('capBtn');
+    b.disabled=true;b.textContent='Reading…';
+    (function next(){
+      if(i>=rows.length){b.textContent='✓ Read in 2.4 seconds';document.getElementById('capChecks').style.display='block';document.getElementById('capSend').disabled=false;return;}
+      rows[i++].classList.add('filled');capTimer=setTimeout(next,270);
+    })();
+  }
+
+  renderBill('2874');renderStaff('marcus');
 </script>
 </body>
 </html>
