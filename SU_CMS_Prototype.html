@@ -33,6 +33,8 @@
   .nav-item.active{background:var(--blue-mid);color:#fff;font-weight:600}
   .nav-item.locked{opacity:.38;cursor:not-allowed}
   .nav-item .ico{width:20px;text-align:center;font-size:15px;flex-shrink:0}
+  .nav-item.nav-sub{padding:6px 10px 6px 40px;font-size:12.5px;color:#a9c3de;position:relative}
+  .nav-item.nav-sub::before{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.18)}
   .sidebar-foot{padding:14px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:10.5px;color:#7ea1c4;line-height:1.5}
 
   /* ============ MAIN ============ */
@@ -288,6 +290,61 @@
   .radio-list small{display:block;color:var(--muted);font-size:11.5px}
   .olist{margin:4px 0 0 18px;font-size:13px;line-height:1.6}
   .btn:disabled{opacity:.5;cursor:not-allowed}
+  .modal.wide{max-width:780px}
+  .dropzone{border:2px dashed var(--border);border-radius:10px;padding:18px;text-align:center;font-size:13px;color:var(--muted);background:#fafbfd}
+  .dropzone.over{border-color:var(--blue-mid);background:var(--blue-light)}
+  .filechip{display:inline-block;background:var(--blue-light);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;margin-bottom:10px}
+  .hist li.doc{cursor:pointer}
+  .hist li.doc:hover{background:var(--blue-light)}
+  .docvis{display:block;font-size:11px;color:var(--muted)}
+  .mh{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px}
+
+  /* ============ INSIGHTS & DECISIONS ============ */
+  .ins-asof{font-size:12px;color:var(--muted);margin-top:4px}
+  .ins-sec{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 0}
+  .ins-sec h3{font-size:15px;font-weight:800}
+  .ins-sec span{font-size:12px;color:var(--muted)}
+  .ins-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .ins-filter .lbl{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
+  .segb{padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:#fff;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text);font-family:inherit}
+  .segb:hover{background:#f1f5f9}
+  .segb.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+  .dcard{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .dcard .dtop{display:flex;align-items:center;gap:10px}
+  .dcard .rank{width:22px;height:22px;border-radius:50%;background:var(--blue-light);color:var(--blue);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .dcard .dimp b{font-size:19px;font-weight:800;margin-right:6px}
+  .dcard .dimp span{font-size:11.5px;color:var(--muted)}
+  .dcard h4{font-size:14px;font-weight:700}
+  .dcard .dev{font-size:12.5px;color:#374151;line-height:1.55}
+  .dact{font-size:12.5px;background:var(--blue-light);border-radius:8px;padding:8px 10px;color:#1e4062;line-height:1.5}
+  .dcard .dsrc{font-size:11px;color:var(--muted)}
+  .dcard .ddone{font-size:12px;font-weight:700;color:var(--green);line-height:1.5}
+  .dcard .ddone a{font-weight:600;margin-left:4px}
+  .dcard .dbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .viz{position:relative;min-height:40px}
+  .viz svg{display:block;overflow:visible}
+  .viz [data-ti]{outline:none;cursor:default}
+  .viz rect[data-ti]:focus-visible{stroke:#1d4e89;stroke-width:2}
+  .viz .hl{opacity:.78}
+  .vlegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:#666;margin:0 0 8px}
+  .vlegend i{display:inline-block;width:14px;height:2px;border-radius:1px;vertical-align:middle;margin-right:6px}
+  .vlegend i.box{width:10px;height:10px;border-radius:2px}
+  .viz-tip{position:fixed;z-index:300;pointer-events:none;background:#fff;border:1px solid rgba(11,11,11,.1);border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.14);padding:8px 10px;font-size:12px;display:none;min-width:140px}
+  .viz-tip .tt-h{font-size:11px;color:#666;margin-bottom:3px}
+  .viz-tip .tt-r{display:flex;align-items:center;gap:7px;line-height:1.75}
+  .viz-tip .tt-k{width:12px;height:2px;border-radius:1px;flex-shrink:0}
+  .viz-tip .tt-k.box{width:10px;height:10px;border-radius:2px}
+  .viz-tip b{color:#191919;font-variant-numeric:tabular-nums}
+  .viz-tip .tt-l{color:#666}
+  .ins-take{font-size:12.5px;color:#374151;margin-top:10px;line-height:1.55}
+  .ins-stats .big{font-size:26px;font-weight:800;margin-top:4px}
+  .ins-stats .st-line{font-size:12.5px;color:#374151;margin-top:12px;padding-top:12px;border-top:1px solid #eef2f6;line-height:1.55}
+  .ins-stats .dact{margin-top:12px}
+  table.vtable th,table.vtable td{padding:7px 10px}
+  table.vtable .num{text-align:right;font-variant-numeric:tabular-nums}
+  table.watch td{padding:9px 6px;font-size:12.5px;line-height:1.45}
+  table.watch td:last-child{white-space:nowrap;text-align:right}
 </style>
 </head>
 <body>
@@ -306,7 +363,7 @@
     </div>
     <div class="proto-tag">Prototype · For illustration only</div>
     <nav>
-      <div class="nav-group">Included in Quote</div>
+      <div class="nav-group">Operations</div>
       <a class="nav-item active" data-screen="dashboard" onclick="showScreen('dashboard',this)"><span class="ico">📊</span>Dashboard</a>
       <a class="nav-item" data-screen="constituents" onclick="showScreen('constituents',this)"><span class="ico">👥</span>Constituents</a>
       <a class="nav-item" data-screen="subscriptions" onclick="showScreen('subscriptions',this)"><span class="ico">📬</span>Subscriptions</a>
@@ -318,18 +375,24 @@
       <a class="nav-item" data-screen="data" onclick="showScreen('data',this)"><span class="ico">🗄️</span>Your Data &amp; Migration</a>
       <a class="nav-item" data-screen="admin" id="nav-admin" onclick="showScreen('admin',this)"><span class="ico">🔐</span>Admin &amp; Access</a>
 
-      <div class="nav-group">Add-ons <span class="opt-pill">OPTIONAL · EXTRA</span></div>
+      <div class="nav-group">Admin</div>
       <a class="nav-item" data-screen="accounting" onclick="showScreen('accounting',this)"><span class="ico">🧾</span>Accounting</a>
       <a class="nav-item" data-screen="hr" onclick="showScreen('hr',this)"><span class="ico">🪪</span>HR</a>
-      <a class="nav-item" data-screen="portal" onclick="showScreen('portal',this)"><span class="ico">🌐</span>Web Portal</a>
-      <a class="nav-item" data-screen="payments" onclick="showScreen('payments',this)"><span class="ico">💳</span>Payment Gateway</a>
+      <a class="nav-item nav-sub" data-screen="leave" onclick="showScreen('leave',this)">Leave</a>
+      <a class="nav-item nav-sub" data-screen="appraisals" onclick="showScreen('appraisals',this)">Appraisals</a>
+      <a class="nav-item nav-sub" data-screen="claims" onclick="showScreen('claims',this)">Claims</a>
       <a class="nav-item" data-screen="payroll" id="nav-payroll" onclick="showScreen('payroll',this)"><span class="ico">💰</span>Payroll</a>
 
       <div class="nav-group">Big Picture</div>
       <a class="nav-item" data-screen="integration" onclick="showScreen('integration',this)"><span class="ico">🔗</span>How It Fits Together</a>
+      <a class="nav-item" data-screen="insights" onclick="showScreen('insights',this)"><span class="ico">📈</span>Insights &amp; Decisions</a>
 
       <div class="nav-group">Future Phase</div>
       <a class="nav-item" data-screen="phase2" onclick="showScreen('phase2',this)"><span class="ico">💡</span>Phase 2 Ideas</a>
+
+      <div class="nav-group">Web &amp; Payments</div>
+      <a class="nav-item" data-screen="portal" onclick="showScreen('portal',this)"><span class="ico">🌐</span>Web Portal</a>
+      <a class="nav-item" data-screen="payments" onclick="showScreen('payments',this)"><span class="ico">💳</span>Payment Gateway</a>
     </nav>
     <div class="sidebar-foot">
       Prepared by Megapixel Consulting &amp; Solutions Pte Ltd<br>Ref: Q202607039SU · July 2026
@@ -409,6 +472,7 @@
             <div class="tile link" onclick="go('payrun')"><h4>💰 6 · Monthly payroll</h4><p>Pay run, payslips, CPF and the journal to Xero.</p></div>
             <div class="tile link" onclick="showStaff('marcus')"><h4>🪪 7 · Staff record</h4><p>Joining, access, pay and leaving, all on one record.</p></div>
             <div class="tile link" onclick="go('integration')"><h4>🔗 8 · How it fits together</h4><p>What talks to what, on one page.</p></div>
+            <div class="tile link" onclick="go('insights')"><h4>📈 9 · Insights &amp; decisions</h4><p>What the numbers say, and what to do next.</p></div>
           </div>
         </div>
         <div class="note info"><b>Where do the official books live?</b> In your accounting software (e.g. Xero or QuickBooks), exactly as today. This system records donations, subscriptions and sales, then sends summary entries there — it does not replace it. See <a href="#" onclick="go('integration');return false"><b>How It Fits Together</b></a>.</div>
@@ -912,7 +976,6 @@
           </div>
           <button class="btn primary" onclick="openModal('staff')">+ Add Staff</button>
         </div>
-        <div class="scope opt"><span class="tag">＋ Optional add-on · S$2,500</span><span>Covers staff records, system access and leaver handover. Leave, appraisals, claims and payroll are shown as extensions, priced separately.</span></div>
 
         <div class="grid kpi">
           <div class="card kpi-card"><div class="kpi-label">Active Staff</div><div class="kpi-value">5</div><div class="kpi-note">1 leaving 31 Jul</div></div>
@@ -952,35 +1015,16 @@
           <table>
             <thead><tr><th>Staff</th><th>Designation</th><th>Employment</th><th>Start Date</th><th>System Access</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
-              <tr class="clickable" onclick="showStaff('christine')"><td><b>Christine Lim</b></td><td>Executive — Pastoral Care / Operations</td><td>Full-time</td><td>03 Jan 2019</td><td><span class="chip sub">Administrator</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('christine')">View</button></td></tr>
-              <tr class="clickable" onclick="showStaff('marcus')"><td><b>Marcus Yeo</b></td><td>Ministry Staff — Schools</td><td>Full-time</td><td>15 Aug 2021</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('marcus')">View</button></td></tr>
-              <tr class="clickable" onclick="showStaff('grace')"><td><b>Grace Foo</b></td><td>Admin Assistant</td><td>Part-time</td><td>01 Mar 2024</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active · on sick leave today</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('grace')">View</button></td></tr>
-              <tr class="clickable" onclick="showStaff('rachel')"><td><b>Rachel Teo</b></td><td>Communications Executive</td><td>Full-time</td><td>01 Jul 2026</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Joined · on probation</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('rachel')">View</button></td></tr>
-              <tr class="clickable" onclick="showStaff('samuel')"><td><b>Samuel Ng</b></td><td>Camps Coordinator</td><td>Contract</td><td>10 Feb 2026</td><td><span class="chip don">Volunteer Coordinator</span></td><td><span class="status st-pending">Leaving 31 Jul</span></td><td style="white-space:nowrap"><button class="btn small" onclick="event.stopPropagation();showStaff('samuel')">View</button> <button class="btn small primary" onclick="event.stopPropagation();openModal('leaver')">Handover</button></td></tr>
-              <tr class="clickable" onclick="showStaff('ruth')"><td><b>Ruth Heng</b></td><td>Finance Executive</td><td>Full-time</td><td>20 May 2015</td><td><span class="chip nq">No access</span></td><td><span class="status st-inactive">Left 30 Jun · access removed</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('ruth')">View</button></td></tr>
+              <tr class="clickable" id="hr-christine" onclick="showStaff('christine')"><td><b>Christine Lim</b></td><td>Executive — Pastoral Care / Operations</td><td>Full-time</td><td>03 Jan 2019</td><td><span class="chip sub">Administrator</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('christine')">View</button></td></tr>
+              <tr class="clickable" id="hr-marcus" onclick="showStaff('marcus')"><td><b>Marcus Yeo</b></td><td>Ministry Staff — Schools</td><td>Full-time</td><td>15 Aug 2021</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('marcus')">View</button></td></tr>
+              <tr class="clickable" id="hr-grace" onclick="showStaff('grace')"><td><b>Grace Foo</b></td><td>Admin Assistant</td><td>Part-time</td><td>01 Mar 2024</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Active · on sick leave today</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('grace')">View</button></td></tr>
+              <tr class="clickable" id="hr-rachel" onclick="showStaff('rachel')"><td><b>Rachel Teo</b></td><td>Communications Executive</td><td>Full-time</td><td>01 Jul 2026</td><td><span class="chip vol">Staff</span></td><td><span class="status st-active">Joined · on probation</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('rachel')">View</button></td></tr>
+              <tr class="clickable" id="hr-samuel" onclick="showStaff('samuel')"><td><b>Samuel Ng</b></td><td>Camps Coordinator</td><td>Contract</td><td>10 Feb 2026</td><td><span class="chip don">Volunteer Coordinator</span></td><td><span class="status st-pending">Leaving 31 Jul</span></td><td style="white-space:nowrap"><button class="btn small" onclick="event.stopPropagation();showStaff('samuel')">View</button> <button class="btn small primary" onclick="event.stopPropagation();openModal('leaver')">Handover</button></td></tr>
+              <tr class="clickable" id="hr-ruth" onclick="showStaff('ruth')"><td><b>Ruth Heng</b></td><td>Finance Executive</td><td>Full-time</td><td>20 May 2015</td><td><span class="chip nq">No access</span></td><td><span class="status st-inactive">Left 30 Jun · access removed</span></td><td><button class="btn small" onclick="event.stopPropagation();showStaff('ruth')">View</button></td></tr>
             </tbody>
           </table>
         </div></div>
 
-        <div class="grid two">
-          <div class="card">
-            <h3>In the HR add-on (S$2,500)</h3>
-            <ul class="check-list">
-              <li>Staff profile — designation, employment type, dates</li>
-              <li>System access set from the staff record, removed automatically on the last day</li>
-              <li>Leaver handover checklist, so nothing is lost when staff change</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Extensions (priced separately)</h3>
-            <ul class="check-list">
-              <li><a href="#" onclick="go('leave');return false">Leave tracking</a> — balances, requests, approvals</li>
-              <li><a href="#" onclick="go('appraisals');return false">Appraisals</a> — reviews and goals</li>
-              <li><a href="#" onclick="go('claims');return false">Claims</a> — staff expenses with receipts</li>
-              <li>Salaries, CPF and payslips — in the <a href="#" onclick="go('payroll');return false">Payroll add-on</a></li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <!-- ========== 10. WEB PORTAL (OPTIONAL) ========== -->
@@ -1455,6 +1499,97 @@
             </dl>
           </div>
         </div>
+      </section>
+
+      <!-- ========== INSIGHTS & DECISIONS ========== -->
+      <section class="screen" id="screen-insights">
+        <div class="screen-head">
+          <div>
+            <h2 class="sc-title">Insights &amp; Decisions <span class="badge out">For discussion</span></h2>
+            <p class="desc">One page for the leadership team and board. It reads from the same records as the rest of the system (giving, subscriptions, funds, bills, pay and HR), so the figures always agree. Each panel ends with a decision it supports.</p>
+          </div>
+          <div style="display:flex;gap:8px"><button class="btn" onclick="go('reports')">📑 Build a report</button><button class="btn primary" onclick="toastMsg('Board pack (PDF) prepared — prototype only, nothing is downloaded.')">⬇ Board pack (PDF)</button></div>
+        </div>
+        <div class="ins-asof">Data as at <b>08 Jul 2026, 6:00 AM</b> · refreshed nightly · all figures fictitious</div>
+
+        <div class="grid kpi">
+          <div class="card kpi-card"><div class="kpi-label">Donations YTD</div><div class="kpi-value">S$ 86,420</div><div class="kpi-note up">▲ 12% vs same period 2025</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Donors Kept From 2025</div><div class="kpi-value">71%</div><div class="kpi-note warn">187 of 263 · 76 not yet given</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Monthly Giving Covers Staff Cost</div><div class="kpi-value">30%</div><div class="kpi-note">S$6,180 of S$20,917 a month</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Subscription Renewal Rate</div><div class="kpi-value">83%</div><div class="kpi-note warn">▼ Below 85% target since April</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Restricted Money Not Yet Spent</div><div class="kpi-value">S$ 11,870</div><div class="kpi-note">Camps S$7,220 · Bible Eng. S$4,650</div></div>
+        </div>
+
+        <div class="ins-sec"><h3>Decisions this data supports</h3><span>Ranked by what is at stake. Each button shows what would happen next.</span></div>
+        <div class="dgrid" id="ins-decisions"></div>
+
+        <div class="ins-sec"><h3>Giving trend</h3><span>Complete months only. July so far: S$6,430 (1–8 Jul).</span></div>
+        <div class="ins-filter" id="ins-fund-filter">
+          <span class="lbl">Fund</span>
+          <button class="segb on" data-fund="all" onclick="insFund('all')">All funds</button>
+          <button class="segb" data-fund="general" onclick="insFund('general')">General</button>
+          <button class="segb" data-fund="camps" onclick="insFund('camps')">Camps Ministry</button>
+          <button class="segb" data-fund="bible" onclick="insFund('bible')">Bible Engagement</button>
+        </div>
+        <div class="grid wide-narrow" style="margin-top:10px">
+          <div class="card">
+            <h3><span>Donations by month — 2026 against 2025</span><button class="btn small" onclick="insTable(this,'trend')">Table</button></h3>
+            <div class="viz" id="viz-trend"></div>
+          </div>
+          <div class="card ins-stats" id="ins-trend-stats"></div>
+        </div>
+
+        <div class="ins-sec"><h3>Donors and regular giving</h3><span>All funds</span></div>
+        <div class="grid two">
+          <div class="card">
+            <h3><span>Who gave again — 2025 donors and 2026 donors</span><button class="btn small" onclick="insTable(this,'flow')">Table</button></h3>
+            <div class="viz" id="viz-flow"></div>
+            <p class="ins-take"><b>Reading it:</b> 76 people who gave last year have not given yet this year. New donors (61) have not made up the gap, so there are 15 fewer donors even though income is up.</p>
+          </div>
+          <div class="card">
+            <h3><span>Monthly gifts committed (S$ a month)</span><button class="btn small" onclick="insTable(this,'recur')">Table</button></h3>
+            <div class="viz" id="viz-recur"></div>
+            <p class="ins-take"><b>Reading it:</b> up S$760 a month since January (84 → 94 monthly donors). Each new S$50 monthly gift adds S$600 a year that SU can plan around.</p>
+          </div>
+        </div>
+
+        <div class="ins-sec"><h3>Funds and how money arrives</h3><span>All funds · 1 Jan – 8 Jul 2026</span></div>
+        <div class="grid two">
+          <div class="card">
+            <h3><span>Received and spent, by fund</span><button class="btn small" onclick="insTable(this,'funds')">Table</button></h3>
+            <div class="viz" id="viz-funds"></div>
+            <p class="ins-take"><b>Reading it:</b> Bible Engagement has spent 31% of what came in. Restricted gifts can only be spent on their purpose, so unspent money needs a plan. Camps money is being held for the year-end camp. <a href="#" onclick="go('funds');return false">Open Funds →</a></p>
+          </div>
+          <div class="card">
+            <h3><span>How gifts arrive (by value)</span><button class="btn small" onclick="insTable(this,'pay')">Table</button></h3>
+            <div class="viz" id="viz-pay"></div>
+            <p class="ins-take"><b>Reading it:</b> cheques bring in 12% of the money but take the most staff time: 41 cheques from 31 donors, each banked, recorded and receipted by hand.</p>
+          </div>
+        </div>
+
+        <div class="ins-sec"><h3>Subscriptions and things to watch</h3><span>All funds</span></div>
+        <div class="grid two">
+          <div class="card">
+            <h3><span>Subscription renewal rate by month</span><button class="btn small" onclick="insTable(this,'renew')">Table</button></h3>
+            <div class="viz" id="viz-renew"></div>
+            <p class="ins-take"><b>Reading it:</b> renewals have been below the 85% target since April. 81 subscriptions are due in August, the busiest month this year. <a href="#" onclick="go('subscriptions');return false">Open Subscriptions →</a></p>
+          </div>
+          <div class="card">
+            <h3><span>Watchlist — across the whole system</span></h3>
+            <table class="watch">
+              <tbody>
+                <tr><td><span class="status st-overdue">Overdue</span></td><td><b>Bill INV-2866</b> (S$480, Armenian St Facilities) was due 03 Jul and is still waiting for approval</td><td><a href="#" onclick="showBill('2866');return false">Accounting →</a></td></tr>
+                <tr><td><span class="status st-pending">Act soon</span></td><td><b>Year-end camp helpers:</b> 12 of 20 confirmed</td><td><a href="#" onclick="go('volunteers');return false">Volunteers →</a></td></tr>
+                <tr><td><span class="status st-pending">Act soon</span></td><td><b>Closer to God:</b> 8 copies left to sell, below reorder level</td><td><a href="#" onclick="go('item');return false">Inventory →</a></td></tr>
+                <tr><td><span class="status st-pending">Act soon</span></td><td><b>4 tax-deductible gifts</b> need fixing before the IRAS file</td><td><a href="#" onclick="go('tax');return false">Tax →</a></td></tr>
+                <tr><td><span class="status st-inactive">Planned</span></td><td><b>Samuel Ng leaves 31 Jul:</b> handover, and final pay with 4 days' leave paid out</td><td><a href="#" onclick="showStaff('samuel');return false">HR →</a></td></tr>
+                <tr><td><span class="status st-inactive">Planned</span></td><td><b>July CPF</b> S$6,651.36 due by 14 Aug</td><td><a href="#" onclick="go('cpf');return false">Payroll →</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="note info"><b>Where these numbers come from.</b> Giving, donors, subscriptions and funds come from the CMS. Spending and bills come from Accounting (Xero). Staff cost comes from Payroll. Because they share one set of records, nobody has to copy figures into a spreadsheet before a board meeting, and every number can be clicked through to the records behind it.</div>
       </section>
 
       <!-- ========== 13. INTEGRATION HUB ========== -->
@@ -2152,40 +2287,45 @@
             <h2 class="sc-title">Leave <span class="badge optional">HR extension</span></h2>
             <p class="desc">Staff apply from their own login; managers approve in one click. Balances update automatically, and unused leave flows to final pay.</p>
           </div>
-          <button class="btn primary" onclick="toast()">+ Apply for Leave</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="resetLeave()">↺ Reset demo</button>
+            <button class="btn primary" onclick="toast()">+ Apply for Leave</button>
+          </div>
         </div>
 
         <div class="grid kpi">
-          <div class="card kpi-card"><div class="kpi-label">Requests to Approve</div><div class="kpi-value">2</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Requests to Approve</div><div class="kpi-value" id="lv-kpi-pending">2</div></div>
           <div class="card kpi-card"><div class="kpi-label">Away Today</div><div class="kpi-value">1</div><div class="kpi-note">Grace Foo · sick leave</div></div>
-          <div class="card kpi-card"><div class="kpi-label">Away This Month</div><div class="kpi-value">2</div><div class="kpi-note">Marcus 20–24 Jul (pending)</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Away This Month</div><div class="kpi-value">2</div><div class="kpi-note" id="lv-kpi-month">Marcus 20–24 Jul (pending)</div></div>
         </div>
 
-        <h3 class="sub-h">Requests</h3>
-        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
-          <table>
-            <thead><tr><th>Staff</th><th>Type</th><th>Dates</th><th class="num">Days</th><th>Balance After</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>
-              <tr><td><b>Marcus Yeo</b></td><td>Annual leave</td><td>20–24 Jul 2026</td><td class="num">5</td><td>4 days left</td><td><span class="status st-pending">Waiting for approval</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('leaveapprove')">Approve</button> <button class="btn small" onclick="mockSave('leavereject')">Reject</button></td></tr>
-              <tr><td><b>Christine Lim</b></td><td>Annual leave</td><td>10 Aug 2026</td><td class="num">1</td><td>11 days left</td><td><span class="status st-pending">Waiting for approval</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('leaveapprove')">Approve</button> <button class="btn small" onclick="mockSave('leavereject')">Reject</button></td></tr>
-              <tr><td><b>Grace Foo</b></td><td>Sick leave · MC attached</td><td>07 Jul 2026</td><td class="num">1</td><td>10 of 14 days left</td><td><span class="status st-paid">Recorded</span></td><td><button class="btn small" onclick="toast()">View MC</button></td></tr>
-            </tbody>
-          </table>
-        </div></div>
+        <div class="tabbar"><div class="t active" id="lv-t-act" onclick="tabTo(this,'lvq','lvq-act')">To action (2)</div><div class="t" id="lv-t-hist" onclick="tabTo(this,'lvq','lvq-hist')">History</div></div>
+        <div class="tabpane active" data-group="lvq" id="lvq-act">
+          <div class="table-card" style="margin-top:12px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Staff</th><th>Type</th><th>Dates</th><th class="num">Days</th><th>Balance After</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="lv-req"></tbody>
+            </table>
+          </div></div>
+          <div class="legend"><span><b>Annual leave</b> needs Approve or Reject.</span><span><b>Sick leave with an MC</b> doesn't need approval: it's recorded automatically and the manager is told. Click <b>Noted</b> to file it.</span><span>Once dealt with, items move to <b>History</b>.</span></div>
+        </div>
+        <div class="tabpane" data-group="lvq" id="lvq-hist">
+          <div class="table-card" style="margin-top:12px"><div class="table-scroll">
+            <table>
+              <thead><tr><th>Staff</th><th>Type</th><th>Dates</th><th class="num">Days</th><th>Outcome</th><th>Action</th></tr></thead>
+              <tbody id="lv-hist"></tbody>
+            </table>
+          </div></div>
+        </div>
 
-        <h3 class="sub-h">Balances — 2026</h3>
+        <h3 class="sub-h">Balances — 2026 <span class="hint-inline">click a row for the breakdown</span></h3>
         <div class="table-card" style="margin-top:8px"><div class="table-scroll">
           <table>
-            <thead><tr><th>Staff</th><th class="num">Annual Entitlement</th><th class="num">Taken</th><th class="num">Pending</th><th class="num">Available</th><th class="num">Sick Leave Taken (of 14)</th><th>Note</th></tr></thead>
-            <tbody>
-              <tr><td>Christine Lim</td><td class="num">18</td><td class="num">6</td><td class="num">1</td><td class="num">11</td><td class="num">2</td><td></td></tr>
-              <tr><td>Marcus Yeo</td><td class="num">14</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td></td></tr>
-              <tr><td>Grace Foo</td><td class="num">7</td><td class="num">2</td><td class="num">0</td><td class="num">5</td><td class="num">4</td><td>Part-time, pro-rated</td></tr>
-              <tr><td>Rachel Teo</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">0</td><td>Pro-rated; usable after 3 months' service</td></tr>
-              <tr><td>Samuel Ng</td><td class="num">7</td><td class="num">3</td><td class="num">0</td><td class="num">4</td><td class="num">1</td><td><a href="#" onclick="go('payrun');return false">4 days paid out with final pay →</a></td></tr>
-            </tbody>
+            <thead><tr><th>Staff</th><th class="num">Entitlement</th><th class="num">Taken</th><th class="num">Booked</th><th class="num">Pending</th><th class="num">Available</th><th>Sick Leave Used</th><th>Note</th></tr></thead>
+            <tbody id="lv-bal"></tbody>
           </table>
         </div></div>
+        <div class="legend"><span><b>Taken</b> — days already on leave.</span><span><b>Booked</b> — approved, still to come.</span><span><b>Pending</b> — waiting for approval, held back from Available.</span></div>
         <div class="note info">Leave types and entitlements follow SU's HR policy, with Employment Act minimums built in. Childcare, hospitalisation and unpaid leave are tracked the same way; unpaid leave is deducted in payroll automatically.</div>
       </section>
 
@@ -2223,7 +2363,10 @@
             <h2 class="sc-title">Claims <span class="badge optional">HR extension</span></h2>
             <p class="desc">Staff photograph a receipt on their phone and submit it. The manager approves, it's paid in the weekly payment run, and the entry goes to Xero by fund.</p>
           </div>
-          <button class="btn primary" onclick="toast()">📷 New Claim</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="resetClaims()">↺ Reset demo</button>
+            <button class="btn primary" onclick="toast()">📷 New Claim</button>
+          </div>
         </div>
 
         <div class="card" style="margin-top:16px">
@@ -2235,17 +2378,14 @@
           </div>
         </div>
 
-        <div class="table-card"><div class="table-scroll">
+        <h3 class="sub-h">Claims <span class="hint-inline">click a row or View to see the receipt</span></h3>
+        <div class="table-card" style="margin-top:8px"><div class="table-scroll">
           <table>
             <thead><tr><th>Claim</th><th>Staff</th><th>What For</th><th>Fund</th><th class="num">Amount</th><th>Receipt</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>
-              <tr><td>CL-0143</td><td><b>Rachel Teo</b></td><td>Event banner printing</td><td><span class="chip fund">General</span></td><td class="num">S$88.00</td><td>📎 PDF</td><td><span class="status st-pending">Submitted 06 Jul</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('claimapprove')">Approve</button> <button class="btn small" onclick="toast()">Query</button></td></tr>
-              <tr><td>CL-0142</td><td><b>Marcus Yeo</b></td><td>Taxi — school visit, Bukit Panjang</td><td><span class="chip fund">General</span></td><td class="num">S$24.60</td><td>📷 Photo</td><td><span class="status st-pending">Submitted 03 Jul</span></td><td style="white-space:nowrap"><button class="btn small primary" onclick="mockSave('claimapprove')">Approve</button> <button class="btn small" onclick="toast()">Query</button></td></tr>
-              <tr><td>CL-0141</td><td><b>Samuel Ng</b></td><td>Camp supplies</td><td><span class="chip fund">Camps · restricted</span></td><td class="num">S$146.80</td><td>📷 Photo</td><td><span class="status st-active">Approved · 10 Jul payment run</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-              <tr><td>CL-0140</td><td><b>Grace Foo</b></td><td>Postage — urgent receipts</td><td><span class="chip fund">General</span></td><td class="num">S$12.60</td><td>📷 Photo</td><td><span class="status st-paid">Paid 26 Jun</span></td><td><button class="btn small" onclick="toast()">View</button></td></tr>
-            </tbody>
+            <tbody id="cl-body"></tbody>
           </table>
         </div></div>
+        <div class="legend"><span><b>Approve</b> — pay it in the next payment run and send the entry to Xero.</span><span><b>Reject</b> — send it back with a reason; the staff member can fix and resubmit.</span><span><b>View</b> — the receipt, details and history.</span></div>
       </section>
 
       <div class="footnote">Non-working prototype for discussion · Scripture Union Singapore — Digital Transformation of Subscriber, Donor &amp; Volunteer Management System · Megapixel Consulting &amp; Solutions Pte Ltd · Ref Q202607039SU · All names, figures and data shown are fictitious samples.</div>
@@ -2675,6 +2815,19 @@
     </div>
   </div>
 
+  <!-- Dynamic modal (leave, MC, balances, claims) -->
+  <div class="modal" id="modal-dyn">
+    <div class="modal-head">
+      <h3 id="dyn-title"></h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="dyn-body"></div>
+    <div class="modal-foot">
+      <span class="hint">Prototype — the page updates, but nothing is stored</span>
+      <div style="display:flex;gap:8px" id="dyn-foot"></div>
+    </div>
+  </div>
+
   <!-- Leaver Handover -->
   <div class="modal" id="modal-leaver">
     <div class="modal-head">
@@ -2725,12 +2878,12 @@
 <div id="toast">This is a non-working prototype — for illustration only.</div>
 
 <script>
-  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",tax:"Tax Deductions (IRAS)",volunteers:"Volunteers",reports:"Reports & Data Extraction",inventory:"Inventory",data:"Your Data & Migration",admin:"Admin & Access",accounting:"Accounting",hr:"HR",capture:"Accounting › Bills Inbox (CaptureNow)",leave:"HR › Leave",appraisals:"HR › Appraisals",claims:"HR › Claims",payroll:"Payroll",payrun:"Payroll › July 2026 Pay Run",payslip:"Payroll › Payslip",cpf:"Payroll › CPF Submission",payrollsettings:"Payroll › Settings",profile:"Constituents › Tan Wei Ming",mailing:"Subscriptions › Quarterly Mailing",funds:"Donations › Funds",rptdonors:"Reports › Donors YTD",item:"Inventory › Closer to God",bill:"Accounting › Bill INV-2874",staffprofile:"HR › Marcus Yeo",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)",integration:"How It Fits Together",phase2:"Future Phase Ideas"};
+  var titles={dashboard:"Dashboard",constituents:"Constituents",subscriptions:"Subscriptions",donations:"Donations",tax:"Tax Deductions (IRAS)",volunteers:"Volunteers",reports:"Reports & Data Extraction",inventory:"Inventory",data:"Your Data & Migration",admin:"Admin & Access",accounting:"Accounting",hr:"HR",capture:"Accounting › Bills Inbox (CaptureNow)",leave:"HR › Leave",appraisals:"HR › Appraisals",claims:"HR › Claims",payroll:"Payroll",payrun:"Payroll › July 2026 Pay Run",payslip:"Payroll › Payslip",cpf:"Payroll › CPF Submission",payrollsettings:"Payroll › Settings",profile:"Constituents › Tan Wei Ming",mailing:"Subscriptions › Quarterly Mailing",funds:"Donations › Funds",rptdonors:"Reports › Donors YTD",item:"Inventory › Closer to God",bill:"Accounting › Bill INV-2874",staffprofile:"HR › Marcus Yeo",portal:"Web Portal (Optional)",payments:"Payment Gateway (Optional)",integration:"How It Fits Together",insights:"Insights & Decisions",phase2:"Future Phase Ideas"};
 
   function go(id){
     var sc=document.getElementById('screen-'+id);
     var parent=(sc&&sc.getAttribute('data-parent'))||id;
-    showScreen(id, document.querySelector('[data-screen="'+parent+'"]'));
+    showScreen(id, document.querySelector('.nav-item[data-screen="'+id+'"]')||document.querySelector('[data-screen="'+parent+'"]'));
   }
   function tabTo(el,group,id){
     el.parentNode.querySelectorAll('.t').forEach(function(t){t.classList.remove('active')});
@@ -2784,7 +2937,7 @@
     el.classList.add('active');
   }
 
-  var savedLabels={querybill:"query to the bill's submitter",chase:"reminder to the approver",capturesend:"bill (read by CaptureNow and sent for approval)",finddonor:"donation (matched to Lim Teck Ann, receipt sent)",leaveapprove:"leave approval (balance updated, staff notified)",leavereject:"leave decision (staff notified)",claimapprove:"claim approval (added to the next payment run)",appraisal:"signed-off review",remind:"reminder",constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"bill (sent for approval)",approvebill:"bill approval (bill sent to your accounting software)",match:"bank match",leaver:"handover checklist",iras:"draft IRAS donation file",approverun:"pay run approval (GIRO file, payslips, CPF file and Xero journal prepared)",cpffile:"CPF submission file",mailing:"mailing list (stock reserved for every copy)",volaccept:"volunteer acceptance (record created and welcome email sent)",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)"};
+  var savedLabels={querymc:"question to Grace about her MC",querybill:"query to the bill's submitter",chase:"reminder to the approver",capturesend:"bill (read by CaptureNow and sent for approval)",finddonor:"donation (matched to Lim Teck Ann, receipt sent)",leaveapprove:"leave approval (balance updated, staff notified)",leavereject:"leave decision (staff notified)",claimapprove:"claim approval (added to the next payment run)",appraisal:"signed-off review",remind:"reminder",constituent:"constituent record",subscription:"subscription",donation:"donation (with receipt)",item:"inventory item",payable:"bill (sent for approval)",approvebill:"bill approval (bill sent to your accounting software)",match:"bank match",leaver:"handover checklist",iras:"draft IRAS donation file",approverun:"pay run approval (GIRO file, payslips, CPF file and Xero journal prepared)",cpffile:"CPF submission file",mailing:"mailing list (stock reserved for every copy)",volaccept:"volunteer acceptance (record created and welcome email sent)",staff:"staff record",managesub:"subscription change",cancelsub:"subscription cancellation (history retained)",recurring:"recurring gift update (from next collection)",endplan:"plan closure (giving history retained)",editdon:"donation correction (receipt voided & reissued)",voiddon:"voided donation (kept on file with audit trail)"};
   function openModal(id){
     document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open')});
     document.getElementById('modal-'+id).classList.add('open');
@@ -2838,43 +2991,160 @@
 
   var STAFF={
     christine:{name:'Christine Lim',desig:'Executive — Pastoral Care / Operations',dept:'Operations',emp:'Full-time, permanent',start:'03 Jan 2019',id:'SU-E001',role:'Administrator',chip:'sub',status:['st-active','Active'],to:'Executive Director',fund:'General · unrestricted',login:'c.lim · created 03 Jan 2019',last:'Today, 8:31 AM',
-      leave:[['Annual','18 days · taken 6 · 1 pending · 11 available'],['Sick','2 of 14 days taken']],pay:[['Monthly basic','S$4,800.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','OCBC <span class="mask">••••-•••-118</span>']],
+      leave:[['Annual','18 days · taken 6 · 12 available'],['Sick','2 of 14 days taken']],pay:[['Monthly basic','S$4,800.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','OCBC <span class="mask">••••-•••-118</span>']],
       docs:[['Employment contract (signed)','Jan 2019'],['Data Protection Officer appointment','Jan 2024']]},
-    marcus:{name:'Marcus Yeo',desig:'Ministry Staff — Schools',dept:'Schools Ministry',emp:'Full-time, permanent',start:'15 Aug 2021',id:'SU-E004',role:'Staff',chip:'vol',status:['st-active','Active'],to:'Executive Director',fund:'General · unrestricted',login:'m.yeo · created 15 Aug 2021',last:'Today, 8:52 AM',
+    marcus:{name:'Marcus Yeo',desig:'Ministry Staff — Schools',dept:'Schools Ministry',emp:'Full-time, permanent',start:'15 Aug 2021',id:'SU-E004',role:'Staff',chip:'vol',status:['st-active','Active'],to:'Christine Lim',fund:'General · unrestricted',login:'m.yeo · created 15 Aug 2021',last:'Today, 8:52 AM',
       leave:[['Annual','14 days · taken 5 · 5 pending (20–24 Jul) · 4 available'],['Sick','1 of 14 days taken']],pay:[['Monthly basic','S$3,900.00'],['Allowances','Transport S$150 (from Jul 2026)'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','DBS <span class="mask">••••-•••-472</span>']],payslip:true,
       docs:[['Employment contract (signed)','Aug 2021'],['Contract addendum — transport allowance','Jun 2026'],['Safeguarding check','Mar 2025']]},
-    grace:{name:'Grace Foo',desig:'Admin Assistant',dept:'Operations',emp:'Part-time (3 days a week)',start:'01 Mar 2024',id:'SU-E006',role:'Staff',chip:'vol',status:['st-active','Active · on sick leave today'],to:'Christine Lim',fund:'General · unrestricted',login:'g.foo · created 01 Mar 2024',last:'Yesterday, 4:58 PM',
-      leave:[['Annual','7 days (pro-rated) · taken 2 · 5 available'],['Sick','4 of 14 days taken · today, MC attached']],pay:[['Monthly basic','S$1,600.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','POSB <span class="mask">••••-•••-305</span>']],
+    grace:{name:'Grace Foo',desig:'Admin Assistant',dept:'Operations',emp:'Part-time (22 hours a week)',start:'01 Mar 2024',id:'SU-E006',role:'Staff',chip:'vol',status:['st-active','Active · on sick leave today'],to:'Christine Lim',fund:'General · unrestricted',login:'g.foo · created 01 Mar 2024',last:'Yesterday, 4:58 PM',
+      leave:[['Annual','7 days (pro-rated) · taken 2 · 1 pending (14 Aug) · 4 available'],['Sick','4 of 7 days taken · today, MC attached']],pay:[['Monthly basic','S$1,600.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','POSB <span class="mask">••••-•••-305</span>']],
       docs:[['Employment contract — part-time (signed)','Feb 2024']]},
     rachel:{name:'Rachel Teo',desig:'Communications Executive',dept:'Communications',emp:'Full-time, permanent · probation to 30 Sep 2026',start:'01 Jul 2026',id:'SU-E009',role:'Staff',chip:'vol',status:['st-active','Joined · on probation'],to:'Executive Director',fund:'General · unrestricted',login:'r.teo · created automatically on 01 Jul 2026',last:'Yesterday, 5:40 PM',
-      leave:[['Annual','7 days (pro-rated) · usable after 3 months\' service'],['Sick','0 days taken']],pay:[['Monthly basic','S$3,600.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','UOB <span class="mask">••••-•••-660</span> · verified']],
+      leave:[['Annual','7 days (pro-rated) · usable after 3 months\' service'],['Sick','Starts after 3 months\' service (from 01 Oct 2026)']],pay:[['Monthly basic','S$3,600.00'],['Allowances','—'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','UOB <span class="mask">••••-•••-660</span> · verified']],
       docs:[['Employment contract (signed)','Jun 2026'],['Probation review','Due 30 Sep 2026']]},
-    samuel:{name:'Samuel Ng',desig:'Camps Coordinator',dept:'Camps Ministry',emp:'Contract, 10 Feb – 31 Jul 2026',start:'10 Feb 2026',id:'SU-E008',role:'Volunteer Coordinator',chip:'don',status:['st-pending','Leaving 31 Jul'],to:'Executive Director',fund:'Camps Ministry · restricted',login:'s.ng · removed automatically at the end of 31 Jul',last:'Today, 9:15 AM',leaver:true,
-      leave:[['Annual','7 days (pro-rated) · taken 3 · 4 unused, paid out with final pay'],['Sick','1 of 14 days taken']],pay:[['Monthly basic','S$3,200.00'],['Final pay','Unused leave, 4 days S$590.00'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','DBS <span class="mask">••••-•••-031</span>']],
+    samuel:{name:'Samuel Ng',desig:'Camps Coordinator',dept:'Camps Ministry',emp:'Contract, 10 Feb – 31 Jul 2026',start:'10 Feb 2026',id:'SU-E008',role:'Volunteer Coordinator',chip:'don',status:['st-pending','Leaving 31 Jul'],to:'Executive Director',fund:'Camps Ministry · restricted',login:'s.ng · removed automatically at the end of 31 Jul',last:'Today, 9:15 AM',lastDay:'31 Jul 2026',lastISO:'2026-07-31',leaveReason:'End of contract',leaver:true,
+      leave:[['Annual','7 days (pro-rated) · taken 3 · 4 unused, paid out with final pay'],['Sick','1 of 8 days taken']],pay:[['Monthly basic','S$3,200.00'],['Final pay','Unused leave, 4 days S$590.00'],['CPF age band','55 and below'],['Self-help fund','CDAC'],['Bank','DBS <span class="mask">••••-•••-031</span>']],
       docs:[['Contract (signed)','Feb 2026'],['End of contract notice','Jun 2026'],['Exit interview','Scheduled 28 Jul']]},
-    ruth:{name:'Ruth Heng',desig:'Finance Executive',dept:'Finance',emp:'Full-time, permanent (left)',start:'20 May 2015',id:'SU-E002',role:'No access',chip:'nq',status:['st-inactive','Left 30 Jun · access removed'],to:'Executive Director',fund:'General · unrestricted',login:'r.heng · removed automatically 30 Jun 2026, 11:59 PM',last:'30 Jun 2026, 5:12 PM',
+    ruth:{name:'Ruth Heng',desig:'Finance Executive',dept:'Finance',emp:'Full-time, permanent (left)',start:'20 May 2015',id:'SU-E002',role:'No access',chip:'nq',status:['st-inactive','Left 30 Jun · access removed'],to:'Executive Director',lastDay:'30 Jun 2026',lastISO:'2026-06-30',leaveReason:'Resignation',fund:'General · unrestricted',login:'r.heng · removed automatically 30 Jun 2026, 11:59 PM',last:'30 Jun 2026, 5:12 PM',
       leave:[['Annual','Closed on leaving · no balance owed']],pay:[['Last pay','June 2026 (final)'],['IR8A','Included in 2026 year-end filing']],
       docs:[['Employment contract (signed)','May 2015'],['Resignation letter','May 2026'],['Handover checklist — all done','30 Jun 2026']]}
   };
   function dl(rows){var h='<dl class="dl">';for(var i=0;i<rows.length;i++){h+='<dt>'+rows[i][0]+'</dt><dd>'+rows[i][1]+'</dd>';}return h+'</dl>';}
-  function renderStaff(k){
-    var s=STAFF[k],h='';
+  function renderStaff(k,tab){
+    var s=STAFF[k],h='',i;tab=tab||'st-prof';
+    var tabs=[['st-prof','Profile'],['st-acc','System access'],['st-lv','Leave'],['st-pay','Pay 🔒'],['st-doc','Documents ('+s.docs.length+')']];
+    var left=s.status[0]==='st-inactive';
     h+='<div class="crumbs"><a onclick="go(\'hr\')">HR</a><span>›</span><b>'+s.name+'</b></div>';
-    h+='<div class="screen-head"><div><h2 class="sc-title">'+s.name+' <span class="chip '+s.chip+'">'+s.role+'</span> <span class="status '+s.status[0]+'">'+s.status[1]+'</span></h2><p class="desc">'+s.desig+' · since '+s.start+' · Employee ID '+s.id+'</p></div><div style="display:flex;gap:8px">'+(s.leaver?'<button class="btn primary" onclick="openModal(\'leaver\')">Handover checklist</button>':'')+'<button class="btn" onclick="toast()">✏️ Edit</button></div></div>';
-    h+='<div class="tabbar"><div class="t active" onclick="tabTo(this,\'staff\',\'st-prof\')">Profile</div><div class="t" onclick="tabTo(this,\'staff\',\'st-acc\')">System access</div><div class="t" onclick="tabTo(this,\'staff\',\'st-lv\')">Leave</div><div class="t" onclick="tabTo(this,\'staff\',\'st-pay\')">Pay 🔒</div><div class="t" onclick="tabTo(this,\'staff\',\'st-doc\')">Documents</div></div>';
-    h+='<div class="tabpane active" data-group="staff" id="st-prof"><div class="card" style="margin-top:16px">'+dl([['Designation',s.desig],['Department',s.dept],['Employment',s.emp],['Start date',s.start],['Reports to',s.to],['Cost charged to','<span class="chip fund">'+s.fund+'</span>']])+'</div></div>';
-    h+='<div class="tabpane" data-group="staff" id="st-acc"><div class="card" style="margin-top:16px">'+dl([['CMS role',s.role],['Login',s.login],['Last sign-in',s.last],['Two-step sign-in',k==='ruth'?'—':'On']])+'</div></div>';
-    h+='<div class="tabpane" data-group="staff" id="st-lv"><div class="card" style="margin-top:16px">'+dl(s.leave)+'<button class="btn" style="margin-top:10px" onclick="go(\'leave\')">🌴 Open Leave →</button></div></div>';
-    h+='<div class="tabpane" data-group="staff" id="st-pay"><div class="card" style="margin-top:16px">'+dl(s.pay)+(s.payslip?'<button class="btn" style="margin-top:10px" onclick="go(\'payslip\')">📄 Latest payslip →</button>':'<button class="btn" style="margin-top:10px" onclick="go(\'payrun\')">💰 Open July pay run →</button>')+'</div><div class="note purple">Pay details are visible to the Administrator (payroll) role only, and need the Payroll add-on.</div></div>';
-    h+='<div class="tabpane" data-group="staff" id="st-doc"><div class="card" style="margin-top:16px"><ul class="hist">';
-    for(var i=0;i<s.docs.length;i++){h+='<li><span>📄 '+s.docs[i][0]+'</span><span class="when">'+s.docs[i][1]+'</span></li>';}
-    h+='</ul></div></div>';
+    h+='<div class="screen-head"><div><h2 class="sc-title">'+s.name+' <span class="chip '+s.chip+'">'+s.role+'</span> <span class="status '+s.status[0]+'">'+s.status[1]+'</span></h2><p class="desc">'+s.desig+' · since '+s.start+' · Employee ID '+s.id+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+      +(s.leaver?'<button class="btn primary" onclick="handover(\''+k+'\')">Handover checklist</button>':'')
+      +'<button class="btn" onclick="editStaff(\''+k+'\')">✏️ Edit</button></div></div>';
+    h+='<div class="tabbar">';
+    for(i=0;i<tabs.length;i++){h+='<div class="t'+(tabs[i][0]===tab?' active':'')+'" onclick="tabTo(this,\'staff\',\''+tabs[i][0]+'\')">'+tabs[i][1]+'</div>';}
+    h+='</div>';
+    function pane(id,inner){return '<div class="tabpane'+(id===tab?' active':'')+'" data-group="staff" id="'+id+'">'+inner+'</div>';}
+    var prof=[['Designation',s.desig],['Department',s.dept],['Employment',s.emp],['Start date',s.start],['Reports to',s.to],['Cost charged to','<span class="chip fund">'+s.fund+'</span>']];
+    prof.push(['Last day',s.lastDay?s.lastDay+' · '+s.leaveReason:'<span style="color:var(--muted)">— (optional · set it in Edit when someone is leaving)</span>']);
+    h+=pane('st-prof','<div class="card" style="margin-top:16px">'+dl(prof)+'</div>');
+    h+=pane('st-acc','<div class="card" style="margin-top:16px">'+dl([['CMS role',s.role],['Login',s.login],['Last sign-in',s.last],['Two-step sign-in',left?'—':'On']])+'</div>');
+    h+=pane('st-lv','<div class="card" style="margin-top:16px">'+dl(s.leave)+'<button class="btn" style="margin-top:10px" onclick="go(\'leave\')">🌴 Open Leave →</button></div>');
+    h+=pane('st-pay','<div class="card" style="margin-top:16px">'+dl(s.pay)+(s.payslip?'<button class="btn" style="margin-top:10px" onclick="go(\'payslip\')">📄 Latest payslip →</button>':'<button class="btn" style="margin-top:10px" onclick="go(\'payrun\')">💰 Open July pay run →</button>')+'</div><div class="note purple">Pay details are visible to the Administrator (payroll) role only, and need the Payroll add-on.</div>');
+    var d='<div class="grid two" style="margin-top:16px"><div class="card"><h3>Documents on file</h3><ul class="hist">';
+    for(i=0;i<s.docs.length;i++){d+='<li class="doc" onclick="toast()"><span>📄 '+s.docs[i][0]+(s.docs[i][2]?'<small class="docvis">🔒 '+s.docs[i][2]+'</small>':'')+'</span><span class="when">'+s.docs[i][1]+'</span></li>';}
+    d+='</ul><div class="hint-inline" style="margin:8px 0 0">Staff documents are seen only by HR administrators, plus the staff member or manager where you choose.</div></div>';
+    d+='<div class="card"><h3>Upload a document</h3>'
+      +'<div class="dropzone" id="dz" ondragover="event.preventDefault();this.classList.add(\'over\')" ondragleave="this.classList.remove(\'over\')" ondrop="event.preventDefault();this.classList.remove(\'over\');docPicked(event.dataTransfer.files)">'
+      +'<div style="font-size:22px">📎</div><div><b>Drag a file here</b>, or</div>'
+      +'<div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap"><label class="btn small">Choose file<input type="file" style="display:none" onchange="docPicked(this.files)"></label><button class="btn small" onclick="docSample(\''+k+'\')">Use a sample file</button></div>'
+      +'<div class="hint-inline" style="margin:6px 0 0">PDF, Word or a phone photo · up to 20 MB</div></div>'
+      +'<div id="docform" style="display:none">'
+      +'<div class="filechip" id="docname"></div>'
+      +'<div class="form-two"><div class="field"><label>Document type</label><select id="doctype"><option>Employment contract</option><option>Contract addendum</option><option>Certificate / qualification</option><option>Safeguarding check</option><option>ID or work pass</option><option>Resignation letter</option><option>Other</option></select></div>'
+      +'<div class="field"><label>Who can see it</label><select id="docvis"><option>HR administrators only</option><option>HR and '+s.name.split(' ')[0]+'</option><option>HR and the manager</option></select></div></div>'
+      +'<div class="field"><label>Expiry date (optional)</label><input type="date" id="docexp"><div class="hint-inline" style="margin:4px 0 0">You\'ll get a reminder 30 days before, e.g. for a work pass or safeguarding check.</div></div>'
+      +'<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="docCancel()">Cancel</button><button class="btn primary" onclick="docUpload(\''+k+'\')">⬆ Upload</button></div>'
+      +'</div></div></div>';
+    h+=pane('st-doc',d);
     h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center"><span class="hint-inline" style="margin:0">Other staff:</span>';
     for(var key in STAFF){if(key!==k){h+='<button class="btn small" onclick="showStaff(\''+key+'\')">'+STAFF[key].name+'</button>';}}
     h+='</div>';
     document.getElementById('staff-body').innerHTML=h;
   }
   function showStaff(k){renderStaff(k);titles.staffprofile='HR › '+STAFF[k].name;go("staffprofile");}
+  var ROLECHIP={'Administrator':'sub','Staff':'vol','Volunteer Coordinator':'don','Read-only':'nq'};
+  function curTab(){var a=document.querySelector('#staff-body .tabpane.active');return a?a.id:'st-prof';}
+  function opts(list,cur){var h='';for(var i=0;i<list.length;i++){h+='<option'+(list[i]===cur?' selected':'')+'>'+list[i]+'</option>';}return h;}
+  function fmtDate(v){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=v.split('-');return p[2]+' '+m[+p[1]-1]+' '+p[0];}
+  function hrRow(k){
+    var s=STAFF[k],tr=document.getElementById('hr-'+k);if(!tr)return;
+    tr.cells[1].textContent=s.desig;
+    tr.cells[4].innerHTML='<span class="chip '+s.chip+'">'+s.role+'</span>';
+    tr.cells[5].innerHTML='<span class="status '+s.status[0]+'">'+s.status[1]+'</span>';
+  }
+  function editStaff(k){
+    var s=STAFF[k],left=s.status[0]==='st-inactive';
+    var b='<div class="form-two"><div class="field"><label>Full name</label><input id="ed-name" value="'+s.name+'"></div><div class="field"><label>Designation</label><input id="ed-desig" value="'+s.desig+'"></div></div>'
+      +'<div class="form-two"><div class="field"><label>Department</label><select id="ed-dept">'+opts(['Operations','Schools Ministry','Camps Ministry','Communications','Finance'],s.dept)+'</select></div>'
+      +'<div class="field"><label>Employment</label><input id="ed-emp" value="'+s.emp+'"></div></div>'
+      +'<div class="form-two"><div class="field"><label>Reports to</label><select id="ed-to">'+opts(['Executive Director','Christine Lim'],s.to)+'</select></div>'
+      +'<div class="field"><label>Cost charged to</label><select id="ed-fund">'+opts(['General · unrestricted','Camps Ministry · restricted','Bible Engagement · restricted'],s.fund)+'</select></div></div>'
+      +'<div class="form-two"><div class="field"><label>CMS role (system access)</label><select id="ed-role">'+opts(['Administrator','Staff','Volunteer Coordinator','Read-only','No access'],s.role)+'</select></div>'
+      +'<div class="field"><label>Start date</label><input value="'+s.start+'" disabled></div></div>'
+      +'<div class="form-two"><div class="field"><label>Last day <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label><input type="date" id="ed-last" value="'+(s.lastISO||'')+'"'+(left?' disabled':'')+' onchange="edLastInfo(\''+k+'\')"></div>'
+      +'<div class="field"><label>Reason for leaving</label><select id="ed-reason"'+(left?' disabled':'')+'>'+opts(['Resignation','End of contract','Retirement','Termination','Other'],s.leaveReason||'Resignation')+'</select></div></div>'
+      +'<div id="ed-leave-info"></div>'
+      +'<div class="note info" style="margin-bottom:0">Leave <b>Last day</b> empty unless '+s.name.split(' ')[0]+' is leaving. Changing the CMS role changes what they can see and do from their next sign-in. Every change is kept in the audit log.</div>';
+    dyn('Edit Staff Record — '+s.name+' <span class="badge optional">HR</span>',b,'<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveStaff(\''+k+'\')">Save Changes</button>');
+    edLastInfo(k);
+  }
+  function edLastInfo(k){
+    var s=STAFF[k],v=document.getElementById('ed-last').value,box=document.getElementById('ed-leave-info');
+    if(!v||s.status[0]==='st-inactive'||v===s.lastISO){box.innerHTML='';return;}
+    var first=s.name.split(' ')[0],unused=LVBAL[k]?lvCount(k).avail:0;
+    box.innerHTML='<div class="note warn" style="margin:4px 0 12px"><b>When you save with a last day of '+fmtDate(v)+':</b><ol class="olist" style="margin-top:6px">'
+      +'<li>A <b>handover checklist</b> starts and is assigned to '+s.to+': follow-ups, files and contacts are reassigned.</li>'
+      +'<li>'+first+'\'s <b>login is removed automatically</b> at the end of the last day. The staff record is kept.</li>'
+      +'<li><b>Payroll</b> prepares the final pay'+(unused?', including '+dd(unused)+' of unused leave (counted as Additional Wages for CPF)':'')+'. Leave can\'t be booked after the last day.</li>'
+      +'<li>An <b>exit interview</b> is added to Appraisals.</li>'
+      +'<li>Income goes into the IR8A at year end as usual. Tax clearance (IR21) is only needed for staff who aren\'t Singapore citizens or PRs.</li></ol></div>';
+  }
+  function saveStaff(k){
+    var s=STAFF[k],v=function(id){return document.getElementById(id).value;},msg='✔ Staff record updated, and the change is in the audit log.';
+    s.name=v('ed-name');s.desig=v('ed-desig');s.dept=v('ed-dept');s.emp=v('ed-emp');s.to=v('ed-to');s.fund=v('ed-fund');s.role=v('ed-role');s.chip=ROLECHIP[s.role]||'nq';
+    if(s.status[0]!=='st-inactive'){
+      var last=v('ed-last');
+      if(!s.loginOrig){s.loginOrig=s.login;s.statusOrig=s.status;}
+      if(last&&last!==s.lastISO){
+        var d=fmtDate(last);
+        s.lastISO=last;s.lastDay=d;s.leaveReason=v('ed-reason');s.leaver=true;s.status=['st-pending','Leaving '+d.replace(/ \d{4}$/,'')];
+        s.login=s.loginOrig.split(' · ')[0]+' · removed automatically at the end of '+d;
+        msg='✔ Last day set to '+d+'. Handover checklist started; the login will be removed automatically at the end of that day.';
+      }else if(!last&&s.lastISO){
+        s.lastISO='';s.lastDay='';s.leaver=false;s.status=s.statusOrig[0]==='st-pending'?['st-active','Active']:s.statusOrig;s.login=s.loginOrig.indexOf('removed')>-1?s.loginOrig.split(' · ')[0]+' · active':s.loginOrig;
+        msg='✔ Last day cleared: '+s.name.split(' ')[0]+' is no longer marked as leaving.';
+      }else if(last){s.leaveReason=v('ed-reason');}
+    }
+    var t=curTab();closeModal();renderStaff(k,t);titles.staffprofile='HR › '+s.name;document.getElementById('screen-title').textContent=titles.staffprofile;hrRow(k);
+    var tr=document.getElementById('hr-'+k);if(tr){tr.cells[0].innerHTML='<b>'+s.name+'</b>';}
+    toastMsg(msg+' (Prototype: reload the page to undo.)');
+  }
+
+
+  function handover(k){
+    if(k==='samuel'){openModal('leaver');return;}
+    var s=STAFF[k],first=s.name.split(' ')[0];
+    var b='<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Last day <b>'+s.lastDay+'</b> · assigned to '+s.to+'</div>'
+      +'<div class="radio-list">'
+      +'<label><input type="checkbox"><span><b>Reassign '+first+'\'s open follow-ups</b><small>Pick who takes over each one</small></span></label>'
+      +'<label><input type="checkbox"><span><b>Move shared files to the team folder</b><small>So nothing sits in a personal drive</small></span></label>'
+      +'<label><input type="checkbox"><span><b>Hand over volunteer and church contacts</b><small>Contacts stay in the CMS; only the owner changes</small></span></label>'
+      +'<label><input type="checkbox"><span><b>Return laptop and keys</b><small>Tick when received</small></span></label>'
+      +'<label><input type="checkbox" checked disabled><span><b>Login removal scheduled</b><small>Automatic, at the end of '+s.lastDay+'</small></span></label>'
+      +'</div>';
+    dyn('Leaver Handover — '+s.name+' <span class="badge optional">HR</span>',b,'<button class="btn" onclick="closeModal()">Close</button><button class="btn primary" onclick="mockSave(\'leaver\')">Save Checklist</button>');
+  }
+  var pendingDoc=null;
+  function docPicked(files){
+    if(!files||!files.length)return;
+    var f=files[0],kb=Math.max(1,Math.round(f.size/1024));
+    pendingDoc=f.name;showDocForm(f.name+' · '+(kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB'));
+  }
+  function docSample(k){
+    var first=STAFF[k].name.split(' ')[0];
+    pendingDoc='Safeguarding_check_'+first+'_2026.pdf';showDocForm(pendingDoc+' · 214 KB');
+    document.getElementById('doctype').value='Safeguarding check';document.getElementById('docexp').value='2028-07-07';
+  }
+  function showDocForm(label){
+    document.getElementById('docname').innerHTML='📄 '+label;
+    document.getElementById('dz').style.display='none';document.getElementById('docform').style.display='block';
+  }
+  function docCancel(){pendingDoc=null;document.getElementById('dz').style.display='block';document.getElementById('docform').style.display='none';}
+  function docUpload(k){
+    if(!pendingDoc)return;
+    var type=document.getElementById('doctype').value,vis=document.getElementById('docvis').value,exp=document.getElementById('docexp').value;
+    STAFF[k].docs.unshift([type+' — '+pendingDoc+(exp?' · expires '+fmtDate(exp):''),'Just now · Christine Lim',vis]);
+    pendingDoc=null;renderStaff(k,'st-doc');
+    toastMsg('✔ Uploaded to '+STAFF[k].name+'\'s record'+(exp?', with a reminder 30 days before it expires':'')+'. (Prototype: the file stays in your browser and isn\'t stored.)');
+  }
 
   /* ---------- CaptureNow demo ---------- */
   var capTimer=null;
@@ -2896,6 +3166,452 @@
   }
 
   renderBill('2874');renderStaff('marcus');
+  /* ---------- Shared dynamic modal ---------- */
+  function dyn(title,body,foot,wide){
+    document.getElementById('dyn-title').innerHTML=title;
+    document.getElementById('dyn-body').innerHTML=body;
+    document.getElementById('dyn-foot').innerHTML=foot||'<button class="btn primary" onclick="closeModal()">Close</button>';
+    document.getElementById('modal-dyn').classList.toggle('wide',!!wide);
+    openModal('dyn');
+    document.getElementById('dyn-body').scrollTop=0;
+  }
+  function rows(list){var h='<div class="receipt" style="margin-top:0">';for(var i=0;i<list.length;i++){h+='<div class="rline'+(list[i][2]?' total':'')+'"><span>'+list[i][0]+'</span><span>'+list[i][1]+'</span></div>';}return h+'</div>';}
+  function mh(t){return '<h4 class="mh">'+t+'</h4>';}
+  function trail(list){var h='<ul class="hist">';for(var i=0;i<list.length;i++){var r=list[i][1];h+='<li><span>'+list[i][0]+'</span>'+(r.charAt(0)==='<'?r:'<span class="when">'+r+'</span>')+'</li>';}return h+'</ul>';}
+  function copy(o){return JSON.parse(JSON.stringify(o));}
+
+  /* ---------- Leave ---------- */
+  var LV0=[
+    {k:'marcus',who:'Marcus Yeo',type:'Annual leave',annual:true,dates:'Mon 20 – Fri 24 Jul 2026',days:5,applied:'06 Jul 2026, 9:40 AM · from his phone',reason:'Family trip to Penang',state:'pending',
+     clash:'No one else in Schools Ministry is away that week',follow:'1 follow-up falls in these dates: school visit to Bukit Panjang Primary on Wed 22 Jul',
+     rejectMsg:'Hi Marcus, sorry. 20–24 Jul is Schools mission week and we need you on the ground. Could you apply for the week of 27 Jul instead?'},
+    {k:'grace',who:'Grace Foo',type:'Annual leave',annual:true,dates:'Fri 14 Aug 2026',days:1,applied:'03 Jul 2026, 4:15 PM',reason:'Personal',state:'pending',
+     clash:'No clash: Rachel Teo covers the front desk on Fridays',
+     rejectMsg:'Hi Grace, 14 Aug is the packing day for the Oct–Dec mailing. Could you take another Friday?'},
+    {k:'grace',who:'Grace Foo',type:'Sick leave · MC attached',annual:false,dates:'Tue 07 Jul 2026',days:1,state:'new'}
+  ];
+  var LV=copy(LV0);
+  var MCI=2;
+  var LVH=[
+    ['Grace Foo','Sick leave · MC','Mon 15 – Tue 16 Jun 2026',2,'Recorded · noted by Christine Lim'],
+    ['Marcus Yeo','Annual leave','Mon 08 – Thu 11 Jun 2026',4,'Approved by Christine Lim · 25 May'],
+    ['Samuel Ng','Annual leave','Mon 27 – Wed 29 Apr 2026',3,'Approved by Christine Lim · 14 Apr'],
+    ['Christine Lim','Annual leave','Mon 06 – Thu 09 Apr 2026',4,'Approved by Executive Director · 20 Mar']
+  ];
+  var LVBAL={
+    christine:{name:'Christine Lim',ent:18,taken:6,sick:'2 of 14',
+      entRows:[['Base entitlement (SU policy)','14 days'],['Long-service days: 7 full years (+1 a year after 3 years)','+4 days']],
+      takenRows:[['Thu 19 – Fri 20 Feb','2 days'],['Mon 06 – Thu 09 Apr','4 days']],
+      sickRows:[['Mon 12 Jan · MC','1 day'],['Tue 03 Mar · MC','1 day']],sickOf:'14 days outpatient · 60 days hospitalisation (includes outpatient)'},
+    marcus:{name:'Marcus Yeo',ent:14,taken:5,sick:'1 of 14',
+      entRows:[['Base entitlement (SU policy)','14 days'],['Long-service days: start after 5 full years (from 2027)','+0 days']],
+      takenRows:[['Fri 02 Jan','1 day'],['Mon 08 – Thu 11 Jun','4 days']],
+      sickRows:[['Tue 12 May · MC','1 day']],sickOf:'14 days outpatient · 60 days hospitalisation (includes outpatient)'},
+    grace:{name:'Grace Foo',ent:7,taken:2,sick:'4 of 7',note:'Part-time, pro-rated',
+      entRows:[['Full-time base entitlement','14 days'],['Part-time: 22 of 44 hours a week','× 22/44']],
+      takenRows:[['Fri 13 Mar','1 day'],['Fri 22 May','1 day']],
+      sickRows:[['Thu 02 Apr · MC','1 day'],['Mon 15 – Tue 16 Jun · MC','2 days'],['Tue 07 Jul · MC (today) — <a href="#" onclick="viewMC();return false">View MC</a>','1 day']],sickOf:'7 days outpatient (half of 14, pro-rated for part-time)'},
+    rachel:{name:'Rachel Teo',ent:7,taken:0,sick:'Not yet eligible',note:"Pro-rated; usable after 3 months' service",
+      entRows:[['Full-time base entitlement','14 days'],['Joined 01 Jul: 6 of 12 months this year','× 6/12']],
+      takenRows:[],sickRows:[],sickOf:"paid sick leave starts after 3 months' service: 5 days from 01 Oct 2026, rising to 14 days at 6 months"},
+    samuel:{name:'Samuel Ng',ent:7,taken:3,sick:'1 of 8',note:'4 days paid out with final pay',payout:true,
+      entRows:[['Full-time base entitlement','14 days'],['Contract 10 Feb – 31 Jul: about 5.7 of 12 months (6.65, rounded)','× 5.7/12']],
+      takenRows:[['Mon 27 – Wed 29 Apr','3 days']],
+      sickRows:[['Fri 05 Jun · MC','1 day']],sickOf:'8 days outpatient at 4 months\' service (11 days from 10 Jul)'}
+  };
+  function lvCount(k){
+    var b=LVBAL[k],booked=0,pending=0;
+    LV.forEach(function(r){if(r.k===k&&r.annual){if(r.state==='pending')pending+=r.days;if(r.state==='approved')booked+=r.days;}});
+    return {booked:booked,pending:pending,avail:b.ent-b.taken-booked-pending};
+  }
+  function lvFirst(r){return r.who.split(' ')[0];}
+  function dd(n){return n+(n===1?' day':' days');}
+  function lvStatus(r){
+    return {pending:'<span class="status st-pending">Waiting for approval</span>',approved:'<span class="status st-active">Approved · just now</span>',
+      rejected:'<span class="status st-overdue">Not approved · reason sent</span>',new:'<span class="status st-active">New · recorded automatically</span>',
+      noted:'<span class="status st-paid">Recorded · noted just now</span>'}[r.state];
+  }
+  function renderLeave(){
+    var h='',hh='',i,r,c,pend=0,nAct=0,nHist=0,act;
+    for(i=0;i<LV.length;i++){
+      r=LV[i];c=lvCount(r.k);
+      if(r.state==='pending'||r.state==='new'){
+        nAct++;
+        var after=r.annual?dd(c.avail)+' left':'3 of 7 sick days left';
+        if(r.state==='pending'){pend++;act='<button class="btn small primary" onclick="leaveAct('+i+',\'approve\')">Approve</button> <button class="btn small" onclick="leaveAct('+i+',\'reject\')">Reject</button>';}
+        else{act='<button class="btn small" onclick="viewMC()">View MC</button> <button class="btn small primary" onclick="mcNoted()">✓ Noted</button>';}
+        h+='<tr><td><b>'+r.who+'</b></td><td>'+r.type+'</td><td>'+r.dates+'</td><td class="num">'+r.days+'</td><td>'+after+'</td><td>'+lvStatus(r)+'</td><td style="white-space:nowrap">'+act+'</td></tr>';
+      }else{
+        nHist++;
+        act=r.annual?'<button class="btn small" onclick="leaveView('+i+')">View</button>':'<button class="btn small" onclick="viewMC()">View MC</button>';
+        hh+='<tr><td><b>'+r.who+'</b></td><td>'+r.type+'</td><td>'+r.dates+'</td><td class="num">'+r.days+'</td><td>'+lvStatus(r)+'</td><td>'+act+'</td></tr>';
+      }
+    }
+    LVH.forEach(function(x){nHist++;hh+='<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td><td class="num">'+x[3]+'</td><td><span class="status st-paid">'+x[4]+'</span></td><td></td></tr>';});
+    if(!nAct){h='<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">✓ All caught up: nothing waiting for you. Finished items are under History.</td></tr>';}
+    document.getElementById('lv-req').innerHTML=h;
+    document.getElementById('lv-hist').innerHTML=hh;
+    document.getElementById('lv-t-act').textContent='To action ('+nAct+')';
+    document.getElementById('lv-t-hist').textContent='History ('+nHist+')';
+    document.getElementById('lv-kpi-pending').textContent=pend;
+    var m=LV[0].state;
+    document.getElementById('lv-kpi-month').textContent='Marcus 20–24 Jul ('+(m==='approved'?'approved':m==='rejected'?'not approved':'pending')+')';
+    h='';
+    ['christine','marcus','grace','rachel','samuel'].forEach(function(k){
+      var b=LVBAL[k];c=lvCount(k);
+      var note=b.payout?'<a href="#" onclick="event.stopPropagation();go(\'payrun\');return false">'+b.note+' →</a>':(b.note||'');
+      h+='<tr class="clickable" onclick="leaveBal(\''+k+'\')"><td><b>'+b.name+'</b> →</td><td class="num">'+b.ent+'</td><td class="num">'+b.taken+'</td><td class="num">'+c.booked+'</td><td class="num">'+c.pending+'</td><td class="num"><b>'+c.avail+'</b></td><td>'+b.sick+'</td><td>'+note+'</td></tr>';
+    });
+    document.getElementById('lv-bal').innerHTML=h;
+  }
+  function mcNoted(){LV[MCI].state='noted';closeModal();renderLeave();toastMsg('✔ Noted and moved to History. Grace\'s sick leave stays recorded: 4 of 7 days used.');}
+  function lvSummary(r){
+    return rows([['Staff',r.who],['Type',r.type],['Dates',r.dates],['Working days',dd(r.days)],['Reason',r.reason],['Applied',r.applied]]);
+  }
+  function leaveAct(i,act){
+    var r=LV[i],c=lvCount(r.k),f=lvFirst(r),b,foot;
+    if(act==='approve'){
+      b=lvSummary(r)+mh('Checks done for you')+'<ul class="check-list">'
+        +'<li>Enough leave: '+dd(c.avail+r.days)+' available, '+c.avail+' left after this</li>'
+        +'<li>'+r.clash+'</li><li>No public holidays in these dates</li></ul>';
+      if(r.follow){b+='<div class="note warn" style="margin:10px 0 0">'+r.follow+'.</div><label style="display:flex;gap:8px;font-size:13px;align-items:center;margin-top:8px"><input type="checkbox" checked> Reassign that follow-up to Christine Lim while '+f+' is away</label>';}
+      b+=mh('When you approve')+'<ol class="olist">'
+        +'<li>'+f+' gets an email and sees the approval in their own login.</li>'
+        +'<li>'+r.dates+' goes on the team calendar, and '+f+' shows as <b>On leave</b> on those days.</li>'
+        +'<li>The balance moves '+dd(r.days)+' from <b>Pending</b> to <b>Booked</b>; they count as <b>Taken</b> on the day.</li>'
+        +'<li>Payroll: this is paid leave, so pay is unchanged. (Unpaid leave would be deducted automatically.)</li></ol>';
+      foot='<button class="btn" onclick="leaveAct('+i+',\'reject\')">Reject instead</button><button class="btn primary" onclick="leaveDone('+i+',\'approved\')">✓ Approve Leave</button>';
+      dyn('Approve Leave — '+r.who+' <span class="badge optional">HR extension</span>',b,foot);
+    }else{
+      b=lvSummary(r)
+        +'<div class="field" style="margin-top:12px"><label>Reason</label><select><option>Clashes with a busy period</option><option>Not enough cover for these dates</option><option>Other</option></select></div>'
+        +'<div class="field"><label>Message to '+f+'</label><textarea rows="3">'+r.rejectMsg+'</textarea></div>'
+        +mh('When you reject')+'<ol class="olist">'
+        +'<li>'+f+' gets an email with your message and can apply for other dates.</li>'
+        +'<li>The pending '+dd(r.days)+' go back to the balance: '+c.avail+' → '+dd(c.avail+r.days)+' available.</li>'
+        +'<li>Nothing is added to the calendar or payroll.</li></ol>';
+      foot='<button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="leaveDone('+i+',\'rejected\')">Reject Leave</button>';
+      dyn('Reject Leave — '+r.who+' <span class="badge optional">HR extension</span>',b,foot);
+    }
+  }
+  function leaveDone(i,st){
+    var r=LV[i];r.state=st;closeModal();renderLeave();var c=lvCount(r.k);
+    toastMsg(st==='approved'?'✔ Leave approved. '+lvFirst(r)+' has been emailed; '+dd(r.days)+' booked, '+c.avail+' left. (Prototype: use Reset demo to try again.)'
+      :'✔ Leave not approved. '+lvFirst(r)+' has been emailed your reason; '+dd(c.avail)+' available again. (Prototype: use Reset demo to try again.)');
+  }
+  function leaveView(i){
+    var r=LV[i],ok=r.state==='approved',f=lvFirst(r);
+    var t=[['Applied by '+f,r.applied.split(' · ')[0]],[(ok?'Approved':'Not approved')+' by Christine Lim','just now'],[f+' emailed'+(ok?'':' with the reason'),'just now']];
+    if(ok){t.push(['Added to the team calendar','just now']);t.push(['Counts as taken on the day','<span class="status st-inactive">'+r.dates+'</span>']);}
+    dyn('Leave — '+r.who+' '+lvStatus(r),lvSummary(r)+mh('History')+trail(t),
+      '<button class="btn" onclick="LV['+i+'].state=\'pending\';closeModal();renderLeave()">↺ Undo (demo)</button><button class="btn primary" onclick="closeModal()">Close</button>');
+  }
+  function resetLeave(){LV=copy(LV0);renderLeave();toastMsg('Leave demo reset.');}
+  function viewMC(){
+    var b='<div class="grid two" style="margin-top:0"><div class="paper">'
+      +'<div style="font-weight:800">SUNRISE FAMILY CLINIC</div><div style="color:var(--muted)">Sample clinic · Toa Payoh</div>'
+      +'<div style="margin:10px 0;font-weight:800;letter-spacing:.5px">MEDICAL CERTIFICATE</div>'
+      +'<div class="rline"><span>MC no.</span><span>MC-2607-0412</span></div>'
+      +'<div class="rline"><span>Patient</span><span>Grace Foo</span></div>'
+      +'<div class="rline"><span>ID</span><span class="mask">S••••567D</span></div>'
+      +'<div style="margin:10px 0">This is to certify that the above-named is <b>unfit for duty</b> from <b>07/07/2026</b> to <b>07/07/2026</b> (1 day).</div>'
+      +'<div style="color:var(--muted)">Dr Tan · registration no. on file</div>'
+      +'<div style="font-size:11px;color:var(--muted);margin-top:8px">Sample only · fictitious</div></div>'
+      +'<div>'+dl([['Submitted','By Grace, photo from her phone · 07 Jul 2026, 8:05 AM'],['Read from the MC','Dates, clinic and MC number filled in automatically'],['Counted as','Paid sick leave (outpatient) · 1 day'],['Sick leave used','4 of 7 days (3 left)'],['Who can see it','Grace, her manager (Christine Lim) and the HR administrator only'],['Kept for','2 years, then deleted automatically (PDPA)']])+'</div></div>'
+      +'<div class="note info" style="margin-bottom:0">Paid sick leave needs an MC from a registered doctor or dentist, and staff must have 3 months\' service (Employment Act). No diagnosis is shown or stored.</div>';
+    b+='<div class="note good" style="margin-bottom:0"><b>No approval needed.</b> A valid MC is recorded automatically and Christine Lim is told. <b>Noted</b> files it under History; <b>Query</b> asks Grace about it if something looks wrong.</div>';
+    var foot=LV[MCI].state==='new'
+      ?'<button class="btn" onclick="toast()">⬇ Download</button><button class="btn" onclick="mockSave(\'querymc\')">Query with Grace</button><button class="btn primary" onclick="mcNoted()">✓ Noted</button>'
+      :'<button class="btn" onclick="LV[MCI].state=\'new\';closeModal();renderLeave()">↺ Undo (demo)</button><button class="btn" onclick="toast()">⬇ Download</button><button class="btn primary" onclick="closeModal()">Close</button>';
+    dyn('Medical Certificate — Grace Foo '+lvStatus(LV[MCI]),b,foot,true);
+  }
+  function leaveBal(k){
+    var b=LVBAL[k],c=lvCount(k),list=[],i;
+    for(i=0;i<b.entRows.length;i++){list.push(b.entRows[i]);}
+    list.push(['2026 entitlement',dd(b.ent),1]);
+    list.push(['Less taken',(b.taken?'−':'')+dd(b.taken)]);
+    list.push(['Less booked (approved, still to come)',(c.booked?'−':'')+dd(c.booked)]);
+    list.push(['Less pending approval',(c.pending?'−':'')+dd(c.pending)]);
+    list.push(['Available now',dd(c.avail),1]);
+    var h=mh('Annual leave 2026')+rows(list);
+    var t=[];for(i=0;i<b.takenRows.length;i++){t.push([b.takenRows[i][0]+' · taken',b.takenRows[i][1]]);}
+    LV.forEach(function(r){if(r.k===k&&r.annual&&(r.state==='pending'||r.state==='approved')){t.push([r.dates+' · '+(r.state==='approved'?'booked':'pending approval'),dd(r.days)]);}});
+    h+=mh('Annual leave days')+(t.length?trail(t):'<div class="hint-inline" style="margin:0">None yet.</div>');
+    if(b.payout){h+='<div class="note warn" style="margin:10px 0 0">Leaving 31 Jul: the '+dd(c.avail)+' unused are paid with the final pay (S$590.00, counted as Additional Wages for CPF). <a href="#" onclick="closeModal();go(\'payrun\');return false">See the July pay run →</a></div>';}
+    h+=mh('Sick leave')+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">Entitlement: '+b.sickOf+'</div>'+(b.sickRows.length?trail(b.sickRows):'<div class="hint-inline" style="margin:0">None taken.</div>');
+    h+='<div class="note info" style="margin-bottom:0">Up to 5 unused annual leave days can be carried into 2027 and used by 31 Mar. Pro-rating rounds to the nearest whole day.</div>';
+    dyn('Leave Balance — '+b.name+' <span class="badge optional">HR extension</span>',h,'<button class="btn" onclick="closeModal();showStaff(\''+k+'\')">Open staff record</button><button class="btn primary" onclick="closeModal()">Close</button>');
+  }
+
+  /* ---------- Claims ---------- */
+  var CL0=[
+    {id:'CL-0143',who:'Rachel Teo',what:'Event banner printing',fund:'General',fundChip:'General',acct:'6150 Publicity & printing',amt:'S$88.00',rc:'📎 PDF',state:'pending',sub:'Submitted 06 Jul',
+     shop:'QUICKPRINT SERVICES',shop2:'Bras Basah Complex · Receipt 10442',rdate:'04 Jul 2026',lines:[['Vinyl banner 2m × 1m, full colour','80.73'],['GST 9%','7.27']],purpose:'Banner for the 18 Jul youth outreach',
+     hist:[['Submitted by Rachel Teo (PDF receipt)','06 Jul 2026, 10:22 AM'],['Amount, date and shop read from the receipt','06 Jul 2026, 10:22 AM'],['Sent to Christine Lim for approval','06 Jul 2026']],
+     rejectMsg:'Hi Rachel, this banner was already paid by SU directly (bill INV-2852). Please check, as no claim is needed.'},
+    {id:'CL-0142',who:'Marcus Yeo',what:'Taxi — school visit, Bukit Panjang',fund:'General',fundChip:'General',acct:'6420 Local travel',amt:'S$24.60',rc:'📷 Photo',state:'pending',sub:'Submitted 03 Jul',
+     shop:'TAXI RECEIPT',shop2:'Trip 02 Jul 2026 · 9:12 AM',rdate:'02 Jul 2026',lines:[['Toa Payoh → Bukit Panjang Primary','21.10'],['Peak-hour surcharge','3.50']],purpose:'School visit (assembly talk)',
+     hist:[['Submitted by Marcus Yeo (phone photo)','03 Jul 2026, 6:05 PM'],['Amount, date and trip read from the photo','03 Jul 2026, 6:05 PM'],['Sent to Christine Lim for approval','03 Jul 2026']],
+     rejectMsg:'Hi Marcus, the photo is blurred and the amount can\'t be read. Please upload a clearer photo and resubmit.'},
+    {id:'CL-0141',who:'Samuel Ng',what:'Camp supplies',fund:'Camps Ministry · restricted',fundChip:'Camps · restricted',acct:'5300 Camp costs',amt:'S$146.80',rc:'📷 Photo',state:'approved',
+     shop:'CAMP &amp; OUTDOOR SUPPLY',shop2:'Receipt 55120',rdate:'03 Jul 2026',lines:[['Groundsheets × 6','59.40'],['Torchlights × 10','45.00'],['First-aid refills','30.28'],['GST 9%','12.12']],purpose:'Year-End Camp equipment',
+     hist:[['Submitted by Samuel Ng (phone photo)','04 Jul 2026'],['Approved by Christine Lim','05 Jul 2026'],['Payment run','<span class="status st-pending">Fri 10 Jul</span>']]},
+    {id:'CL-0140',who:'Grace Foo',what:'Postage — urgent receipts',fund:'General',fundChip:'General',acct:'5110 Postage',amt:'S$12.60',rc:'📷 Photo',state:'paid',
+     shop:'SINGPOST',shop2:'Toa Payoh Central',rdate:'22 Jun 2026',lines:[['Registered mail × 3 (urgent tax receipts)','12.60']],purpose:'Donor tax receipts that had to go out the same day',
+     hist:[['Submitted by Grace Foo','22 Jun 2026'],['Approved by Christine Lim','23 Jun 2026'],['Paid in the payment run','26 Jun 2026'],['Sent to Xero: 5110 Postage, General fund','<span class="status st-paid">26 Jun 2026</span>']]}
+  ];
+  var CL=copy(CL0);
+  function clStatus(c){
+    return {pending:'<span class="status st-pending">'+c.sub+'</span>',approved:'<span class="status st-active">Approved · 10 Jul payment run</span>',
+      rejected:'<span class="status st-overdue">Returned · reason sent</span>',paid:'<span class="status st-paid">Paid 26 Jun</span>'}[c.state];
+  }
+  function renderClaims(){
+    var h='';
+    CL.forEach(function(c,i){
+      var act=c.state==='pending'
+        ?'<button class="btn small primary" onclick="event.stopPropagation();claimAct('+i+',\'approve\')">Approve</button> <button class="btn small" onclick="event.stopPropagation();claimAct('+i+',\'reject\')">Reject</button> <button class="btn small" onclick="event.stopPropagation();claimView('+i+')">View</button>'
+        :'<button class="btn small" onclick="event.stopPropagation();claimView('+i+')">View</button>';
+      h+='<tr class="clickable" onclick="claimView('+i+')"><td style="white-space:nowrap">'+c.id+'</td><td style="white-space:nowrap"><b>'+c.who+'</b></td><td>'+c.what+'</td><td><span class="chip fund">'+c.fundChip+'</span></td><td class="num">'+c.amt+'</td><td>'+c.rc+'</td><td>'+clStatus(c)+'</td><td style="white-space:nowrap">'+act+'</td></tr>';
+    });
+    document.getElementById('cl-body').innerHTML=h;
+  }
+  function clReceipt(c){
+    var h='<div class="paper"><div style="font-weight:800">'+c.shop+'</div><div style="color:var(--muted)">'+c.shop2+'</div><div style="margin:8px 0;color:var(--muted)">'+c.rdate+'</div>';
+    for(var i=0;i<c.lines.length;i++){h+='<div class="rline"><span>'+c.lines[i][0]+'</span><span>'+c.lines[i][1]+'</span></div>';}
+    return h+'<div class="rline" style="font-weight:800"><span>Total</span><span>'+c.amt+'</span></div><div style="font-size:11px;color:var(--muted);margin-top:8px">Sample receipt · fictitious</div></div>';
+  }
+  function clSummary(c){return rows([['Claim',c.id+' · '+c.who],['For',c.what+' — '+c.purpose],['Receipt date',c.rdate],['Fund · account',c.fund+' · '+c.acct],['Amount',c.amt,1]]);}
+  function claimView(i){
+    var c=CL[i],foot;
+    var b='<div class="grid two" style="margin-top:0"><div>'+clReceipt(c)+'</div><div>'+dl([['Staff',c.who],['For',c.what],['Purpose',c.purpose],['Fund',c.fund],['Account',c.acct],['Amount',c.amt]])+'</div></div>'+mh('History')+trail(c.hist);
+    if(c.state==='pending'){foot='<button class="btn danger" onclick="claimAct('+i+',\'reject\')">Reject</button><button class="btn primary" onclick="claimAct('+i+',\'approve\')">✓ Approve</button>';}
+    else if(c.state!==CL0[i].state){foot='<button class="btn" onclick="CL['+i+']=copy(CL0['+i+']);closeModal();renderClaims()">↺ Undo (demo)</button><button class="btn primary" onclick="closeModal()">Close</button>';}
+    dyn('Claim '+c.id+' — '+c.who+' '+clStatus(c),b,foot,true);
+  }
+  function claimAct(i,act){
+    var c=CL[i],f=c.who.split(' ')[0],b,foot;
+    if(act==='approve'){
+      b=clSummary(c)+mh('Checks done for you')+'<ul class="check-list"><li>Receipt attached and readable; amount matches the claim</li><li>Within 30 days of the receipt date</li><li>Under the S$200 limit for manager approval</li><li>Not claimed before (no duplicate receipt)</li></ul>'
+        +mh('Pay with')+'<div class="radio-list" style="margin-bottom:0"><label class="best"><input type="radio" name="clpay" checked><span><b>Weekly payment run, Fri 10 Jul</b><small>Bank transfer to '+f+'\'s account on file</small></span></label><label><input type="radio" name="clpay"><span><b>With July salary</b><small>Shown on the payslip as a reimbursement, not as pay</small></span></label></div>'
+        +mh('When you approve')+'<ol class="olist"><li>'+f+' gets an email: claim approved and when it will be paid.</li><li>It goes into the payment run with the supplier bills.</li><li>Xero gets the entry: <b>'+c.acct+'</b>, '+c.fund+' fund, '+c.amt+'.</li><li>No CPF: a claim pays back an expense, it isn\'t wages.</li></ol>';
+      foot='<button class="btn" onclick="claimAct('+i+',\'reject\')">Reject instead</button><button class="btn primary" onclick="claimDone('+i+',\'approved\')">✓ Approve Claim</button>';
+      dyn('Approve Claim '+c.id+' <span class="badge optional">HR extension</span>',b,foot);
+    }else{
+      b=clSummary(c)
+        +'<div class="field" style="margin-top:12px"><label>Reason</label><select><option>Receipt unclear — please resubmit</option><option>Already paid by SU</option><option>Not a work expense</option><option>Over the policy limit</option></select></div>'
+        +'<div class="field"><label>Message to '+f+'</label><textarea rows="3">'+c.rejectMsg+'</textarea></div>'
+        +mh('When you reject')+'<ol class="olist"><li>'+f+' gets an email with your message.</li><li>The claim goes back to '+f+', who can fix it and resubmit.</li><li>Nothing is paid and nothing goes to Xero.</li></ol>';
+      foot='<button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="claimDone('+i+',\'rejected\')">Reject Claim</button>';
+      dyn('Reject Claim '+c.id+' <span class="badge optional">HR extension</span>',b,foot);
+    }
+  }
+  function claimDone(i,st){
+    var c=CL[i],f=c.who.split(' ')[0];c.state=st;
+    c.hist=c.hist.concat(st==='approved'?[['Approved by Christine Lim','just now'],[f+' emailed','just now'],['Payment run','<span class="status st-pending">Fri 10 Jul</span>'],['Then: sent to Xero, '+c.acct,'<span class="status st-inactive">Next</span>']]
+      :[['Returned to '+f+' with the reason','just now'],[f+' emailed','just now'],['Waiting for '+f+' to fix and resubmit','<span class="status st-inactive">Next</span>']]);
+    closeModal();renderClaims();
+    toastMsg(st==='approved'?'✔ Claim '+c.id+' approved. '+f+' has been emailed; it\'s in the Fri 10 Jul payment run. (Prototype: use Reset demo to try again.)':'✔ Claim '+c.id+' returned. '+f+' has been emailed the reason. (Prototype: use Reset demo to try again.)');
+  }
+  function resetClaims(){CL=copy(CL0);renderClaims();toastMsg('Claims demo reset.');}
+
+  renderLeave();renderClaims();
+  /* ---------- Insights & Decisions (analytics) ---------- */
+  var VZ={blue:'#257de0',orange:'#f47230',aqua:'#00b894',grey:'#8a8a8a',ink:'#191919',ink2:'#666666',grid:'#e7e7e7',base:'#c2c2c2'};
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var INS={fund:'all',tbl:{},
+    y26:{all:[14850,10920,11640,12380,11960,18240],camps:[1200,900,1150,2480,2350,8900],bible:[950,1100,1050,1200,1100,1200]},
+    y25:{all:[13980,9840,10760,10920,11450,14630,11960,10240,11020,12110,15870,24560],camps:[1000,800,950,1900,2100,6200,1400,700,800,900,1100,1600],bible:[600,700,650,700,800,700,750,700,650,700,900,1200]},
+    fundName:{all:'All funds',general:'General Fund',camps:'Camps Ministry',bible:'Bible Engagement'},
+    recur:[5420,5560,5610,5790,5880,6050,6180],recurN:[84,86,87,89,90,92,94],
+    due:[52,38,61,44,59,70],renewed:[46,33,52,36,47,58],
+    pay:[['PayNow',32840],['eGIRO (monthly plans)',23330],['Card (online)',16420],['Cheque',10370],['Cash',3460]],
+    funds:[['General Fund','Unrestricted',61240,58900],['Camps Ministry','Restricted',18430,11210],['Bible Engagement','Restricted',6750,2100]]
+  };
+  (function(){['y26','y25'].forEach(function(y){var a=INS[y];a.general=a.all.map(function(v,i){return v-a.camps[i]-a.bible[i];});});})();
+  function money(n){return 'S$'+Math.round(n).toLocaleString('en-US');}
+  function kfmt(v){return v===0?'0':(v>=1000?'S$'+(v/1000)+'k':'S$'+v);}
+  function sum(a,from,to){var s=0;for(var i=from;i<to;i++)s+=a[i];return s;}
+  function pct(a,b){return Math.round(a/b*100);}
+  function niceScale(v){var raw=v/4,p=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),c=[1,2,2.5,5,10];for(var i=0;i<c.length;i++){var st=c[i]*p;if(v/st<=6)return {max:Math.ceil(v/st)*st,step:st};}return {max:v,step:v/4};}
+
+  /* tooltip — labels go in with textContent */
+  var VTIP=null,TIPS={};
+  function tipShow(ev,target,tp){
+    if(!VTIP){VTIP=document.createElement('div');VTIP.className='viz-tip';document.body.appendChild(VTIP);}
+    VTIP.innerHTML='';var h=document.createElement('div');h.className='tt-h';h.textContent=tp.h;VTIP.appendChild(h);
+    tp.r.forEach(function(r){var d=document.createElement('div');d.className='tt-r';var k=document.createElement('span');k.className='tt-k'+(r.box?' box':'');k.style.background=r.c||'transparent';var v=document.createElement('b');v.textContent=r.v;var l=document.createElement('span');l.className='tt-l';l.textContent=r.l||'';d.appendChild(k);d.appendChild(v);d.appendChild(l);VTIP.appendChild(d);});
+    VTIP.style.display='block';
+    var x,y,bw=VTIP.offsetWidth,bh=VTIP.offsetHeight;
+    if(ev){x=ev.clientX+14;y=ev.clientY+14;}else{var rc=target.getBoundingClientRect();x=rc.left+rc.width/2+10;y=rc.top+10;}
+    if(x+bw>window.innerWidth-8)x=x-bw-28;if(y+bh>window.innerHeight-8)y=y-bh-28;
+    VTIP.style.left=Math.max(8,x)+'px';VTIP.style.top=Math.max(8,y)+'px';
+  }
+  function tipHide(){if(VTIP)VTIP.style.display='none';}
+  function bindTips(el,id){
+    if(el._vb)return;el._vb=true;
+    function clear(){tipHide();var vx=el.querySelector('.vx');if(vx)vx.style.display='none';var hl=el.querySelectorAll('.hl');for(var i=0;i<hl.length;i++)hl[i].classList.remove('hl');}
+    function show(t,ev){
+      clear();var tp=TIPS[id]&&TIPS[id](+t.getAttribute('data-ti'));if(!tp)return;
+      var vx=el.querySelector('.vx');if(vx&&t.getAttribute('data-cx')){vx.setAttribute('x1',t.getAttribute('data-cx'));vx.setAttribute('x2',t.getAttribute('data-cx'));vx.style.display='';}
+      var mk=t.getAttribute('data-mk');if(mk){var m=el.querySelectorAll('.'+mk);for(var i=0;i<m.length;i++)m[i].classList.add('hl');}
+      tipShow(ev,t,tp);
+    }
+    el.addEventListener('mousemove',function(ev){var t=ev.target.closest?ev.target.closest('[data-ti]'):null;if(t)show(t,ev);else clear();});
+    el.addEventListener('mouseleave',clear);
+    el.addEventListener('focusin',function(ev){var t=ev.target.closest?ev.target.closest('[data-ti]'):null;if(t)show(t,null);});
+    el.addEventListener('focusout',clear);
+  }
+  function vlegend(items){var h='<div class="vlegend">';items.forEach(function(it){h+='<span><i class="'+(it.box?'box':'')+'" style="background:'+it.c+'"></i>'+it.n+'</span>';});return h+'</div>';}
+  function T(x,y,txt,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.fs||11)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+' fill="'+(o.c||VZ.ink2)+'"'+(o.num?' style="font-variant-numeric:tabular-nums"':'')+'>'+txt+'</text>';}
+
+  /* line chart — one y-axis, 2px lines, 8px points with a 2px surface ring, crosshair snaps to month */
+  function lineChart(id,o){
+    var el=document.getElementById(id);if(!el)return;
+    var W=Math.max(300,el.clientWidth||560),H=o.h||230,m={l:o.ml||52,r:o.mr||52,t:12,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b,n=o.labels.length;
+    function X(i){return m.l+iw*i/(n-1);} function Y(v){return m.t+ih*(1-(v-o.min)/(o.max-o.min));}
+    var s='',i,t;
+    for(t=o.min;t<=o.max+1e-9;t+=o.step){var yy=Y(t);s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(t===o.min?VZ.base:VZ.grid)+'"/>'+T(m.l-8,yy+4,o.fmtAxis(t),{a:'end',num:1});}
+    for(i=0;i<n;i++)s+=T(X(i),H-6,o.labels[i],{a:'middle'});
+    if(o.target){var ty=Y(o.target.v);s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+ty+'" y2="'+ty+'" stroke="'+VZ.ink2+'"/>'+T(W-m.r+6,ty+4,o.target.label);}
+    s+='<line class="vx" x1="0" x2="0" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="'+VZ.base+'" style="display:none"/>';
+    o.series.forEach(function(sr){
+      var d='',last=-1;for(var j=0;j<sr.vals.length;j++){if(sr.vals[j]==null)continue;d+=(d?'L':'M')+X(j).toFixed(1)+' '+Y(sr.vals[j]).toFixed(1);last=j;}
+      s+='<path d="'+d+'" fill="none" stroke="'+sr.color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      for(j=0;j<=last;j++)s+='<circle cx="'+X(j).toFixed(1)+'" cy="'+Y(sr.vals[j]).toFixed(1)+'" r="4" fill="'+sr.color+'" stroke="#fff" stroke-width="2"/>';
+      if(sr.end)s+=T(X(last)+9,Y(sr.vals[last])+4,sr.end,{fs:11.5,w:700,c:VZ.ink});
+    });
+    (o.notes||[]).forEach(function(nt){s+=T(X(nt.i)+(nt.dx||0),Y(nt.v)+(nt.dy||-10),nt.t,{a:nt.a||'middle',fs:11,w:700,c:VZ.ink});});
+    for(i=0;i<n;i++){var x0=i===0?m.l-10:(X(i-1)+X(i))/2,x1=i===n-1?W-m.r+10:(X(i)+X(i+1))/2;s+='<rect data-ti="'+i+'" data-cx="'+X(i).toFixed(1)+'" tabindex="0" aria-label="'+o.labels[i]+'" x="'+x0.toFixed(1)+'" y="'+m.t+'" width="'+(x1-x0).toFixed(1)+'" height="'+ih+'" fill="transparent"/>';}
+    el.innerHTML=(o.series.length>1?vlegend(o.series.map(function(sr){return {n:sr.name,c:sr.color};})):'')+'<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(o.aria||'')+'">'+s+'</svg>';
+    TIPS[id]=o.tip;bindTips(el,id);
+  }
+  function hbarPath(x,y,w,h,r){r=Math.min(r,w,h/2);return 'M'+x+' '+y+'H'+(x+w-r)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+'V'+(y+h-r)+'Q'+(x+w)+' '+(y+h)+' '+(x+w-r)+' '+(y+h)+'H'+x+'Z';}
+  /* horizontal bars — category label above, one or two series, value at the bar end */
+  function hbarChart(id,o){
+    var el=document.getElementById(id);if(!el)return;
+    var W=Math.max(300,el.clientWidth||520),ml=2,mr=o.mr||112,iw=W-ml-mr,bh=14,ns=o.series.length,y=4,s='';
+    function X(v){return ml+iw*v/o.max;}
+    o.cats.forEach(function(c,ci){
+      s+=T(ml,y+12,c.n+(c.sub?' <tspan fill="'+VZ.ink2+'" font-weight="400">· '+c.sub+'</tspan>':''),{fs:12,w:600,c:VZ.ink});y+=20;
+      o.series.forEach(function(sr,si){
+        var v=sr.vals[ci],w=Math.max(2,X(v)-ml),mk='mk-'+id+'-'+ci+'-'+si;
+        s+='<path class="'+mk+'" d="'+hbarPath(ml,y,w,bh,4)+'" fill="'+sr.color+'"/>'+T(ml+w+6,y+bh-3,o.lab(ci,si),{fs:11.5,num:1});
+        s+='<rect data-ti="'+(ci*ns+si)+'" data-mk="'+mk+'" tabindex="0" aria-label="'+c.n+' '+sr.name+'" x="'+ml+'" y="'+(y-1)+'" width="'+(W-ml-4)+'" height="'+(bh+2)+'" fill="transparent"/>';
+        y+=bh+2;
+      });
+      y+=12;
+    });
+    s='<line x1="'+ml+'" x2="'+ml+'" y1="22" y2="'+(y-12)+'" stroke="'+VZ.base+'"/>'+s;
+    el.innerHTML=(ns>1?vlegend(o.series.map(function(sr){return {n:sr.name,c:sr.color,box:1};})):'')+'<svg width="'+W+'" height="'+y+'" viewBox="0 0 '+W+' '+y+'" role="img" aria-label="'+(o.aria||'')+'">'+s+'</svg>';
+    TIPS[id]=function(k){return o.tip(Math.floor(k/ns),k%ns);};bindTips(el,id);
+  }
+  /* stacked horizontal bars — 2px surface gap between segments, labels inside only when they fit */
+  function stackChart(id,o){
+    var el=document.getElementById(id);if(!el)return;
+    var W=Math.max(300,el.clientWidth||520),ml=2,mr=48,iw=W-ml-mr,bh=28,y=4,s='',k=0,map=[];
+    o.rows.forEach(function(r,ri){
+      s+=T(ml,y+12,r.n,{fs:12,w:600,c:VZ.ink});y+=20;
+      var x=ml,tot=0;r.segs.forEach(function(g){tot+=g.v;});
+      r.segs.forEach(function(g,gi){
+        var w=iw*g.v/o.max,last=gi===r.segs.length-1,dw=last?w:w-2,mk='mk-'+id+'-'+k;
+        s+='<path class="'+mk+'" d="'+(last?hbarPath(x,y,dw,bh,4):'M'+x+' '+y+'h'+dw+'v'+bh+'h'+(-dw)+'Z')+'" fill="'+g.c+'"/>';
+        var full=g.v+' '+g.short;if(full.length*6.6+14<dw)s+=T(x+8,y+bh/2+4,full,{fs:12,w:700,c:'#fff'});else if(String(g.v).length*7+12<dw)s+=T(x+8,y+bh/2+4,String(g.v),{fs:12,w:700,c:'#fff'});
+        s+='<rect data-ti="'+k+'" data-mk="'+mk+'" tabindex="0" aria-label="'+r.n+' '+g.n+'" x="'+x+'" y="'+(y-1)+'" width="'+w+'" height="'+(bh+2)+'" fill="transparent"/>';
+        map.push([ri,gi]);x+=w;k++;
+      });
+      s+=T(x+8,y+bh/2+4,String(tot),{fs:12,w:700,c:VZ.ink,num:1});
+      y+=bh+14;
+    });
+    var seen={},leg=[];o.rows.forEach(function(r){r.segs.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;leg.push({n:g.n,c:g.c,box:1});}});});
+    el.innerHTML=vlegend(leg)+'<svg width="'+W+'" height="'+y+'" viewBox="0 0 '+W+' '+y+'" role="img" aria-label="'+(o.aria||'')+'">'+s+'</svg>';
+    TIPS[id]=function(i){return o.tip(map[i][0],map[i][1]);};bindTips(el,id);
+  }
+  function vtable(head,rows){var h='<div class="table-scroll"><table class="vtable"><thead><tr>';head.forEach(function(c,i){h+='<th'+(i?' class="num"':'')+'>'+c+'</th>';});h+='</tr></thead><tbody>';rows.forEach(function(r){h+='<tr>';r.forEach(function(c,i){h+='<td'+(i?' class="num"':'')+'>'+c+'</td>';});h+='</tr>';});return h+'</tbody></table></div>';}
+
+  /* ---- the six panels ---- */
+  var FLOW={rows:[{n:'2025 donors',segs:[{n:'Gave again in 2026',short:'gave again',v:187,c:VZ.blue},{n:'Not yet given in 2026',short:'not yet given',v:76,c:VZ.orange}]},
+                   {n:'2026 donors so far',segs:[{n:'Gave again in 2026',short:'gave again',v:187,c:VZ.blue},{n:'New in 2026',short:'new',v:61,c:VZ.aqua}]}]};
+  var INSV={
+    trend:{draw:function(){
+      var f=INS.fund,a=INS.y26[f],b=INS.y25[f],sc=niceScale(Math.max.apply(null,a.concat(b))*1.05);
+      lineChart('viz-trend',{labels:MON,min:0,max:sc.max,step:sc.step,fmtAxis:kfmt,h:250,mr:46,aria:'Donations by month, '+INS.fundName[f],
+        series:[{name:'2025',color:VZ.grey,vals:b,end:'2025'},{name:'2026 (Jan–Jun)',color:VZ.blue,vals:a,end:'2026'}],
+        tip:function(i){var r=[];if(a[i]!=null)r.push({c:VZ.blue,v:money(a[i]),l:'2026'});r.push({c:VZ.grey,v:money(b[i]),l:'2025'});if(a[i]!=null){var d=Math.round((a[i]/b[i]-1)*100);r.push({v:(d>=0?'▲ ':'▼ ')+Math.abs(d)+'%',l:'vs 2025'});}else if(i===6)r.push({v:'S$6,430',l:'2026 so far (1–8 Jul)'});return {h:MON[i]+' · '+INS.fundName[f],r:r};}});
+    },table:function(){var f=INS.fund,a=INS.y26[f],b=INS.y25[f];return vtable(['Month','2026','2025','Change'],MON.map(function(mo,i){return [mo,a[i]!=null?money(a[i]):(i===6?'S$6,430 (to 8 Jul)':'—'),money(b[i]),a[i]!=null?((a[i]>=b[i]?'▲ ':'▼ ')+Math.abs(Math.round((a[i]/b[i]-1)*100))+'%'):'—'];}));}},
+    flow:{draw:function(){stackChart('viz-flow',{rows:FLOW.rows,max:263,aria:'Donor retention',tip:function(ri,gi){var r=FLOW.rows[ri],g=r.segs[gi],tot=0;r.segs.forEach(function(x){tot+=x.v;});return {h:r.n,r:[{c:g.c,box:1,v:g.v+' donors',l:g.n},{v:pct(g.v,tot)+'%',l:'of '+tot}]};}});},
+      table:function(){return vtable(['Group','Donors','Share'],[['2025 donors who gave again in 2026','187','71%'],['2025 donors not yet given in 2026','76','29%'],['New donors in 2026','61','25% of 2026'],['Total 2025 donors','263',''],['Total 2026 donors so far','248','']]);}},
+    recur:{draw:function(){lineChart('viz-recur',{labels:MON.slice(0,7),min:5000,max:6500,step:500,fmtAxis:function(v){return 'S$'+v.toLocaleString('en-US');},h:220,ml:58,mr:62,aria:'Monthly gifts committed',
+        series:[{name:'Committed each month',color:VZ.blue,vals:INS.recur,end:'S$6,180'}],
+        tip:function(i){return {h:MON[i]+' 2026',r:[{c:VZ.blue,v:money(INS.recur[i])+' a month',l:''},{v:String(INS.recurN[i]),l:'monthly donors'}]};}});},
+      table:function(){return vtable(['Month','Committed a month','Monthly donors'],MON.slice(0,7).map(function(mo,i){return [mo,money(INS.recur[i]),String(INS.recurN[i])];}));}},
+    funds:{draw:function(){hbarChart('viz-funds',{cats:INS.funds.map(function(f){return {n:f[0],sub:f[1]};}),max:65000,mr:78,aria:'Received and spent by fund',
+        series:[{name:'Received',color:VZ.blue,vals:INS.funds.map(function(f){return f[2];})},{name:'Spent',color:VZ.orange,vals:INS.funds.map(function(f){return f[3];})}],
+        lab:function(ci,si){return money(INS.funds[ci][2+si]);},
+        tip:function(ci,si){var f=INS.funds[ci];return {h:f[0]+' · '+f[1],r:[{c:VZ.blue,box:1,v:money(f[2]),l:'received'},{c:VZ.orange,box:1,v:money(f[3]),l:'spent ('+pct(f[3],f[2])+'%)'},{v:money(f[2]-f[3]),l:'not yet spent'}]};}});},
+      table:function(){return vtable(['Fund','Received','Spent','Not yet spent','Spent %'],INS.funds.map(function(f){return [f[0]+' ('+f[1]+')',money(f[2]),money(f[3]),money(f[2]-f[3]),pct(f[3],f[2])+'%'];}));}},
+    pay:{draw:function(){var tot=86420;hbarChart('viz-pay',{cats:INS.pay.map(function(p){return {n:p[0]};}),max:35000,mr:118,aria:'How gifts arrive',
+        series:[{name:'Value',color:VZ.blue,vals:INS.pay.map(function(p){return p[1];})}],
+        lab:function(ci){return money(INS.pay[ci][1])+' · '+pct(INS.pay[ci][1],tot)+'%';},
+        tip:function(ci){var p=INS.pay[ci];var r=[{c:VZ.blue,box:1,v:money(p[1]),l:pct(p[1],tot)+'% of gifts by value'}];if(p[0]==='Cheque')r.push({v:'41',l:'cheques from 31 donors'});return {h:p[0],r:r};}});},
+      table:function(){return vtable(['Method','Value','Share'],INS.pay.map(function(p){return [p[0],money(p[1]),pct(p[1],86420)+'%'];}));}},
+    renew:{draw:function(){var rate=INS.due.map(function(d,i){return pct(INS.renewed[i],d);});lineChart('viz-renew',{labels:MON.slice(0,6),min:70,max:100,step:10,fmtAxis:function(v){return v+'%';},h:220,mr:70,aria:'Subscription renewal rate',
+        target:{v:85,label:'Target 85%'},series:[{name:'Renewal rate',color:VZ.blue,vals:rate}],
+        notes:[{i:0,v:rate[0],t:rate[0]+'%',a:'start',dx:-2},{i:4,v:rate[4],t:rate[4]+'%',dy:18},{i:5,v:rate[5],t:rate[5]+'%',dy:18}],
+        tip:function(i){return {h:MON[i]+' 2026',r:[{c:VZ.blue,v:rate[i]+'%',l:'renewed'},{v:INS.renewed[i]+' of '+INS.due[i],l:'subscriptions due'}]};}});},
+      table:function(){return vtable(['Month','Due','Renewed','Rate'],MON.slice(0,6).map(function(mo,i){return [mo,String(INS.due[i]),String(INS.renewed[i]),pct(INS.renewed[i],INS.due[i])+'%'];}).concat([['Jul (due)','47','—','—'],['Aug (due)','81','—','—'],['Sep (due)','36','—','—']]));}}
+  };
+  function insDraw(k){var el=document.getElementById('viz-'+k);if(!el)return;if(INS.tbl[k]){el.innerHTML=INSV[k].table();}else{INSV[k].draw();}}
+  function insTable(btn,k){INS.tbl[k]=!INS.tbl[k];btn.textContent=INS.tbl[k]?'Chart':'Table';tipHide();insDraw(k);}
+  function insFund(f){INS.fund=f;var b=document.querySelectorAll('#ins-fund-filter .segb');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-fund')===f);insDraw('trend');insStats();}
+  function insStats(){
+    var f=INS.fund,a=INS.y26[f],b=INS.y25[f],s26=sum(a,0,6),s25=sum(b,0,6),y25=sum(b,0,12),rest=sum(b,6,12),ch=(s26/s25-1)*100;
+    var say={all:['Growth is coming from restricted gifts (Camps ▲31%, Bible Engagement ▲59%). The General Fund, which pays most of the staff cost, is up only 3.5%.','Make the year-end appeal about general ministry, not only camps, and launch it by October. Last December alone brought 16% of the year.'],
+      general:['Up 3.5%, which is slower than costs. This fund pays S$16,473 of July\'s staff cost.','Put the General Fund first in the year-end appeal, and ask frequent givers to give monthly.'],
+      camps:['June\'s camp appeal brought S$8,900, more than January to May together (S$8,080).','Run a similar focused appeal in October, ahead of the year-end camp.'],
+      bible:['Up 59%, but only 31% of this year\'s gifts have been spent.','Agree how and when this money will be used before asking for more.']}[f];
+    document.getElementById('ins-trend-stats').innerHTML='<div class="kpi-label">'+INS.fundName[f]+' · Jan–Jun 2026</div><div class="big">'+money(s26)+'</div>'+
+      '<div class="kpi-note '+(ch>=0?'up':'down')+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(1)+'% vs Jan–Jun 2025 ('+money(s25)+')</div>'+
+      '<div class="st-line">Last year, July to December brought <b>'+money(rest)+'</b>, '+pct(rest,y25)+'% of the year.</div>'+
+      '<div class="st-line">'+say[0]+'</div><div class="dact"><b>What this suggests:</b> '+say[1]+'</div>';
+  }
+
+  /* ---- decisions ---- */
+  var DEC=[
+    {imp:'S$14,920',impl:'given by them in 2025',t:'Win back 76 lapsed donors',ev:'187 of last year\'s 263 donors have given again (71%). The other 76 gave S$14,920 in 2025. 52 of them gave in Nov–Dec, so the year-end appeal may bring some back, but not all.',act:'Send a personal mid-year update with a gentle ask in August, before the year-end appeal.',src:'Donations, Constituents',btn:[['See the 76 donors','insList(0)'],['Create appeal list','insDo(0,\'Appeal list created: 72 people (4 have opted out). Ready in Mailing.\')',1]]},
+    {imp:'S$6,000 a year',impl:'if 10 of the 41 give S$50 a month',t:'Ask frequent givers to give monthly',ev:'41 donors made 3 or more one-time gifts in the last 12 months (average S$62 each). Monthly giving now covers only 30% of staff cost.',act:'Invite these 41 to a monthly plan by PayNow or eGIRO, with a reply card in the next mailing.',src:'Donations, Payroll',btn:[['See the 41 donors','insList(1)'],['Create invitation list','insDo(1,\'Invitation list created: 41 people. Reply card added to the Oct mailing.\')',1]]},
+    {imp:'S$4,650',impl:'restricted, 69% not yet spent',t:'Plan spending for the Bible Engagement fund',ev:'S$6,750 received this year and S$2,100 spent. This money can only be used for Bible engagement in schools, and the annual accounts must show the balance.',act:'Ask the programme lead for a spending plan by September, or tell these donors when it will be used.',src:'Funds, Accounting',btn:[['See fund movements','go(\'funds\')'],['Add to committee agenda','insDo(2,\'Added to the Finance Committee agenda for 21 Jul.\')',1]]},
+    {imp:'81 renewals',impl:'due in August',t:'Send August renewal reminders earlier',ev:'The renewal rate fell from 88% in January to 83% in June, below the 85% target. August has 81 renewals due, the most of any month this year.',act:'Send the first reminder 60 days before expiry instead of 30, then an SMS to those who agreed to SMS.',src:'Subscriptions',btn:[['Preview the change','insRenew()',1]]},
+    {imp:'~10 staff hours',impl:'spent on cheques so far this year',t:'Move cheque donors to PayNow or eGIRO',ev:'41 cheques from 31 donors this year (S$10,370, 12% of gifts by value). Each is banked, keyed in and receipted by hand.',act:'Send these 31 donors a PayNow QR code and an eGIRO form with their next receipt.',src:'Donations, Accounting',btn:[['See the 31 donors','insList(4)'],['Create list','insDo(4,\'List created: 31 cheque donors. QR code and eGIRO form added to their next receipt.\')',1]]}
+  ];
+  var DSTATE={};
+  function renderDecisions(){
+    var h='';DEC.forEach(function(d,i){
+      h+='<div class="dcard"><div class="dtop"><span class="rank">'+(i+1)+'</span><div class="dimp"><b>'+d.imp+'</b><span>'+d.impl+'</span></div></div><h4>'+d.t+'</h4><div class="dev">'+d.ev+'</div><div class="dact"><b>Suggested:</b> '+d.act+'</div><div class="dsrc">Based on: '+d.src+'</div>'+
+        (DSTATE[i]?'<div class="ddone">✓ '+DSTATE[i]+' <a href="#" onclick="insUndo('+i+');return false">Undo</a></div>':'')+'<div class="dbtns">';
+      d.btn.forEach(function(b){var dis=DSTATE[i]&&b[2];h+='<button class="btn small'+(b[2]&&!dis?' primary':'')+'"'+(dis?' disabled':'')+' onclick="'+b[1]+'">'+b[0]+'</button>';});
+      h+='</div></div>';
+    });
+    document.getElementById('ins-decisions').innerHTML=h;
+  }
+  function insDo(i,msg){DSTATE[i]=msg;closeModal();renderDecisions();toastMsg('Done — '+msg+' (Prototype: nothing is stored.)');}
+  function insUndo(i){delete DSTATE[i];renderDecisions();}
+  var INSL={
+    0:{t:'76 donors who gave in 2025 but not yet in 2026',head:['Donor','Gave in 2025','Last gift','Usual fund','Can contact'],rows:[['Mdm Koh Siew Lan','S$1,200','12 Dec 2025','General','Yes · post'],['Bethany Presbyterian Church','S$900','30 Nov 2025','Camps','Yes · email'],['Daniel Teo','S$780','18 Dec 2025','General','Yes · email'],['Joanne Lee','S$600','05 Oct 2025','Bible Engagement','Yes · email'],['Mr &amp; Mrs Chua Boon Keng','S$520','20 Dec 2025','General','No · opted out'],['Ravi Samuel','S$480','14 Nov 2025','Camps','Yes · post']],more:'…and 70 more, sorted by 2025 giving. 4 people have asked not to be contacted and would be left out of any appeal.',go:['Create appeal list','insDo(0,\'Appeal list created: 72 people (4 have opted out). Ready in Mailing.\')']},
+    1:{t:'41 donors who gave 3 or more one-time gifts in 12 months',head:['Donor','Gifts','Total','Average','Pays by'],rows:[['Lim Hui Min','5','S$310','S$62','PayNow'],['Peter Chan','3','S$450','S$150','Card'],['Andrew Ng','4','S$260','S$65','PayNow'],['Esther Wong','4','S$200','S$50','PayNow'],['Jonathan Ho','3','S$180','S$60','Cheque'],['Faith Tan','3','S$150','S$50','Card']],more:'…and 35 more. None has a monthly plan today.',go:['Create invitation list','insDo(1,\'Invitation list created: 41 people. Reply card added to the Oct mailing.\')']},
+    4:{t:'31 donors who gave by cheque this year',head:['Donor','Cheques','Total','Also uses','Contact'],rows:[['Bukit Batok Gospel Hall','4','S$1,200','—','Email'],['Mdm Tay Ah Moi','6','S$600','—','Post only'],['Mr Goh Kim Seng','3','S$450','PayNow once','Email'],['Mrs Lucy Phua','2','S$300','—','Post only'],['Mr Wong Chee Keong','2','S$200','—','Email']],more:'…and 26 more. 12 have only a postal address, so the form would go with their paper receipt.',go:['Create list','insDo(4,\'List created: 31 cheque donors. QR code and eGIRO form added to their next receipt.\')']}
+  };
+  function insList(i){var L=INSL[i];dyn(L.t,vtable(L.head,L.rows)+'<p class="ins-take">'+L.more+'</p>','<button class="btn" onclick="closeModal()">Close</button>'+(DSTATE[i]?'':'<button class="btn primary" onclick="'+L.go[1]+'">'+L.go[0]+'</button>'),true);}
+  function insRenew(){
+    dyn('Send renewal reminders earlier',
+      mh('Reminder schedule')+vtable(['Reminder','Now','Proposed'],[['First email','30 days before','60 days before'],['Second email','7 days before','30 days before'],['SMS (only with SMS consent)','—','14 days before'],['After expiry','—','1 follow-up, 14 days after']])+
+      mh('Who this affects')+'<p class="ins-take" style="margin-top:0">81 renewals due in August and 36 in September. The 47 due in July keep the current schedule, because it is too late to move them.</p>'+
+      mh('Why')+'<p class="ins-take" style="margin-top:0">32 subscriptions due in April–June did not renew. 19 of those subscribers never opened a reminder email, so an earlier reminder and an SMS give them more chances to see it.</p>',
+      '<button class="btn" onclick="closeModal()">Cancel</button>'+(DSTATE[3]?'':'<button class="btn primary" onclick="insDo(3,\'Reminders now start 60 days before expiry, from the August renewals.\')">Turn on new schedule</button>'),true);
+  }
+  function renderInsights(){renderDecisions();insStats();['trend','flow','recur','funds','pay','renew'].forEach(insDraw);}
+  var _showScreen0=showScreen;
+  showScreen=function(id,el){_showScreen0(id,el);var sc=document.getElementById('screen-insights');if(id==='insights'&&sc&&sc.classList.contains('active'))renderInsights();};
+  var _insRz=null;window.addEventListener('resize',function(){clearTimeout(_insRz);_insRz=setTimeout(function(){var sc=document.getElementById('screen-insights');if(sc&&sc.classList.contains('active')){tipHide();['trend','flow','recur','funds','pay','renew'].forEach(insDraw);}},150);});
 </script>
 </body>
 </html>
